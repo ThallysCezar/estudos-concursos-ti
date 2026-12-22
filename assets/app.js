@@ -159,35 +159,30 @@ function main(h){$("#conteudo").innerHTML=L(h);}
 
 var DSEM=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"],MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 /* --- trilha (início) --- */
-function noTrilha(w,i,k,at){var x=item(i),t=TP[i],f=feito(w,i),pv=i.indexOf("prova:")===0,d=t?dominio(i).n:0,c=t?cor(t.m):pv?"#d9a400":"#22a35a",dx=[0,58,92,58,0,-58,-92,-58][k%8];
+function noTrilha(w,i,k,at){var x=item(i),t=TP[i],f=feito(w,i),pv=i.indexOf("prova:")===0,d=t?dominio(i).n:0,c=t?cor(t.m):pv?"#d9a400":"#22a35a",dx=[0,38,62,38][k%4];
   return '<div class="no'+(f?" ok":"")+(at?" at":"")+(t?"":" gr2")+'" style="--c:'+c+';--dx:'+dx+'px">'+(at?'<span class="balao">Comece aqui</span>':"")+'<button data-no="'+w+'|'+i+'" aria-expanded="false" aria-label="'+esc(x.t)+(f?", feito":"")+'">'+ic(f&&!t?"ok":t?t.m:pv?"trof":"dis")+'</button><span class="nm">'+(t?t.t:x.t.replace(/^Prova: |^Discursiva: /,""))+'</span>'+(t&&(f||d)?estrelas(d):"")+'</div>';}
-/* caminho que liga as bolinhas; medido na tela, porque as fileiras quebram conforme a largura */
+/* arruma as bolinhas em vai e vem e liga uma à outra com um pontilhado; medido na tela, porque as fileiras mudam conforme a largura */
 function ligaTrilha(){
   var tri=$(".tri"),sv=$("#cam");if(!tri||!sv)return;
-  var o=tri.getBoundingClientRect(),cx=function(e){var r=e.getBoundingClientRect();return {x:r.left+r.width/2-o.left,y:r.top+r.height/2-o.top,b:r.bottom-o.top};};
-  // desce, atravessa na altura m e desce de novo, com cantos arredondados
-  var dobra=function(a,b,m){var d=b.x-a.x,q=Math.min(16,Math.abs(d)/2),s=d<0?-1:1;return q<2?"M"+a.x+" "+a.y+"L"+b.x+" "+b.y:"M"+a.x+" "+a.y+"V"+(m-q)+"Q"+a.x+" "+m+" "+(a.x+s*q)+" "+m+"H"+(b.x-s*q)+"Q"+b.x+" "+m+" "+b.x+" "+(m+q)+"V"+b.y;};
-  var ant=null,base="",ok="";
-  $$(".un",tri).forEach(function(u){
-    var h=cx($("header",u)),col=getComputedStyle($(".nos",u)).flexDirection==="column",fila=0;
-    $$(".no",u).forEach(function(n,k){
-      var c=cx($("button",n)),f=n.classList.contains("ok"),d,r=n.getBoundingClientRect().bottom-o.top;
-      if(!k)d=ant?dobra(ant,c,ant.fim+(h.y*2-h.b-ant.fim)/2):"M"+c.x+" "+h.y+"V"+c.y;
-      else if(col)d="M"+ant.x+" "+ant.y+"V"+ant.fim+"C"+ant.x+" "+(ant.fim+c.y)/2+" "+c.x+" "+(ant.fim+c.y)/2+" "+c.x+" "+c.y;
-      else if(c.x>ant.x){var m=(ant.x+c.x)/2;d="M"+ant.x+" "+ant.y+"C"+m+" "+ant.y+" "+m+" "+c.y+" "+c.x+" "+c.y;}
-      else {d=dobra(ant,c,fila+17);fila=0;}
-      if(f&&(!ant||ant.f)||ant&&ant.f&&n.classList.contains("at"))ok+=d;else base+=d;
-      fila=Math.max(fila,r);ant={x:c.x,y:c.y,f:f,fim:r};
-    });
-    if(ant)ant.fim=u.getBoundingClientRect().bottom-o.top;
+  var W=tri.clientWidth,deit=W>=700,o=tri.getBoundingClientRect(),h="";tri.classList.toggle("deit",deit);
+  $$(".nos",tri).forEach(function(g){
+    var l=$$(".no",g),um=Math.floor(W/190),cabe=l.length<=um?um:Math.max(3,Math.floor((W-130)/190)),N=Math.ceil(l.length/Math.ceil(l.length/cabe));
+    g.style.gridTemplateColumns=deit?"repeat("+N+",minmax(0,236px))":"";
+    l.forEach(function(n,k){var r=Math.floor(k/N),c=r%2?N-1-k%N:k%N;n.style.gridArea=deit?(r+1)+"/"+(c+1):"";n.style.setProperty("--dy",c%2?"44px":"0px");});
+    var B=l.map(function(n){var b=$("button",n).getBoundingClientRect(),at=n.classList.contains("at")?12:0;return {x:b.left+b.width/2-o.left,y:b.top+b.height/2-o.top+3,w:b.width/2+16+at,h:b.height/2+18+at,ok:n.classList.contains("ok"),at:at};});
+    B.forEach(function(b,k){if(!k)return;var a=B[k-1],d,m,s;
+      if(!deit){s=(b.x-a.x)*.3;d="M"+(a.x+s)+" "+(a.y+a.h-4)+"L"+(b.x-s)+" "+(b.y-b.h+4);}
+      else if(k%N){s=b.x>a.x?1:-1;m=(a.x+b.x)/2;d="M"+(a.x+s*a.w)+" "+a.y+"C"+m+" "+a.y+" "+m+" "+b.y+" "+(b.x-s*b.w)+" "+b.y;}
+      else {s=Math.floor(k/N)%2?1:-1;m=a.x+s*(a.w+78);d="M"+(a.x+s*a.w)+" "+a.y+"C"+m+" "+a.y+" "+m+" "+b.y+" "+(b.x+s*b.w)+" "+b.y;}
+      h+='<path d="'+d+'"'+(a.ok&&(b.ok||b.at)?' class="f"':"")+'/>';});
   });
-  sv.innerHTML='<path d="'+base+'"/><path class="f" d="'+ok+'"/>';
+  sv.innerHTML=h;$$("path",sv).forEach(function(p){var t=p.getTotalLength();p.style.strokeDasharray="0 "+t/Math.max(1,Math.round(t/16))*.9999;});
 }
 R[""]=function(){
   var at=semAtual(),pr=null,v=vencidos().length+cartoes().length,ver=R.ver==null?at:R.ver,n=PLANO.semanas.length;
   var ordem=function(w){var s=PLANO.semanas[w];if(!s)return PLANO.depois.itens;var a=s.ti.slice(),b=s.base.slice(),o=[],tr=s.treino.slice();if(w===0)o.push(tr.shift());while(a.length||b.length){if(a.length)o.push(a.shift());if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o.concat(tr);};
   var un=function(w){var s=PLANO.semanas[w],l=ordem(w),f=l.filter(function(i){return feito(w,i);}).length;
-    return '<section class="un" id="u'+w+'" style="--c:'+["#7c5cff","#0e9fd8","#e0457b","#0f9f7a","#e0701a"][w%5]+'"><header><div><p>'+(s?"Semana "+(w+1)+", "+br(s.ini)+" a "+br(s.fim):"A partir de 01/03/2027")+(w===at?", agora":"")+'</p><h2>'+(s?s.nome:"Até a prova")+'</h2></div><span class="cont"><b>'+f+'/'+l.length+'</b></span></header>'+(w===at||s&&s.nota?'<div class="fala">'+(w===at?siri(f===l.length?"festa":"estuda"):"")+(s?s.nota?'<p>'+s.nota+'</p>':w===at?'<p>Clique em uma bolinha para começar.</p>':"":'<p>'+PLANO.depois.nota+'</p>')+'</div>':"")+
+    return '<section class="un" id="u'+w+'" style="--c:'+["#7c5cff","#0e9fd8","#e0457b","#0f9f7a","#e0701a"][w%5]+'"><header><div><p>'+(s?"Semana "+(w+1)+", "+br(s.ini)+" a "+br(s.fim):"A partir de 01/03/2027")+(w===at?", agora":"")+'</p><h2>'+(s?s.nome:"Até a prova")+'</h2>'+(s?s.nota?'<p class="av">'+s.nota+'</p>':w===at?'<p class="av">Clique em uma bolinha para começar.</p>':"":'<p class="av">'+PLANO.depois.nota+'</p>')+'</div>'+(w===at?siri(f===l.length?"festa":"estuda"):"")+'<span class="cont"><b>'+f+'/'+l.length+'</b></span></header>'+
       '<div class="nos">'+l.map(function(i,k){var e=!pr&&w>=at&&!feito(w,i);if(e)pr=i;return noTrilha(w,i,k,e);}).join("")+'</div></section>';};
   var ini=Math.min(ver,at),us="";for(var w=ini;w<=Math.min(n,Math.max(ver,at)+1);w++)us+=un(w);var fimU=Math.min(n,Math.max(ver,at)+1);
   var ms=listaMissoes(),ag=agenda().slice(0,3);
