@@ -3,13 +3,15 @@ CONCURSOS TI: BACEN
 Como abrir
   Dê dois cliques em index.html. Funciona sem internet, menos os links para
   os cadernos de prova. O progresso fica no navegador: use sempre o mesmo e
-  exporte uma cópia no fim da página Início.
+  exporte uma cópia na página Trilha.
 
 O que atualizar quando sair o edital do BACEN
   dados/concursos.js   edital, data da prova, inscrição, banca, formato e pesos
   dados/plano.js       datas e conteúdo de cada semana
 
 Outros arquivos
+  dados/previstos.js   concursos de TI previstos
+  scripts/paginas.js   gera os endereços do site publicado
   dados/provas.js      gabaritos e assunto de cada item
                        (preliminares: CREMESE, CRO SP, CRF PR, TCE-PE e CFO 2022)
   dados/t-*.js         matérias, cartões e questões inéditas
