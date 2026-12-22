@@ -133,3 +133,7 @@ main:has(#pop:not([hidden])){padding-bottom:300px}
 @media(max-width:360px){.no{--k:.45}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{#lado,#barra,#pe,.btn,.abas{display:none}body{display:block;background:#fff;color:#000}}
+.lei .ini h4{margin-top:0}.lei .fim h4{margin-top:0}
+.ini{background:color-mix(in srgb,var(--c,var(--a)) 11%,var(--bg));border-radius:22px;padding:22px 26px 24px;margin:0 0 34px}.ini h4,.fim h4{margin-top:0}.ini h5{margin:20px 0 10px}.ini dl{margin:0;display:grid;gap:10px}.ini dl div{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:4px 18px}.ini dt{font-weight:800;color:var(--ink);line-height:1.45}.ini dd{margin:0;line-height:1.5}
+.fim{border-radius:20px;padding:20px 24px;margin:30px 0;background:var(--card2)}.fim ul{margin-bottom:0}
+@media(max-width:640px){.ini,.fim{padding:18px 18px 20px}.ini dl div{grid-template-columns:1fr;gap:1px}}

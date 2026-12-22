@@ -189,6 +189,7 @@ p.setString(1, login);</pre>
 <h4>Engenharia social</h4>
 <p><b>Phishing</b> é em massa. <b>Spear phishing</b> mira uma pessoa. <b>Whaling</b> mira a alta direção. <b>Smishing</b> usa SMS e <b>vishing</b>, a voz. <b>Pharming</b> desvia o endereço correto para site falso, por exemplo com DNS adulterado.</p>
 <h4>Testes na esteira</h4>
+<p><b>Fuzzing</b> envia entradas malformadas ou aleatórias para provocar falha. Pode entrar junto do DAST.</p>
 <table><tr><th>Teste</th><th>Olha</th><th>Quando</th></tr><tr><td>SAST</td><td>Código parado</td><td>No commit</td></tr><tr><td>SCA</td><td>Bibliotecas de terceiros</td><td>No build</td></tr><tr><td>DAST</td><td>Aplicação em execução, por fora</td><td>Em homologação</td></tr><tr><td>IAST</td><td>Aplicação em execução, por dentro</td><td>Durante testes funcionais</td></tr></table>
 <p><b>Pentest</b> pode ser caixa preta (sem informação), cinza (parcial) ou branca (total). <b>Red team</b> ataca, <b>blue team</b> defende e <b>purple team</b> integra os dois.</p>
 <h4>Defesas de rede</h4>
@@ -216,6 +217,7 @@ F("seg-nor",`
 <h4>Atributos da ISO 27002:2022</h4>
 <p>Cada controle recebe marcas: tipo (<b>preventivo, detectivo, corretivo</b>), propriedade protegida, conceito de cibersegurança, capacidade operacional e domínio. Entre os controles novos estão inteligência de ameaças, uso de nuvem, mascaramento de dados, prevenção de vazamento e codificação segura.</p>
 <h4>NIST CSF 2.0</h4>
+<p>É voluntário e serve a organizações de qualquer porte. São <b>seis</b> funções.</p>
 <table><tr><th>Função</th><th>Pergunta</th></tr><tr><td>Governar</td><td>Qual é a estratégia e quem responde? (nova na 2.0)</td></tr><tr><td>Identificar</td><td>O que tenho e quais os riscos?</td></tr><tr><td>Proteger</td><td>Que barreiras uso?</td></tr><tr><td>Detectar</td><td>Como percebo o ataque?</td></tr><tr><td>Responder</td><td>O que faço durante?</td></tr><tr><td>Recuperar</td><td>Como volto ao normal?</td></tr></table>
 <h4>Resposta a incidentes</h4>
 <p>O modelo clássico do NIST tem quatro fases: preparação; detecção e análise; contenção, erradicação e recuperação; e atividades pós-incidente. Contenha antes de erradicar e preserve evidências.</p>

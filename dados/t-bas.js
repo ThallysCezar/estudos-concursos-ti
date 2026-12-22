@@ -87,8 +87,7 @@ T("log-com","log","Contagem e probabilidade","BC",1,
 `<table><tr><th>Caso</th><th>Fórmula</th><th>Exemplo</th></tr><tr><td>Permutação</td><td>n!</td><td>5 livros em fila: 120</td></tr><tr><td>Permutação com repetição</td><td>n! / (a! b! ...)</td><td>ARARA: 5!/(3!2!) = 10</td></tr><tr><td>Arranjo</td><td>n! / (n-p)!</td><td>Presidente e vice entre 8: 56</td></tr><tr><td>Combinação</td><td>n! / (p!(n-p)!)</td><td>Comissão de 3 entre 8: 56</td></tr></table>
 <h4>Princípio fundamental</h4><p>Etapas ligadas por "e" se multiplicam. Alternativas ligadas por "ou" se somam. "Pelo menos um" costuma ser mais rápido pelo complementar: total menos nenhum.</p>
 <h4>Probabilidade</h4><ul><li><code>P(A ou B) = P(A) + P(B) - P(A e B)</code></li><li>Independentes: <code>P(A e B) = P(A) × P(B)</code></li><li>Condicional: <code>P(A|B) = P(A e B) / P(B)</code></li><li>Complementar: <code>P(não A) = 1 - P(A)</code></li></ul>
-<h4>Resolvido</h4><p>Uma equipe de 4 desenvolvedores e 3 analistas forma comissão de 3. Qual a chance de haver pelo menos um analista? Total: C(7,3) = 35. Sem analista: C(4,3) = 4. Resposta: 31/35.</p>
-<h4>Bayes na prática</h4><p>Um teste acerta 90% dos doentes e dá falso positivo em 10% dos sãos. A doença atinge 1%. De 1.000 pessoas: 9 verdadeiros positivos e 99 falsos. Chance de doença dado o positivo: 9/108, cerca de 8,3%.</p>`,
+<h4>Resolvido</h4><p>Uma equipe de 4 desenvolvedores e 3 analistas forma comissão de 3. Qual a chance de haver pelo menos um analista? Total: C(7,3) = 35. Sem analista: C(4,3) = 4. Resposta: 31/35.</p>`,
 ["Eventos mutuamente exclusivos com probabilidade positiva não são independentes.","Comissão sem cargos é combinação. Com cargos, é arranjo.","P(A|B) não é igual a P(B|A)."],
 [["Anagramas de PROVA?","120 (5!)."],["C(6,2)?","15."],["Chance de sair pelo menos uma cara em 3 lançamentos?","7/8."]],
 [["O número de duplas que podem ser formadas com 10 pessoas é 90.",false,"A ordem não importa: C(10,2) = 45."],

@@ -76,8 +76,7 @@ T("seg-cri","seg","Tríade, criptografia e certificado digital","BC",1,
 <table><tr><th></th><th>Simétrica</th><th>Assimétrica</th></tr><tr><td>Chaves</td><td>Uma, compartilhada</td><td>Par: pública e privada</td></tr><tr><td>Velocidade</td><td>Rápida</td><td>Lenta</td></tr><tr><td>Problema</td><td>Distribuir a chave</td><td>Custo de processamento</td></tr><tr><td>Exemplos</td><td>AES, ChaCha20, 3DES</td><td>RSA, ECC, Diffie-Hellman (troca de chave)</td></tr></table>
 <p><b>Híbrida</b>: a assimétrica protege a chave de sessão e a simétrica cifra os dados. É o que o TLS faz.</p>
 <h4>Hash</h4><p>Resumo de tamanho fixo, sem volta. SHA-256 é atual; MD5 e SHA-1 têm colisões conhecidas. Senha pede função lenta com sal: bcrypt, scrypt ou Argon2.</p>
-<h4>Assinatura digital</h4><p>Calcula o hash da mensagem e assina com a chave <b>privada</b> do autor. Quem recebe confere com a <b>pública</b>. Garante autenticidade, integridade e não repúdio. Não garante sigilo.</p>
-<h4>Certificado (ICP-Brasil)</h4><p>Liga uma chave pública a um titular e é assinado por uma <b>Autoridade Certificadora</b>. A <b>Autoridade de Registro</b> identifica o solicitante. <b>A1</b> fica em arquivo, com validade de até 1 ano. <b>A3</b> fica em token, cartão ou nuvem, com validade maior. Revogação: LCR ou OCSP.</p>`,
+<h4>Assinatura digital</h4><p>Calcula o hash da mensagem e assina com a chave <b>privada</b> do autor. Quem recebe confere com a <b>pública</b>. Garante autenticidade, integridade e não repúdio. Não garante sigilo.</p>`,
 ["Hash não é criptografia: não existe chave para voltar ao original.","Assinatura digital não dá confidencialidade.","Assinatura digitalizada é imagem, não assinatura digital."],
 [["Assinar usa qual chave?","A privada do autor."],["Sigilo para Ana usa qual chave?","A pública de Ana."],["Quem emite o certificado: AC ou AR?","AC."]],
 [["A assinatura digital garante, por si só, a confidencialidade do documento assinado.",false,"Garante autenticidade, integridade e não repúdio."],
@@ -90,9 +89,7 @@ T("seg-iam","seg","Autenticação, OAuth 2.0, OIDC, SAML e MFA","B",1,
 <table><tr><th></th><th>Para quê</th><th>Formato</th></tr><tr><td>OAuth 2.0</td><td>Delegar acesso a recurso</td><td>Token de acesso, muitas vezes JWT</td></tr><tr><td>OpenID Connect</td><td>Login, sobre o OAuth 2.0</td><td>ID token em JWT</td></tr><tr><td>SAML 2.0</td><td>SSO corporativo</td><td>Asserção em XML</td></tr></table>
 <h4>Papéis no OAuth 2.0</h4><p>Dono do recurso, cliente, servidor de autorização e servidor de recursos. O fluxo recomendado para aplicações é o <b>authorization code com PKCE</b>. <b>Client credentials</b> serve de sistema para sistema.</p>
 <h4>Papéis no SAML</h4><p><b>IdP</b> (provedor de identidade) autentica. <b>SP</b> (provedor de serviço) confia na asserção. O usuário é o <i>principal</i>.</p>
-<h4>MFA</h4><p>Exige fatores de <b>categorias diferentes</b>: algo que sei (senha), que tenho (token) e que sou (biometria). <b>MFA adaptativa</b> pede mais prova conforme o risco: local, dispositivo, horário.</p>
-<h4>Controle de acesso</h4><p><b>DAC</b>: o dono decide. <b>MAC</b>: rótulos do sistema. <b>RBAC</b>: por papel. <b>ABAC</b>: por atributo. Princípio do menor privilégio em todos.</p>
-<h4>JWT</h4><p>Cabeçalho, carga e assinatura, separados por ponto. A carga é só codificada: não coloque segredo nela.</p>`,
+<h4>MFA</h4><p>Exige fatores de <b>categorias diferentes</b>: algo que sei (senha), que tenho (token) e que sou (biometria). <b>MFA adaptativa</b> pede mais prova conforme o risco: local, dispositivo, horário.</p>`,
 ["Senha e PIN são da mesma categoria. Juntos não formam MFA.","OAuth 2.0 puro não é protocolo de autenticação.","No SAML, quem autentica é o IdP, não o SP."],
 [["O que o OIDC acrescenta ao OAuth 2.0?","Autenticação, com o ID token."],["Quem emite a asserção SAML?","O IdP."],["Acesso por cargo ou função?","RBAC."]],
 [["A combinação de senha e pergunta secreta caracteriza autenticação multifator.",false,"As duas são algo que a pessoa sabe."],
@@ -106,9 +103,7 @@ T("seg-owa","seg","OWASP, ataques e testes de segurança","BC",1,
 <pre>// Java: o parâmetro nunca vira comando
 PreparedStatement ps = con.prepareStatement(
   "SELECT id FROM usuario WHERE email = ?");
-ps.setString(1, email);</pre>
-<h4>Testes</h4><p><b>SAST</b>: código parado. <b>DAST</b>: aplicação no ar. <b>IAST</b>: instrumentado durante o teste. <b>Fuzzing</b>: entradas malformadas ou aleatórias para provocar falha.</p>
-<h4>Malware</h4><p><b>Vírus</b> precisa de hospedeiro. <b>Worm</b> se espalha sozinho. <b>Trojan</b> se disfarça. <b>Ransomware</b> cifra e pede resgate. <b>Rootkit</b> se esconde.</p>`,
+ps.setString(1, email);</pre>`,
 ["Na edição de 2021, XSS está dentro de Injeção.","Worm não precisa de arquivo hospedeiro.","CSRF explora a confiança do site no navegador do usuário. XSS explora a confiança do usuário no site."],
 [["Melhor defesa contra SQL Injection?","Consulta parametrizada."],["Entradas aleatórias para achar falhas?","Fuzzing."],["Malware que se propaga sozinho?","Worm."]],
 [["O uso de consultas parametrizadas reduz o risco de SQL Injection.",true,"O valor é tratado como dado, não como parte do comando."],
@@ -121,8 +116,7 @@ T("seg-nor","seg","ISO 27001, 27002, 27005 e NIST CSF 2.0","BC",2,
 <h4>Edição de 2022</h4><p>São <b>93 controles</b> em quatro temas: organizacionais (37), pessoas (8), físicos (14) e tecnológicos (34). A edição anterior tinha 114 controles em 14 seções.</p>
 <h4>Cláusulas da 27001</h4><p>De 4 a 10: contexto, liderança, planejamento, apoio, operação, avaliação de desempenho e melhoria. A <b>Declaração de Aplicabilidade</b> lista os controles necessários e justifica inclusões e exclusões.</p>
 <h4>Risco</h4><p>Ameaça explora vulnerabilidade e causa impacto. Tratamentos: <b>modificar</b> (mitigar), <b>evitar</b>, <b>compartilhar</b> (seguro, terceirização) e <b>reter</b> (aceitar). Risco que sobra é o <b>residual</b>.</p>
-<p>Cálculo quantitativo: <code>SLE = valor do ativo × fator de exposição</code> e <code>ALE = SLE × ARO</code>. Ativo de R$ 200 mil, exposição de 25% e uma ocorrência a cada 2 anos: SLE de R$ 50 mil, ARO de 0,5 e ALE de R$ 25 mil por ano.</p>
-<h4>NIST CSF 2.0</h4><p>Seis funções: <b>Governar</b>, Identificar, Proteger, Detectar, Responder e Recuperar. Governar é a novidade da versão 2.0. O framework é voluntário e serve a organizações de qualquer porte.</p>`,
+<p>Cálculo quantitativo: <code>SLE = valor do ativo × fator de exposição</code> e <code>ALE = SLE × ARO</code>. Ativo de R$ 200 mil, exposição de 25% e uma ocorrência a cada 2 anos: SLE de R$ 50 mil, ARO de 0,5 e ALE de R$ 25 mil por ano.</p>`,
 ["Organização não se certifica na 27002.","Contratar seguro compartilha o risco financeiro, não elimina a ameaça.","O CSF 2.0 tem seis funções, não cinco."],
 [["Quantos controles há na edição de 2022?","93."],["Que função entrou no CSF 2.0?","Governar."],["ALE é igual a?","SLE × ARO."]],
 [["A certificação do sistema de gestão de segurança da informação é feita com base na ISO/IEC 27002.",false,"A base é a ISO/IEC 27001."],

@@ -47,6 +47,7 @@ F("ges-pmb",`
 <p>Caminhos: A-B-D = 12 e A-C-D = 10. O crítico é <b>A-B-D, com 12 dias</b>. A atividade C tem folga de <b>2 dias</b>. Atrasar B atrasa o projeto.</p>
 <p>Para encurtar: <b>crashing</b> põe mais recurso e aumenta o custo. <b>Fast tracking</b> faz em paralelo e aumenta o risco.</p>
 <h4>Valor agregado resolvido</h4>
+<p>A prova usa siglas em português ou em inglês: VP = PV (planejado), VA = EV (agregado), CR = AC (custo real), IDC = CPI (custo) e IDP = SPI (prazo).</p>
 <p>Projeto de R$ 100 mil em 10 meses, com gasto uniforme. No mês 5, há 40% pronto e R$ 50 mil gastos.</p>
 <table><tr><th>Medida</th><th>Conta</th><th>Leitura</th></tr><tr><td>VP</td><td>50 mil</td><td>O planejado até aqui</td></tr><tr><td>VA</td><td>40% de 100 = 40 mil</td><td>O que foi feito, em valor</td></tr><tr><td>CR</td><td>50 mil</td><td>O que foi gasto</td></tr><tr><td>Variação de custo</td><td>VA − CR = −10 mil</td><td>Acima do custo</td></tr><tr><td>Variação de prazo</td><td>VA − VP = −10 mil</td><td>Atrasado</td></tr><tr><td>IDC</td><td>VA ÷ CR = 0,8</td><td>Cada real rende 80 centavos</td></tr><tr><td>IDP</td><td>VA ÷ VP = 0,8</td><td>80% do ritmo</td></tr><tr><td>Estimativa no término</td><td>100 ÷ 0,8 = 125 mil</td><td>Se o ritmo de custo seguir</td></tr></table>
 <p>Atalho: as contas começam com o <b>valor agregado</b>. Resultado negativo ou índice menor que 1 é ruim.</p>
@@ -167,7 +168,7 @@ F("log-var",`
 <p>P(X = 3) = C(5,3) × 0,5³ × 0,5² = 10 × 1/32 = <b>31,25%</b>. Média = 5 × 0,5 = 2,5 acertos. Variância = 1,25.</p>
 <p>Use a binomial quando há número fixo de tentativas, dois resultados, chance constante e independência.</p>
 <h4>Vale a pena chutar?</h4>
-<p>Com +1 por acerto e −1 por erro, o ganho esperado do chute puro é 0,5 × 1 + 0,5 × (−1) = <b>0</b>. Se você tem 70% de segurança, é 0,7 − 0,3 = <b>+0,4</b> por item. A conta mostra quando marcar e quando deixar em branco.</p>
+<p>Com +1 por acerto e −1 por erro, o ganho esperado do chute puro é 0,5 × 1 + 0,5 × (−1) = <b>0</b>. Se você tem 70% de segurança, é 0,7 − 0,3 = <b>+0,4</b> por item. A conta mostra quando marcar e quando deixar em branco. Na regra do BACEN de 2024, o erro tirava só 0,5: o chute puro valia 0,5 − 0,25 = <b>+0,25</b> por item, então compensava responder tudo. Confira a regra do edital novo.</p>
 <h4>Poisson resolvida</h4>
 <p>Uma central recebe em média 2 chamados por hora. A chance de não receber nenhum em uma hora é e⁻² ≈ <b>13,5%</b>. Em duas horas, a média passa a 4: ajuste o λ ao intervalo pedido. Na Poisson, média e variância são iguais.</p>
 <h4>Exponencial</h4>

@@ -10,22 +10,15 @@ window.PREVISTOS = {
   {n:"ANPD", sig:"AN", alvo:"Sugestão de segundo concurso", cor:"#8be9fd", situacao:"Edital publicado", banca:"Cebraspe", vagas:"Dados e Regulação: 10. Tecnologia da Informação: 5", requisito:"Dados e Regulação: graduação em qualquer área. TI: só os cursos listados no edital, como bacharelado em Computação ou Sistemas de Informação, ou licenciatura em Computação", salario:"R$ 17.726,42", taxa:"R$ 160, pagar até 19/02/2027",
    recife:"sim", recifeT:"Prova nas 27 capitais.", 
    fonte:"https://cdn.cebraspe.org.br/concursos/anpd_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf",
-   datas:[["2026-12-28","Abrem as inscrições"],["2027-01-25","Último dia de inscrição"],["2027-04-18","Prova"]]},
-  {n:"CRC PE", sig:"CR", alvo:"Prova da Quadrix em Recife", cor:"#50fa7b", situacao:"Inscrições abertas", banca:"Quadrix", vagas:"Suporte: 1 vaga e 49 de cadastro. Analista de TI: 40 de cadastro", requisito:"Graduação na área de TI, segundo portais. Confirme no edital da Quadrix", salario:"R$ 4.908,39", taxa:"R$ 75, pagar até 20/01/2027",
-   recife:"sim", recifeT:"Prova em Recife.",
-   fonte:"https://www.direcaoconcursos.com.br/noticias/edital-concurso-crc-pe-publicado",
-   datas:[["2027-01-19","Último dia de inscrição"],["2027-04-04","Prova"]]}
+   datas:[["2026-12-28","Abrem as inscrições"],["2027-01-25","Último dia de inscrição"],["2027-04-18","Prova"]]}
  ],
- // nome, taxa de referência, situação de TI, recife, texto de recife, fonte
+ // sem autorização. rec: 1 teve prova em Recife na última, 2 provável, 0 não encontrado
  semData: [
-  ["TRF 5","R$ 110 para Analista e R$ 75 para Técnico (2024)","Técnico de TI previsto","sim na última","Teve prova em Recife em 2024","https://blog.grancursosonline.com.br/concurso-trf-5-edital-publicado-2024/"],
-  ["Banco do Nordeste","R$ 65 (2024)","Área de TI não confirmada","sim na última","Teve prova em Recife em 2024","https://www.direcaoconcursos.com.br/noticias/concurso-banco-do-nordeste-cidades-provas-bnb"],
-  ["CNU 3, ainda não confirmado","R$ 70 (2025)","Se repetir o formato do CNU 2","sim na última","Em 2025 houve 72 locais em Pernambuco","https://www.gov.br/gestao/pt-br/concursonacional/cpnu-2/informacoes-gerais/presskit_cpnu2.pdf"],
-  ["URB e EMLURB Recife (IBFC)","Não encontrada","6 vagas de TI previstas","não encontrado","Cidade de prova ainda não informada","https://blog.grancursosonline.com.br/concurso-recife-emlurb-urb/"],
-  ["TJ PI","R$ 110 para Analista (2022)","TI prevista","não encontrado","Cidade de prova não encontrada","https://www.direcaoconcursos.com.br/noticias/concurso-tj-pi-edital-inscricoes-abertas"],
-  ["TJ ES","R$ 100 (2023)","TI prevista, sem autorização ainda","não encontrado","Cidade de prova não encontrada","https://www.estrategiaconcursos.com.br/blog/concurso-tj-es/"],
-  ["TRT 3 (MG)","R$ 110 para Analista e R$ 90 para Técnico (2022)","O último edital teve TI","não encontrado","Cidade de prova não encontrada","https://blog.grancursosonline.com.br/concurso-trt-mg-inscricao/"],
-  ["TRT 5 (BA)","R$ 110 a R$ 160 (2022)","O último edital teve TI","não encontrado","Cidade de prova não encontrada","https://meusitejuridico.editorajuspodivm.com.br/2022/09/09/edital-publicado-fcc-analista-e-tecnico-trt-5-ba/"]
+  {n:"Tesouro Nacional, áreas de TI",sit:"Pedido de 120 vagas para 2027.",sal:"R$ 18.033,52 no pedido",prova:"Última em 2024, da FGV, nas 27 capitais. Taxa de R$ 160",req:"Em 2024, qualquer graduação",rec:1,f:["https://folha.qconcursos.com/n/concurso-stn-pedido-2027","https://blog.grancursosonline.com.br/concurso-stn/"]},
+  {n:"Senado, Analista de Informática Legislativa",sit:"O orçamento de 2027 prevê 50 vagas para todo o Senado. O concurso atual vale até junho de 2027.",sal:"R$ 25.897,76",prova:"Última em 2022, da FGV, nas capitais. Taxa de R$ 73",req:"Não confirmado",rec:1,f:["https://concursos.estrategia.com/portal/concurso-senado-federal/"]},
+  {n:"ANS, Especialista em Regulação",sit:"Pedido de 174 vagas no cargo, sem área própria de TI.",sal:"R$ 17.726,42",prova:"Última no CNU de 2024, da Cesgranrio. Taxa de R$ 90",req:"Qualquer graduação",rec:2,f:["https://folha.qconcursos.com/n/concursos-agencias-reguladoras","https://blog.grancursosonline.com.br/concurso-ans/"]},
+  {n:"CNU 3",sit:"Ainda não confirmado.",sal:"Depende do órgão",prova:"Em 2025, teve 72 locais em Pernambuco. Taxa de R$ 70",req:"Depende do cargo",rec:2,f:["https://www.gov.br/gestao/pt-br/concursonacional/cpnu-2/informacoes-gerais/presskit_cpnu2.pdf"]},
+  {n:"Polícia Federal, Perito em Informática Forense",sit:"Só expectativa.",sal:"R$ 27.831,70",prova:"Última em 2025. Cidade de prova não encontrada",req:"Em 2025, uma lista de cursos de TI",rec:0,f:["https://blog.grancursosonline.com.br/concurso-policia-federal/"]}
  ],
  fora: [
   ["COFEN","As provas são só no Distrito Federal","https://www.cofen.gov.br/wp-content/uploads/2026/11/Edital-01-2026-Concurso-Cofen.pdf"],
@@ -34,6 +27,12 @@ window.PREVISTOS = {
   ["Sefaz BA","Em 2019, as provas foram em Salvador","https://www.acheconcursos.com.br/concursos-bahia/concurso-sefaz-ba-2019-edital-e-inscricao"],
   ["Receita Federal","Tem prova nas capitais em 21/03/2027, mas sem área de TI","https://www.direcaoconcursos.com.br/noticias/edital-concurso-receita-federal-publicado"],
   ["Banestes","As inscrições acabaram em 11/12/2026","https://www.direcaoconcursos.com.br/noticias/edital-concurso-banestes-publicado-2026"],
-  ["Dataprev","A prova já foi aplicada, em 11/10/2026","https://www.direcaoconcursos.com.br/noticias/edital-concurso-dataprev-publicado"]
+  ["Dataprev","A prova já foi aplicada, em 11/10/2026","https://www.direcaoconcursos.com.br/noticias/edital-concurso-dataprev-publicado"],
+  ["CRC PE","Salário inicial de R$ 4.908,39","https://www.direcaoconcursos.com.br/noticias/edital-concurso-crc-pe-publicado"],
+  ["TRF 5","Previsto só para Técnico de TI, com R$ 9.776,71 no total","https://blog.grancursosonline.com.br/concurso-trf-5-edital-publicado-2024/"],
+  ["Tribunais federais, Analista de TI","Total de R$ 16.040,88, mas com vencimento básico de R$ 6.683,70",""],
+  ["Banco do Nordeste, URB e EMLURB Recife, TJ ES","Salário inicial abaixo de R$ 15 mil",""],
+  ["CGU","A prova já foi aplicada, em 13/12/2026","https://blog.grancursosonline.com.br/concurso-cgu/"],
+  ["Abin","O pedido de concurso foi negado","https://blog.grancursosonline.com.br/concurso-abin/"]
  ]
 };

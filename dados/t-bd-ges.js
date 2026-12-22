@@ -66,7 +66,7 @@ T("ges-iti","ges","ITIL 4","BC",1,
 <table><tr><th>Grupo</th><th>Itens</th></tr><tr><td>Sete princípios</td><td>Foco no valor; comece de onde está; avance de forma iterativa com feedback; colabore e dê visibilidade; pense e trabalhe de forma holística; mantenha simples e prático; otimize e automatize</td></tr><tr><td>Quatro dimensões</td><td>Organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos</td></tr><tr><td>Seis atividades da cadeia</td><td>Planejar, melhorar, engajar, desenhar e transicionar, obter e construir, entregar e suportar</td></tr></table>
 <p>São <b>34 práticas</b>: 14 gerais, 17 de serviço e 3 técnicas.</p>
 <h4>Os que mais se confundem</h4><ul><li><b>Incidente</b>: interrupção não planejada ou queda de qualidade. Objetivo: restaurar rápido.</li><li><b>Problema</b>: causa, conhecida ou não, de um ou mais incidentes.</li><li><b>Erro conhecido</b>: problema analisado e ainda não resolvido.</li><li><b>Requisição de serviço</b>: pedido normal do usuário.</li><li><b>Mudança</b>: padrão (pré-autorizada), normal ou emergencial.</li></ul>
-<h4>Acordos</h4><p><b>SLA</b>: com o cliente. <b>OLA</b>: entre áreas internas. <b>Contrato de apoio</b>: com fornecedor.</p>
+<h4>E a ITIL 5?</h4><p>Saiu em 2026. Mantém os sete princípios, as quatro dimensões e as 34 práticas, muda o agrupamento delas e troca a cadeia de valor de serviço por um ciclo de vida de produto e serviço. Enquanto o edital não citar a versão 5, estude a 4. Se o enunciado disser a versão, siga o enunciado.</p>
 <h4>ITIL v3 (ainda aparece)</h4><p>Estratégia, desenho, transição, operação e melhoria contínua de serviço.</p>`,
 ["Incidente restaura o serviço. Problema busca a causa.","ITIL 4 tem práticas. Processo é só uma parte delas.","Service desk é ponto de contato; não resolve tudo sozinho."],
 [["Quantas práticas há na ITIL 4?","34."],["Acordo entre áreas internas?","OLA."],["Troca de senha é incidente?","Não. É requisição de serviço."]],
@@ -79,8 +79,7 @@ T("ges-cob","ges","COBIT 2019 e governança de TI","BC",2,
 `<table><tr><th>Domínio</th><th>Tipo</th><th>Objetivos</th></tr><tr><td>EDM: Avaliar, Dirigir e Monitorar</td><td>Governança</td><td>5</td></tr><tr><td>APO: Alinhar, Planejar e Organizar</td><td>Gestão</td><td>14</td></tr><tr><td>BAI: Construir, Adquirir e Implementar</td><td>Gestão</td><td>11</td></tr><tr><td>DSS: Entregar, Servir e Suportar</td><td>Gestão</td><td>6</td></tr><tr><td>MEA: Monitorar, Avaliar e Analisar</td><td>Gestão</td><td>4</td></tr></table><p>Total: <b>40 objetivos</b>. O COBIT 5 tinha 37 processos.</p>
 <h4>Seis princípios do sistema de governança</h4><p>Entregar valor às partes interessadas; abordagem holística; sistema dinâmico; governança distinta da gestão; adaptado às necessidades da organização; sistema de ponta a ponta.</p>
 <h4>Sete componentes</h4><p>Processos; estruturas organizacionais; princípios, políticas e procedimentos; informação; cultura, ética e comportamento; pessoas, habilidades e competências; serviços, infraestrutura e aplicações.</p>
-<h4>Outros pontos</h4><p><b>Fatores de desenho</b> adaptam o sistema à organização (estratégia, porte, risco, ameaças). A <b>cascata de objetivos</b> liga a necessidade das partes ao objetivo de TI. O desempenho usa níveis de capacidade de 0 a 5.</p>
-<h4>ISO/IEC 38500</h4><p>Governança corporativa de TI: tarefas de avaliar, dirigir e monitorar, a cargo da direção.</p>`,
+<h4>Outros pontos</h4><p><b>Fatores de desenho</b> adaptam o sistema à organização (estratégia, porte, risco, ameaças). A <b>cascata de objetivos</b> liga a necessidade das partes ao objetivo de TI. O desempenho usa níveis de capacidade de 0 a 5.</p>`,
 ["Só o domínio EDM é de governança.","COBIT diz o que alcançar. ITIL detalha o gerenciamento de serviços.","MEA monitora como gestão. EDM monitora como governança."],
 [["Quantos objetivos tem o COBIT 2019?","40."],["Domínio de governança?","EDM."],["Quem responde pela governança?","A alta direção, em geral o conselho."]],
 [["No COBIT 2019, o domínio APO reúne os objetivos de governança.",false,"APO é de gestão. Governança é EDM."],
@@ -89,13 +88,10 @@ T("ges-cob","ges","COBIT 2019 e governança de TI","BC",2,
 
 T("ges-pmb","ges","PMBOK e gestão de projetos","BC",2,
 "Projeto é temporário e gera resultado único. Confira qual edição do PMBOK o edital ou o enunciado cita.",
-`<table><tr><th>Edição</th><th>Organização</th></tr><tr><td>6ª (2017)</td><td>5 grupos de processos, 10 áreas de conhecimento e 49 processos</td></tr><tr><td>7ª (2021)</td><td>12 princípios e 8 domínios de desempenho</td></tr><tr><td>8ª (2025)</td><td>Reduz os princípios e volta a detalhar processos: confira no guia antes de decorar números</td></tr></table>
+`<table><tr><th>Edição</th><th>Organização</th></tr><tr><td>6ª (2017)</td><td>5 grupos de processos, 10 áreas de conhecimento e 49 processos</td></tr><tr><td>7ª (2021)</td><td>12 princípios e 8 domínios de desempenho</td></tr><tr><td>8ª (2025)</td><td>6 princípios, 7 domínios de desempenho e 5 áreas de foco. Volta a detalhar processos</td></tr></table>
 <h4>Cinco grupos</h4><p>Iniciação, planejamento, execução, monitoramento e controle, encerramento. O <b>termo de abertura</b> autoriza o projeto e nasce na iniciação.</p>
 <h4>Dez áreas (6ª edição)</h4><p>Integração, escopo, cronograma, custos, qualidade, recursos, comunicações, riscos, aquisições e partes interessadas.</p>
-<h4>Ferramentas</h4><p><b>EAP</b>: decompõe as entregas até o pacote de trabalho. <b>Caminho crítico</b>: a sequência mais longa, que define a duração mínima; folga zero. <b>Restrição</b>: limite imposto. <b>Premissa</b>: suposição tida como verdadeira.</p>
-<h4>Valor agregado</h4><p><code>CV = EV - AC</code>, <code>SV = EV - PV</code>, <code>CPI = EV/AC</code>, <code>SPI = EV/PV</code>. Índice abaixo de 1 é ruim. Com PV = 100, EV = 80 e AC = 90: CPI de 0,89 (gastando mais) e SPI de 0,80 (atrasado).</p>
-<h4>Riscos</h4><p>Ameaça: prevenir, transferir, mitigar, aceitar ou escalar. Oportunidade: explorar, compartilhar, melhorar, aceitar ou escalar.</p>
-<h4>PMO</h4><p>De suporte (orienta), de controle (exige conformidade) e diretivo (gerencia os projetos).</p>`,
+<h4>Ferramentas</h4><p><b>EAP</b>: decompõe as entregas até o pacote de trabalho. <b>Caminho crítico</b>: a sequência mais longa, que define a duração mínima; folga zero. <b>Restrição</b>: limite imposto. <b>Premissa</b>: suposição tida como verdadeira.</p>`,
 ["Risco pode ser positivo (oportunidade).","Grupo de processos não é fase do projeto.","Definir escopo pertence ao planejamento, não à iniciação."],
 [["CPI de 1,2 indica o quê?","Custo abaixo do previsto para o que foi entregue."],["Que documento autoriza o projeto?","Termo de abertura."],["Folga total do caminho crítico?","Zero, em regra."]],
 [["O termo de abertura do projeto é elaborado no grupo de processos de encerramento.",false,"É da iniciação."],

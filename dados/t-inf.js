@@ -57,8 +57,7 @@ kind: Service
 metadata: { name: provas }
 spec:
   selector: { app: provas }     # liga aos Pods com esta label
-  ports: [ { port: 80, targetPort: 8080 } ]</pre>
-<h4>Sondas</h4><p><b>Liveness</b>: reinicia se falhar. <b>Readiness</b>: tira do tráfego se falhar. <b>Startup</b>: protege quem demora a iniciar.</p>`,
+  ports: [ { port: 80, targetPort: 8080 } ]</pre>`,
 ["O scheduler escolhe o nó, mas não executa o contêiner. Quem garante a execução é o kubelet.","Secret vem apenas codificado em base64 por padrão. Isso não é criptografia.","Um Pod não se divide entre dois nós."],
 [["Onde fica o estado do cluster?","No etcd."],["Sonda que reinicia o contêiner?","Liveness."],["Objeto que garante um Pod por nó?","DaemonSet."]],
 [["O kube-scheduler é o componente que armazena o estado do cluster Kubernetes.",false,"O estado fica no etcd. O scheduler escolhe o nó dos Pods."],
@@ -83,11 +82,9 @@ T("inf-obs","inf","Infraestrutura como código e observabilidade","B",1,
 "Infraestrutura como código descreve o ambiente em arquivo versionado. Observabilidade se apoia em métricas, logs e traces.",
 `<h4>Infraestrutura como código</h4><table><tr><th>Ferramenta</th><th>Foco</th><th>Como age</th></tr><tr><td>Terraform</td><td>Provisionar recursos</td><td>Declarativo, guarda arquivo de estado</td></tr><tr><td>Ansible</td><td>Configurar máquinas</td><td>YAML, sem agente, por SSH ou WinRM</td></tr><tr><td>Puppet e Chef</td><td>Configurar máquinas</td><td>Em geral com agente</td></tr></table>
 <p><b>Declarativo</b>: diz o resultado desejado. <b>Imperativo</b>: diz os passos. <b>Idempotência</b>: rodar de novo não muda o que já está certo. <b>Drift</b>: diferença entre o código e o ambiente real.</p>
-<h4>Três pilares</h4><p><b>Métrica</b>: número no tempo. <b>Log</b>: registro de evento. <b>Trace</b>: caminho de uma requisição entre serviços.</p>
 <h4>Prometheus</h4><p>Coleta por <b>pull</b> em endpoints <code>/metrics</code>, guarda séries temporais e consulta com PromQL. Tipos: <b>counter</b> (só sobe ou zera no reinício), <b>gauge</b> (sobe e desce), <b>histogram</b> e <b>summary</b>. O <b>Alertmanager</b> envia os alertas.</p>
 <h4>Grafana</h4><p>Mostra painéis a partir de várias fontes de dados. Em geral não armazena as métricas: consulta a fonte.</p>
-<h4>APM</h4><p>Acompanha desempenho da aplicação, com tempo de resposta, erros e traces. OpenTelemetry padroniza a coleta.</p>
-<h4>SRE</h4><p><b>SLI</b> é a medida, <b>SLO</b> é a meta, <b>SLA</b> é o acordo com consequência.</p>`,
+<h4>APM</h4><p>Acompanha desempenho da aplicação, com tempo de resposta, erros e traces. OpenTelemetry padroniza a coleta.</p>`,
 ["Ansible não exige agente instalado no nó gerenciado.","Counter não diminui, salvo ao reiniciar. Uso de memória é gauge.","Prometheus coleta e armazena. Grafana visualiza."],
 [["Temperatura de um servidor: counter ou gauge?","Gauge."],["O que é drift?","Diferença entre o ambiente real e o descrito em código."],["Linguagem de consulta do Prometheus?","PromQL."]],
 [["O Ansible exige a instalação de um agente em cada servidor gerenciado.",false,"Ele é agentless: usa SSH ou WinRM."],
@@ -98,10 +95,7 @@ T("inf-ha","inf","Alta disponibilidade, virtualização, RAID e backup","BC",2,
 "Failover passa a carga para o reserva. Failback devolve ao principal depois do conserto.",
 `<h4>Disponibilidade</h4><p><code>Disponibilidade = MTBF / (MTBF + MTTR)</code>. Com 99,9% ao ano, a parada é de cerca de 8 horas e 46 minutos. Em série, multiplique as disponibilidades. Em paralelo: <code>1 - (1-a)(1-b)</code>.</p>
 <p><b>RPO</b>: quanto dado aceito perder. <b>RTO</b>: quanto tempo aceito ficar parado.</p>
-<h4>Virtualização</h4><p><b>Tipo 1</b> (bare-metal): ESXi, Hyper-V, KVM. <b>Tipo 2</b> (sobre um sistema operacional): VirtualBox, VMware Workstation. <b>Migração ao vivo</b> move a máquina virtual ligada, com interrupção mínima.</p>
-<h4>RAID</h4><table><tr><th>Nível</th><th>Mínimo</th><th>Tolera</th><th>Capacidade útil</th></tr><tr><td>0</td><td>2</td><td>Nenhum disco</td><td>100%</td></tr><tr><td>1</td><td>2</td><td>1 disco no par</td><td>50%</td></tr><tr><td>5</td><td>3</td><td>1 disco</td><td>n - 1</td></tr><tr><td>6</td><td>4</td><td>2 discos</td><td>n - 2</td></tr><tr><td>10</td><td>4</td><td>1 por espelho</td><td>50%</td></tr></table>
-<h4>Backup</h4><p><b>Completo</b>: tudo. <b>Diferencial</b>: o que mudou desde o último completo; restaura com 2 conjuntos. <b>Incremental</b>: o que mudou desde o último backup; restaura com o completo e todos os incrementais. Regra 3-2-1: três cópias, duas mídias, uma fora do local.</p>
-<h4>Armazenamento</h4><p><b>DAS</b> ligado direto, <b>NAS</b> por arquivo na rede (NFS, SMB), <b>SAN</b> por bloco (Fibre Channel, iSCSI).</p>`,
+<h4>Virtualização</h4><p><b>Tipo 1</b> (bare-metal): ESXi, Hyper-V, KVM. <b>Tipo 2</b> (sobre um sistema operacional): VirtualBox, VMware Workstation. <b>Migração ao vivo</b> move a máquina virtual ligada, com interrupção mínima.</p>`,
 ["RAID não é backup: exclusão indevida é replicada.","O incremental grava mais rápido e restaura mais devagar que o diferencial.","RAID 0 melhora desempenho e não tem redundância."],
 [["RPO mede tempo parado ou dado perdido?","Dado perdido."],["RAID 6 com 6 discos de 2 TB: capacidade útil?","8 TB."],["Voltar ao servidor principal após o conserto?","Failback."]],
 [["O RAID 5 tolera a falha simultânea de dois discos.",false,"Tolera apenas um. O RAID 6 tolera dois."],
