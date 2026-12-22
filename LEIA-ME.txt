@@ -1,0 +1,16 @@
+CONCURSOS TI: BACEN E COFEN
+
+Como abrir
+  Dê dois cliques em index.html. Funciona sem internet, menos os links para
+  os cadernos de prova. O progresso fica no navegador: use sempre o mesmo e
+  exporte uma cópia no fim da página Início.
+
+O que atualizar quando sair o edital do BACEN
+  dados/concursos.js   edital, data da prova, inscrição, banca, formato e pesos
+  dados/plano.js       datas e conteúdo de cada semana
+
+Outros arquivos
+  dados/provas.js      gabaritos e assunto de cada item
+                       (CREMESE, CRO SP, CRF PR e TCE-PE: gabarito preliminar)
+  dados/t-*.js         matérias, cartões e questões inéditas
+  assets/              aparência e funcionamento
