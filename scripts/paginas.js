@@ -10,7 +10,7 @@ const slug = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "
 const rotas = {
   "materias": "Matérias", "materias/todas/C": "Matérias extras", "edital": "Edital verticalizado", "revisoes": "Revisões",
   "caderno": "Questões de prova", "provas": "Provas anteriores", "questoes": "Questões inéditas", "discursivas": "Discursivas",
-  "desempenho": "Desempenho", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai",
+  "desempenho": "Desempenho", "onde-melhorar": "Onde melhorar", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai",
   "bacen": "Banco Central do Brasil", "concursos": "Concursos de TI previstos", "metodo": "Método"
 };
 Object.values(MATERIAS).filter(m => !m.fora).forEach(m => rotas["materias/" + slug(m.n)] = m.n);
