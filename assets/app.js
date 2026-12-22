@@ -159,41 +159,23 @@ function main(h){$("#conteudo").innerHTML=L(h);}
 
 var DSEM=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"],MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 /* --- trilha (início) --- */
-function noTrilha(w,i,k,at){var x=item(i),t=TP[i],f=feito(w,i),pv=i.indexOf("prova:")===0,d=t?dominio(i).n:0,c=t?cor(t.m):pv?"#d9a400":"#22a35a",dx=[0,38,62,38][k%4];
-  return '<div class="no'+(f?" ok":"")+(at?" at":"")+(t?"":" gr2")+'" style="--c:'+c+';--dx:'+dx+'px">'+(at?'<span class="balao">Comece aqui</span>':"")+'<button data-no="'+w+'|'+i+'" aria-expanded="false" aria-label="'+esc(x.t)+(f?", feito":"")+'">'+ic(f&&!t?"ok":t?t.m:pv?"trof":"dis")+'</button><span class="nm">'+(t?t.t:x.t.replace(/^Prova: |^Discursiva: /,""))+'</span>'+(t&&(f||d)?estrelas(d):"")+'</div>';}
-/* arruma as bolinhas em vai e vem e liga uma à outra com um pontilhado; medido na tela, porque as fileiras mudam conforme a largura */
-function ligaTrilha(){
-  var tri=$(".tri"),sv=$("#cam");if(!tri||!sv)return;
-  var W=tri.clientWidth,deit=W>=700,o=tri.getBoundingClientRect(),h="";tri.classList.toggle("deit",deit);
-  $$(".nos",tri).forEach(function(g){
-    var l=$$(".no",g),um=Math.floor(W/190),cabe=l.length<=um?um:Math.max(3,Math.floor((W-130)/190)),N=Math.ceil(l.length/Math.ceil(l.length/cabe));
-    g.style.gridTemplateColumns=deit?"repeat("+N+",minmax(0,236px))":"";
-    l.forEach(function(n,k){var r=Math.floor(k/N),c=r%2?N-1-k%N:k%N;n.style.gridArea=deit?(r+1)+"/"+(c+1):"";n.style.setProperty("--dy",c%2?"44px":"0px");});
-    var B=l.map(function(n){var b=$("button",n).getBoundingClientRect(),at=n.classList.contains("at")?12:0;return {x:b.left+b.width/2-o.left,y:b.top+b.height/2-o.top+3,w:b.width/2+16+at,h:b.height/2+18+at,ok:n.classList.contains("ok"),at:at};});
-    B.forEach(function(b,k){if(!k)return;var a=B[k-1],d,m,s;
-      if(!deit){s=(b.x-a.x)*.3;d="M"+(a.x+s)+" "+(a.y+a.h-4)+"L"+(b.x-s)+" "+(b.y-b.h+4);}
-      else if(k%N){s=b.x>a.x?1:-1;m=(a.x+b.x)/2;d="M"+(a.x+s*a.w)+" "+a.y+"C"+m+" "+a.y+" "+m+" "+b.y+" "+(b.x-s*b.w)+" "+b.y;}
-      else {s=Math.floor(k/N)%2?1:-1;m=a.x+s*(a.w+78);d="M"+(a.x+s*a.w)+" "+a.y+"C"+m+" "+a.y+" "+m+" "+b.y+" "+(b.x+s*b.w)+" "+b.y;}
-      h+='<path d="'+d+'"'+(a.ok&&(b.ok||b.at)?' class="f"':"")+'/>';});
-  });
-  sv.innerHTML=h;$$("path",sv).forEach(function(p){var t=p.getTotalLength();p.style.strokeDasharray="0 "+t/Math.max(1,Math.round(t/16))*.9999;});
-}
+function noTrilha(w,i,k,at,ant){var x=item(i),t=TP[i],f=feito(w,i),pv=i.indexOf("prova:")===0,c=t?cor(t.m):pv?"#d9a400":"#22a35a";
+  return '<div class="no'+(f?" ok":"")+(at?" at":"")+(ant&&(f||at)?" veio":"")+'" style="--c:'+c+';--f:'+(1+Math.floor(k/3))+'">'+(at?'<span class="balao">Comece aqui</span>':"")+'<button data-no="'+w+'|'+i+'" aria-expanded="false" aria-label="'+esc(x.t)+(f?", feito":"")+'"><span class="bol">'+ic(f&&!t?"ok":t?t.m:pv?"trof":"dis")+'</span><span class="tx"><b>'+(t?t.t:x.t.replace(/^Prova: |^Discursiva: /,""))+'</b><small>'+(t?MATERIAS[t.m].n:pv?"Prova inteira":"Discursiva")+'</small>'+(t?estrelas(dominio(i).n):"")+'</span></button></div>';}
 R[""]=function(){
   var at=semAtual(),pr=null,v=vencidos().length+cartoes().length,ver=R.ver==null?at:R.ver,n=PLANO.semanas.length;
   var ordem=function(w){var s=PLANO.semanas[w];if(!s)return PLANO.depois.itens;var a=s.ti.slice(),b=s.base.slice(),o=[],tr=s.treino.slice();if(w===0)o.push(tr.shift());while(a.length||b.length){if(a.length)o.push(a.shift());if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o.concat(tr);};
   var un=function(w){var s=PLANO.semanas[w],l=ordem(w),f=l.filter(function(i){return feito(w,i);}).length;
-    return '<section class="un" id="u'+w+'" style="--c:'+["#7c5cff","#0e9fd8","#e0457b","#0f9f7a","#e0701a"][w%5]+'"><header><div><p>'+(s?"Semana "+(w+1)+", "+br(s.ini)+" a "+br(s.fim):"A partir de 01/03/2027")+(w===at?", agora":"")+'</p><h2>'+(s?s.nome:"Até a prova")+'</h2>'+(s?s.nota?'<p class="av">'+s.nota+'</p>':w===at?'<p class="av">Clique em uma bolinha para começar.</p>':"":'<p class="av">'+PLANO.depois.nota+'</p>')+'</div>'+(w===at?siri(f===l.length?"festa":"estuda"):"")+'<span class="cont"><b>'+f+'/'+l.length+'</b></span></header>'+
-      '<div class="nos">'+l.map(function(i,k){var e=!pr&&w>=at&&!feito(w,i);if(e)pr=i;return noTrilha(w,i,k,e);}).join("")+'</div></section>';};
+    return '<section class="un" id="u'+w+'" style="--c:'+["#7c5cff","#0e9fd8","#e0457b","#0f9f7a","#e0701a"][w%5]+'"><header><div><p>'+(s?"Semana "+(w+1)+", "+br(s.ini)+" a "+br(s.fim):"A partir de 01/03/2027")+(w===at?", agora":"")+'</p><h2>'+(s?s.nome:"Até a prova")+'</h2>'+(s?s.nota?'<p class="av">'+s.nota+'</p>':w===at?'<p class="av">Clique em um tópico para começar.</p>':"":'<p class="av">'+PLANO.depois.nota+'</p>')+'</div>'+(w===at?siri(f===l.length?"festa":"estuda"):"")+'<span class="cont"><b>'+f+'/'+l.length+'</b></span></header>'+
+      '<div class="nos">'+l.map(function(i,k){var e=!pr&&w>=at&&!feito(w,i);if(e)pr=i;return noTrilha(w,i,k,e,k>0&&feito(w,l[k-1]));}).join("")+'</div></section>';};
   var ini=Math.min(ver,at),us="";for(var w=ini;w<=Math.min(n,Math.max(ver,at)+1);w++)us+=un(w);var fimU=Math.min(n,Math.max(ver,at)+1);
   var ms=listaMissoes(),ag=agenda().slice(0,3);
-  main('<h1 class="so">Trilha de estudos</h1><div class="casa"><div class="tri"><svg id="cam" aria-hidden="true"></svg>'+(ini>0?'<p class="cen"><button class="btn lim" id="antes">Ver a semana anterior</button></p>':"")+us+(fimU<n?'<p class="cen"><button class="btn lim" id="depois">Ver mais semanas</button></p>':"")+'</div><aside class="dir">'+
+  main('<h1 class="so">Trilha de estudos</h1><div class="casa"><div class="tri">'+(ini>0?'<p class="cen"><button class="btn lim" id="antes">Ver a semana anterior</button></p>':"")+us+(fimU<n?'<p class="cen"><button class="btn lim" id="depois">Ver mais semanas</button></p>':"")+'</div><aside class="dir">'+
   (v?'<a class="cx chama rv" href="#/revisoes">'+siri("estuda")+'<div><h3>'+pl(v,"revisão","revisões")+' para hoje</h3><p class="m p">Revise antes de abrir assunto novo.</p></div></a>':"")+
   '<section class="cx"><h3>Missões de hoje</h3>'+ms.map(function(m){var p=Math.min(1,m[1]/m[2]);return '<div class="mis'+(p===1?" ok":"")+'">'+ic(p===1?"ok":m[3]==="meta"?"raio":m[3]==="q"?"cad":"mat")+'<div><b>'+m[0]+'</b><i class="mb"><i style="width:'+100*p+'%"></i></i></div><span>'+Math.min(m[1],m[2])+'/'+m[2]+'</span></div>';}).join("")+'<p class="m p">Cada missão vale '+PT.missao+' pontos.</p><div class="metas" role="group" aria-label="Meta diária">'+[["30","Leve"],["50","Normal"],["100","Forte"]].map(function(x){return '<button data-a="meta" data-i="'+x[0]+'" aria-pressed="'+(S.meta===+x[0])+'">'+x[1]+'<small>'+x[0]+' pontos</small></button>';}).join("")+'</div></section>'+
   '<section class="cx"><h3>Sua constância</h3>'+semana7()+'</section>'+
   '<section class="cx"><h3>Datas de concurso</h3><ul class="agenda">'+ag.map(linhaAg).join("")+'</ul><p><a href="#/previstos">Ver concursos previstos</a></p></section>'+
   '<section class="cx"><h3>Cópia do progresso</h3><p class="m p">Tudo fica só neste navegador. Exporte de vez em quando.</p><div class="lin"><button class="btn mini" data-a="exporta">Exportar</button><button class="btn mini lim" data-a="importa">Importar</button><input type="file" id="arq" accept="application/json,.json" hidden></div></section></aside></div><div id="pop" hidden></div>');
   if($("#antes"))$("#antes").onclick=function(){R.ver=ini-1;rota(true);};if($("#depois"))$("#depois").onclick=function(){R.ver=fimU;rota(true);};
-  ligaTrilha();var ro=new ResizeObserver(ligaTrilha);ro.observe($(".tri"));solta=function(){ro.disconnect();};
   var pop=$("#pop"),ab=null,fecha=function(){if(ab){ab.setAttribute("aria-expanded","false");ab=null;}pop.hidden=true;};
   $("#conteudo").onclick=function(e){var b=e.target.closest("[data-no]");if(!b){if(!e.target.closest("#pop"))fecha();return;}if(ab===b)return fecha();fecha();ab=b;b.setAttribute("aria-expanded","true");
     var x=b.dataset.no.split("|"),w=+x[0],i=x[1],t=TP[i],pv=PV[i.slice(6)],q=item(i),d=t&&dominio(i);
