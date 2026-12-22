@@ -11,6 +11,6 @@ O que atualizar quando sair o edital do BACEN
 
 Outros arquivos
   dados/provas.js      gabaritos e assunto de cada item
-                       (CREMESE, CRO SP, CRF PR e TCE-PE: gabarito preliminar)
+                       (preliminares: CREMESE, CRO SP, CRF PR, TCE-PE e CFO 2022)
   dados/t-*.js         matérias, cartões e questões inéditas
   assets/              aparência e funcionamento

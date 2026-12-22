@@ -1,7 +1,8 @@
 /* PROVAS ANTERIORES. gab: C, E (certo/errado) ou A a E; X = anulada.
    disc: matéria do bloco da prova. top: tópico do site que cobre o item. A classificação é nossa, feita a partir do caderno. */
 (function(){
-function g(s){return s.replace(/\s/g,"").split("");}
+/* de: número da primeira questão. Provas que só têm a parte específica começam em 51 ou 71. */
+function g(s,de){var a=[];s.replace(/\s/g,"").split("").forEach(function(x,i){a[(de||1)-1+i]=x;});return a;}
 function r(s){var o={};s.split(";").forEach(function(p){p=p.trim();if(!p)return;var a=p.split(":");a[0].split(",").forEach(function(x){var b=x.split("-");for(var i=+b[0];i<=+(b[1]||b[0]);i++)o[i]=a[1];});});return o;}
 var BQ=[["Básicos",1,40,10],["Complementares",41,70,8],["Específicos",71,120,12]];
 var QC="https://arquivos.qconcursos.com/prova/";
@@ -70,4 +71,94 @@ window.PROVAS=[
  disc:r("1-6:por;7-9:log;10-16:out;17-20:dad;21-25:con;26-30:adm;31-44:out;45-47:seg;48-52:ges;53-59:seg;60:inf;61-68:eng;69-73:bd;74-80:dad"),
  top:r("1-2:por-int;3-4:por-coe;5-6:por-int;7:log-var;8:log-com;9:log-est;17:bd-sql;18:dad-big;19:dad-ml;20:dad-llm;21-22:con-est;25:con-dir;26:adm-ato;27:con-dir;29:adm-lai;45-46:seg-nor;47:seg-owa;49:ges-cob;50:ges-bpm;51:ges-iti;53:seg-iam;54:inf-nuv;55-56:seg-cri;57-58:seg-nor;59:seg-lgpd;60:inf-k8s;61-62:eng-agil;63:eng-req;64:eng-arq;65:eng-test;66:eng-gof;67-68:eng-devops;69:bd-mod;70:bd-tra;71-72:bd-sql;73:bd-nos;74-75:dad-ml;76-78:dad-llm;79:dad-big;80:dad-ml")}
 ];
+var EG="https://www.estudegratis.com.br/images/provas/",ET="https://eticaconcursos.com.br/provas/arquivos/",FG="https://conhecimento.fgv.br/sites/default/files/concursos/";
+var M1=" O desconto de 1 ponto por erro é o padrão da banca: confira no edital da época.";
+window.PROVAS=window.PROVAS.concat([
+{id:"bacen13",nome:"BACEN 2013, Analista, Análise e Desenvolvimento de Sistemas",banca:"Cebraspe",ano:2013,tipo:"CE",erro:-1,horas:2.5,grupo:"bacen",
+ serve:"A prova de TI do BACEN anterior à de 2024. Só a parte específica, itens 51 a 120.",
+ pdf:"https://cdn.cebraspe.org.br/concursos/BACEN_13_ANALISTA_TECNICO/arquivos/BACEN13_001_01.pdf",fonte:"https://cdn.cebraspe.org.br/concursos/BACEN_13_ANALISTA_TECNICO/arquivos/Gab_definitivo_BACEN13_001_01.PDF",status:"definitivo",
+ nota:"Quatro itens anulados."+M1,blocos:[["Específicos",51,120,null]],
+ gab:g("EECCXEEXECCCECEEEECC CECCECCEECECCECECECC EECCXCCEEEEECEEEECXE CECEECEEEE",51),
+ disc:r("51-58:inf;59-63:ges;64-83:eng;84:bd;85-96:eng;97-100:bd;101-108:eng;109-112:dad;113-120:ges"),
+ top:r("53:inf-lin;55:inf-osi;58:inf-ha;59-60:ges-pmb;61:ges-iti;62:ges-cob;63,74-75:eng-agil;69,72:eng-uml;70:bd-mod;71,85:eng-arq;73:eng-req;78-82,93-94:eng-front;83:eng-web;86:eng-api;88:inf-nuv;89-92:eng-cod;95-96:eng-test;97-100:bd-sql;109-111:dad-big;113-119:ges-bpm")},
+{id:"dperj14",nome:"DPE RJ 2014, Desenvolvimento de Sistemas (Tipo 1)",banca:"FGV",ano:2014,tipo:"ME",erro:0,horas:4,grupo:"fgv",
+ serve:"FGV em desenvolvimento: orientação a objetos, SOA, UML e SQL Server.",
+ pdf:FG+"nsce003_analista_de_desenvolvimento_de_sistemas_-_tipo_1_-_formatada.pdf",fonte:FG+"dpgerj_gabarito_definitivo.pdf",status:"definitivo",
+ nota:"As questões 21 a 30 tratam da legislação da Defensoria do RJ e não servem para os seus concursos.",blocos:[["Gerais e direito",1,40,null],["TI",41,80,null]],
+ gab:g("CCEAECBDDCCEADBCCCBA ECEBCEADACDDACBECDBA DCECDDDBCAADEECCBDBC ECEDDBBEBABAAEAEABCA"),
+ disc:r("1-20:por;21-30:out;31-35:con;36-40:adm;41-44:inf;45:bd;46-49:inf;50-65:eng;66:seg;67-75:eng;76-80:bd"),
+ top:r("1-3,7-10,12-16,18-20:por-int;4:por-pon;5,17:por-coe;6,11:por-sin;31,35:con-est;32,34:con-dir;36-37,40:adm-ato;38:adm-811;39:adm-lic;43,51-52,56,68-72:eng-cod;46-47:inf-osi;48-49:inf-red;50,59-60:eng-uml;54:eng-front;55:eng-agil;61:eng-gof;62-65,74:eng-api;67:eng-test;76,79-80:bd-sql")},
+{id:"cfa15",nome:"CFA 2015, Analista de Sistemas",banca:"Quadrix",ano:2015,tipo:"ME",erro:0,horas:4,grupo:"quadrix",
+ serve:"Conselho federal, como o COFEN. Na época, a Quadrix usava 5 alternativas.",
+ pdf:EG+"33705-quadrix-2015-cfa-analista-de-sistemas-informatica-prova.pdf",fonte:EG+"33705-quadrix-2015-cfa-analista-de-sistemas-informatica-gabarito.pdf",status:"definitivo",
+ nota:"Uma questão anulada (48). As questões 48 a 50 são sobre o próprio CFA.",blocos:[["Básicos",1,20,null],["Específicos",21,50,null]],
+ gab:g("CBAEDEBCBEEACBDCADEBEBEAB DCADDEDBDEBDEBACBAEBACXCD"),
+ disc:r("1-5:por;6-10:log;11-20:ati;21:inf;22-26:eng;27-30:ges;31-38:eng;39-43:bd;44-45:ges;46-47:eng;48-50:out"),
+ top:r("1-2,4-5:por-int;3:por-coe;6:log-mat;7:log-pro;8-10:log-com;23-24,46-47:eng-uml;27-30:ges-pmb;32,34-35:eng-req;33:eng-test;39-41:bd-mod;43:bd-tra;44-45:ges-iti")},
+{id:"ibge16",nome:"IBGE 2016, Desenvolvimento de Sistemas (Tipo 2)",banca:"FGV",ano:2016,tipo:"ME",erro:0,horas:4,grupo:"fgv",
+ serve:"FGV com muito SQL, código para ler, estatística e inglês.",
+ pdf:FG+"ibge/Prova120416ibge_-___IBGE_Analista_-_Analise_de_Sistemas_-_Desenvolvimento_de_Sistemas_(AN-ANSD)_Tipo_2.pdf",fonte:FG+"ibge/ibge_analista_gabarito_definitivo_retificado16.05.pdf",status:"definitivo",
+ nota:"Duas questões anuladas (28 e 36).",blocos:[["Básicos",1,30,null],["Específicos",31,60,null]],
+ gab:g("CACAEEDDAEADEBEDABCB EDADDBEXCDEBACCXEDCB EEBAEBEABEDDADABEDCE"),
+ disc:r("1-10:por;11-20:ing;21-30:log;31-40:bd;41:eng;42:inf;43:bd;44-53:eng;54:inf;55:seg;56-60:eng"),
+ top:r("1-2,5,9:por-coe;3,6-8,10:por-int;4:por-pon;11-18,20:ing-lei;19:ing-gra;21:log-mat;22,24,30:log-com;23,28:log-var;25-26,29:log-pro;27:log-est;31-32,34-37,40,43:bd-sql;33:bd-mod;41,44,46,53:eng-cod;42,54:inf-osi;45,60:eng-uml;48,50:eng-front;55:inf-red;56:eng-gof;57:eng-test;59:eng-req")},
+{id:"sedf17",nome:"SEDF 2017, Tecnologia da Informação",banca:"Cebraspe",ano:2017,tipo:"CE",erro:-1,horas:2,grupo:"cebraspe",
+ serve:"Só a parte específica, itens 71 a 120: engenharia de software, segurança e gestão.",
+ pdf:EG+"40673-cespe-2017-sedf-analista-de-gestao-educacional-tecnologia-da-informacao-prova.pdf",fonte:EG+"40673-cespe-2017-sedf-analista-de-gestao-educacional-tecnologia-da-informacao-gabarito.pdf",status:"definitivo",
+ nota:"Dois itens anulados (88 e 98)."+M1,blocos:[["Específicos",71,120,null]],
+ gab:g("CEECECCECEECCECECXEC CECEECCXCCEECEECCEEE CCECECEECC",71),
+ disc:r("71-74:seg;75-78:eng;79-81:ges;82-98:eng;99:inf;100-101:eng;102-103:bd;104-106:dad;107:inf;108:eng;109:bd;110-114:seg;115:eng;116:ges;117:inf;118-119:dad;120:inf"),
+ top:r("71-74,113-114:seg-nor;79-81:ges-pmb;82-85:eng-agil;86-88:eng-uml;89-91:eng-req;92-95:eng-gof;96-97:eng-api;98,115:eng-front;99:inf-nuv;104-106,118:dad-big;109:bd-mod;110-111:seg-owa;112:seg-cri;116:ges-iti;119:dad-ml;120:inf-ha")},
+{id:"corenrs18",nome:"COREN RS 2018, Tecnologia da Informação",banca:"Quadrix",ano:2018,tipo:"ME",erro:0,horas:4,grupo:"quadrix",
+ serve:"Conselho de enfermagem, com a Lei 5.905 e outras normas da área. A discursiva foi sobre ITIL.",
+ pdf:ET+"prova/quadrix-2018-coren-rs-analista-tecnologia-da-informacao-prova.pdf",fonte:ET+"gabarito/quadrix-2018-coren-rs-analista-tecnologia-da-informacao-gabarito.pdf",status:"sem indicação",
+ nota:"O arquivo do gabarito é de 03/10/2018 e não diz se é o definitivo.",blocos:[["Básicos",1,30,null],["Específicos",31,50,null]],
+ gab:g("CDBDCBAEAEBDADAECEBC EABDCEBADBCECADBABDE BCADEDBECA"),
+ disc:r("1-10:por;11-20:ati;21-23:out;24-30:leg;31-42:inf;43-46:eng;47:bd;48:eng;49-50:bd"),
+ top:r("1-2:por-int;3,6-7,9:por-coe;4,8:por-sin;5:por-pon;10:por-red;24:leg-590;25:leg-944;27:con-sau;31-32,34,36:inf-lin;39:inf-red;40-41:inf-osi;43,46,48:eng-uml;44-45:eng-cod;47:bd-sql;49-50:bd-mod")},
+{id:"tjam19",nome:"TJ AM 2019, Analista de Sistemas",banca:"Cebraspe",ano:2019,tipo:"CE",erro:-1,horas:3.5,grupo:"cebraspe",
+ serve:"Cebraspe completo: requisitos, UML, front-end, criptografia, ISO, PMBOK, ITIL e COBIT.",
+ pdf:ET+"prova/cespe-cebraspe-2019-tj-am-analista-judiciario-analista-de-sistemas-prova.pdf",fonte:ET+"gabarito/cespe-cebraspe-2019-tj-am-analista-judiciario-analista-de-sistemas-gabarito.pdf",status:"definitivo",
+ nota:"Os itens 17 a 40 e 115 a 120 são de conhecimentos locais e normas do Judiciário."+M1,blocos:[["Básicos",1,40,null],["Específicos",41,120,null]],
+ gab:g("ECEEEECCEECECECCECCC CEEECECCCECECEEEECCC CCECEECCCEECECECECEC CECECECECECECECECECE ECECCECCEECECECCCCCE EEECEEEECCEECCECECEC"),
+ disc:r("1-16:por;17-40:out;41-43:ges;44-60:eng;61-65:bd;66-76:eng;77-78:seg;79-84:inf;85-87:seg;88-92:inf;93-98:seg;99-111:ges;112-114:eng;115-120:out"),
+ top:r("1-8,10:por-int;9,11,14,16:por-coe;12-13:por-sin;15:por-pon;41-43:ges-bpm;44-47:eng-req;50:eng-agil;55-56:eng-uml;57-58:bd-mod;59-60:eng-test;61:dad-big;63:dad-ml;64:bd-sql;67-69:eng-front;70-72:eng-cod;73-75:eng-api;77:seg-iam;78:seg-owa;79-81:inf-red;85-87,93-94:seg-cri;88-90:inf-osi;95-98:seg-nor;99-103:ges-pmb;104-107:ges-iti;108-111:ges-cob")},
+{id:"me20",nome:"Ministério da Economia 2020, Ciência de Dados",banca:"Cebraspe",ano:2020,tipo:"CE",erro:-1,horas:2.5,grupo:"cebraspe",
+ serve:"Só a parte específica, itens 51 a 120. Boa para dados e estatística, que pesam no BACEN.",
+ pdf:QC+"arquivo_prova/78631/cespe-cebraspe-2020-ministerio-da-economia-tecnologia-da-informacao-ciencia-de-dados-prova.pdf",fonte:QC+"arquivo_gabarito/78631/cespe-cebraspe-2020-ministerio-da-economia-tecnologia-da-informacao-ciencia-de-dados-gabarito.pdf",status:"definitivo",
+ nota:"Seleção para contrato temporário."+M1,blocos:[["Específicos",51,120,null]],
+ gab:g("CECECECECECECECECECE CECECCECCCECECEECEEE CCCEECCEEECECECEECEC CECEECECEC",51),
+ disc:r("51-75:dad;76-85:bd;86-88:out;89-91:bd;92-100:dad;101-120:log"),
+ top:r("51-58,68-75,92-94,99-100:dad-big;59-67,97-98:dad-ml;76-85:bd-mod;89-91:bd-sql;101-120:log-est")},
+{id:"crefito21",nome:"CREFITO 4 (MG) 2021, Tecnologia da Informação",banca:"Quadrix",ano:2021,tipo:"CE",erro:-1,horas:4,grupo:"quadrix",
+ serve:"Já no formato atual da Quadrix. Forte em COBIT, BPMN, SQL, UML e modelo ER.",
+ pdf:QC+"arquivo_prova/82957/quadrix-2021-crefito-4-regiao-mg-analista-de-tecnologia-da-informacao-prova.pdf",fonte:QC+"arquivo_gabarito/82957/quadrix-2021-crefito-4-regiao-mg-analista-de-tecnologia-da-informacao-gabarito.pdf",status:"definitivo",
+ nota:"Os itens 41 a 55 são atualidades de 2020 e 2021."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
+ gab:g("EECCCECCCEECECECCEEE CCECCEEEEECCECECCEEC CCEECCEEECCEECCCCEEC CECCCCCEECCECCEECCCE ECECECCEEECCECEECEEC CECCECECECCEEECEECCC"),
+ disc:r("1-20:por;21-30:log;31-40:ing;41-55:ati;56-70:con;71-80:inf;81-85:seg;86-100:ges;101-105:eng;106-110:bd;111-115:eng;116-120:bd"),
+ top:r("1-3:por-int;4:por-pon;5-7:por-sin;8-17:por-coe;18-20:por-red;21-24,28-30:log-com;25-27:log-mat;31-40:ing-lei;56-70:con-dir;76-78:inf-osi;79-80:inf-red;81,83-85:seg-cri;82:seg-iam;86-90:ges-cob;91-100:ges-bpm;101-104:eng-arq;105:eng-req;106-110:bd-sql;111-115:eng-uml;116-120:bd-mod")},
+{id:"cfo22",nome:"CFO 2022, Desenvolvimento de Sistemas",banca:"Quadrix",ano:2022,tipo:"CE",erro:-1,horas:4,grupo:"quadrix",
+ serve:"Conselho federal, com Java, padrões de projeto, Scrum e bancos. A discursiva foi sobre Oracle.",
+ pdf:ET+"prova/quadrix-2022-cfo-df-analista-de-desenvolvimento-de-sistemas-e-informacao-prova.pdf",fonte:ET+"gabarito/quadrix-2022-cfo-df-analista-de-desenvolvimento-de-sistemas-e-informacao-gabarito.pdf",status:"preliminar",
+ nota:"Os itens 56 a 70 são da legislação de odontologia."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
+ gab:g("CECECEEECCCECCEECEEC CEECCEECECECCCEECCEE CECECEECCCCCECCECCEE ECECCECECCECCECCECEC ECCEECECCCECEEEECEEC CECECECECCEECEECECEC"),
+ disc:r("1-16:por;17-24:log;25-32:ati;33-40:ing;41-55:adm;56-70:leg;71-75:seg;76-80:ges;81-85:eng;86-90:bd;91-98:eng;99-100:bd;101-115:eng;116-119:dad;120:bd"),
+ top:r("1-2,6-7:por-int;3,9:por-sin;4-5,8,10-15:por-coe;16:por-red;17-20:log-mat;21-24:log-com;33-40:ing-lei;46-50:adm-imp;51-55:adm-pro;71-75:seg-cri;80:ges-pmb;81-85:eng-agil;91-95,111-115:eng-cod;96-98:eng-uml;99-100:bd-sql;101-105:eng-req;106-110:eng-gof;116-119:dad-big")},
+{id:"cref23",nome:"CREF 3 (SC) 2023, Tecnologia da Informação",banca:"Quadrix",ano:2023,tipo:"CE",erro:-1,horas:4,grupo:"quadrix",
+ serve:"Governança e segurança: ITIL, PMBOK, COBIT, ISO 27001, 27002 e 27005. A discursiva foi sobre COBIT 5.",
+ pdf:QC+"arquivo_gabarito/91187/quadrix-2023-cref-3-regiao-sc-analista-de-tecnologia-da-informacao-gabarito.pdf",fonte:QC+"arquivo_prova/91187/quadrix-2023-cref-3-regiao-sc-analista-de-tecnologia-da-informacao-prova.pdf",status:"definitivo",
+ nota:"No Qconcursos os nomes dos arquivos estão trocados. Os botões aqui já abrem o certo. Os itens 56 a 70 são atualidades."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
+ gab:g("CCEECECECCEECCEECEEC CECCCCEEECECCCEEECCE EEEECECECCECECECECEC ECECECCECEECCECECCEE EECECCECECCEEECECCEC CCCEEECEECCECEECCCEE"),
+ disc:r("1-20:por;21-30:log;31-40:ing;41-52:adm;53-55:leg;56-70:ati;71-85:ges;86-90:eng;91-95:ges;96-100:bd;101-110:seg;111-120:dad"),
+ top:r("1-4,7,9-12,17-20:por-int;5-6,16:por-coe;8,15:por-pon;13-14:por-sin;21-27:log-mat;28-30:log-pro;31-40:ing-lei;44-45:adm-imp;46-48:adm-pro;49-50:adm-lai;71-75:ges-iti;76-80:ges-pmb;81-85:ges-cob;96-100:bd-mod;101-110:seg-nor;111-115:dad-ml;116-120:dad-big")},
+{id:"corenpr24",nome:"COREN PR 2024, Tecnologia da Informação",banca:"Quadrix",ano:2024,tipo:"CE",erro:-1,horas:4,grupo:"quadrix",
+ serve:"A mais próxima do COFEN nesta lista: conselho de enfermagem, com Lei 5.905 e Resolução 507. A discursiva foi sobre análise de dados.",
+ pdf:QC+"arquivo_prova/114663/quadrix-2024-coren-pr-analista-de-tecnologia-da-informacao-prova.pdf",fonte:QC+"arquivo_gabarito/114663/quadrix-2024-coren-pr-analista-de-tecnologia-da-informacao-gabarito.pdf",status:"definitivo",
+ nota:"Um item anulado (17). Os itens 56 a 70 são atualidades e 106 a 112 são do regimento do COREN PR."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
+ gab:g("ECCCECECCEECCEEEXCEE CECEECCECEEEECCCCECE CCECECCEECECECECEECE CEECEECECCCEECCECECE CECECECCEECCEECECEEC ECCECCEECCECEECECCEC"),
+ disc:r("1-20:por;21-30:log;31-40:ing;41-52:adm;53-55:seg;56-70:ati;71-80:inf;81-87:eng;88-90:bd;91-92:ges;93:bd;94:dad;95-96:bd;97-101:dad;102-103:seg;104-105:dad;106-120:leg"),
+ top:r("1-6,9,12,14,16-20:por-int;7-8,15:por-coe;10,13:por-sin;11:por-pon;21-24:log-pro;25-27:log-mat;28-30:log-com;31-35:ing-lei;36-40:ing-gra;43-46:adm-imp;47-50:adm-pro;51-52:adm-lai;53-55,102-103:seg-lgpd;74-75:inf-lin;76-78:inf-osi;81-85:eng-cod;86-87:eng-uml;88-90:bd-sql;91-92:ges-iti;94,97-98:dad-big;95:bd-nos;96:bd-mod;99-100:dad-ml;113-115:leg-590;116-118:leg-507")}
+]);
+/* Provas até 2021: normas e versões que mudaram depois. */
+window.PROVAS.forEach(function(p){p.n=0;p.gab.forEach(function(){p.n++;});if(p.ano<=2021)p.velha=true;});
 })();
