@@ -157,7 +157,23 @@ window.PROVAS=window.PROVAS.concat([
  nota:"Um item anulado (17). Os itens 56 a 70 são atualidades e 106 a 120 são de normas da enfermagem."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
  gab:g("ECCCECECCEECCEEEXCEE CECEECCECEEEECCCCECE CCECECCEECECECECEECE CEECEECECCCEECCECECE CECECECCEECCEECECEEC ECCECCEECCECEECECCEC"),
  disc:r("1-20:por;21-30:log;31-40:ing;41-52:adm;53-55:seg;56-70:ati;71-80:inf;81-87:eng;88-90:bd;91-92:ges;93:bd;94:dad;95-96:bd;97-101:dad;102-103:seg;104-105:dad;106-120:leg"),
- top:r("1-6,9,12,14,16-20:por-int;7-8,15:por-coe;10,13:por-sin;11:por-pon;21-24:log-pro;25-27:log-mat;28-30:log-com;31-35:ing-lei;36-40:ing-gra;43-46:adm-imp;47-50:adm-pro;51-52:adm-lai;53-55,102-103:seg-lgpd;74-75:inf-lin;76-78:inf-osi;81-85:eng-cod;86-87:eng-uml;88-90:bd-sql;91-92:ges-iti;94,97-98:dad-big;95:bd-nos;96:bd-mod;99-100:dad-ml")}
+ top:r("1-6,9,12,14,16-20:por-int;7-8,15:por-coe;10,13:por-sin;11:por-pon;21-24:log-pro;25-27:log-mat;28-30:log-com;31-35:ing-lei;36-40:ing-gra;43-46:adm-imp;47-50:adm-pro;51-52:adm-lai;53-55,102-103:seg-lgpd;74-75:inf-lin;76-78:inf-osi;81-85:eng-cod;86-87:eng-uml;88-90:bd-sql;91-92:ges-iti;94,97-98:dad-big;95:bd-nos;96:bd-mod;99-100:dad-ml")},
+{id:"stninf24",nome:"Tesouro Nacional 2024, TI, Operação e Infraestrutura (Tipo 1)",banca:"FGV",ano:2024,tipo:"ME",erro:0,horas:4,grupo:"fgv",
+ serve:"FGV para auditor: segurança, redes, Linux, banco de dados e gestão de serviços. Só a parte específica, da manhã.",
+ pdf:FG+"area-de-tecnologia-da-informacao-operacao-e-infraestruturacns104-tipo-1.pdf",fonte:FG+"stn2024_gabaritos_manha-e-tarde_sdjsldds.pdf",status:"definitivo",
+ nota:"Uma questão anulada (50). As questões 2 a 5, 9 e 20 citam normas de segurança do governo federal da época, e as questões 31 a 35, a instrução normativa de contratações de TI: confira se mudaram.",
+ blocos:[["Segurança da informação",1,20,null],["Gestão de serviços de TI",21,35,null],["Banco de dados",36,50,null],["Redes",51,60,null],["Sistemas de computação",61,70,null]],
+ gab:g("AEBCDEEDAC ACBBDABBCE CDAADBCDDB DDBBBCAEEB AAADABEAAX BDCAAEEBDC BCEBACADCD"),
+ disc:r("1-5,9,11-12,14,16-18,20:seg;6-8,10,13,15,19:inf;21-35:ges;36-50:bd;51-68:inf;69-70:eng"),
+ top:r("1,14,16:seg-cri;2-5,9,18:seg-nor;6-7,64:inf-ha;8,13:inf-red;11-12,17:seg-owa;15,62-63:inf-lin;19,53-55:inf-osi;21-25:ges-iti;26,33:inf-nuv;29:eng-ux;69:eng-api;31-32,34:adm-lic;36-39,41:bd-sql;40:bd-mod;42:dad-big;45-46,48-49:bd-tra;60,66:inf-obs;67-68:inf-k8s;70:eng-arq")},
+{id:"stntd24",nome:"Tesouro Nacional 2024, TI, Transformação Digital (Tipo 1)",banca:"FGV",ano:2024,tipo:"ME",erro:0,horas:4,grupo:"fgv",
+ serve:"FGV para auditor: IA, nuvem, governança, requisitos, processos e SQL. Só a parte específica, da manhã.",
+ pdf:FG+"area-de-tecnologia-da-informacao-transformacao-digitalcns105-tipo-1.pdf",fonte:FG+"stn2024_gabaritos_manha-e-tarde_sdjsldds.pdf",status:"definitivo",
+ nota:"Três questões anuladas (20, 51 e 61). A banca mudou a resposta das questões 50, 63 e 65 depois dos recursos: gabarito antigo traz outra letra.",
+ blocos:[["Cultura digital",1,25,null],["Governança de TI",26,40,null],["Análise de negócio",41,55,null],["Banco de dados e gestão da informação",56,70,null]],
+ gab:g("CDCBBAAABE EAADBCCDAX ABEDAACEDC CECABEDBDA DADBEAEBDB XCADCBBCCB XBEEEDEDBB"),
+ disc:r("1,3-6,19-21,24-25:ati;2,7-12:dad;13-15:inf;16-18,22:eng;23:adm;26-35:ges;36:seg;37-40:ges;41,46-51:eng;42-45,54-55:ges;52-53:dad;56-62,67,69-70:bd;63-64,66,68:dad;65:seg"),
+ top:r("7,63:dad-ml;9-11:dad-llm;13-15:inf-nuv;16-18,38:eng-ux;22:eng-api;26,28-29,31:ges-cob;27,30:ges-iti;32-33:ges-pmb;34-35:eng-agil;36:seg-cri;41,46-50:eng-req;42-44,54:ges-bpm;56-59,62:bd-sql;60-61,70:bd-mod;64,68:dad-big;65:seg-lgpd;66:log-est;67,69:bd-tra")}
 ]);
 /* Provas até 2021: normas e versões que mudaram depois. */
 window.PROVAS.forEach(function(p){p.n=0;p.gab.forEach(function(){p.n++;});if(p.ano<=2021)p.velha=true;});
