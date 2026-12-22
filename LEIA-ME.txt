@@ -1,4 +1,4 @@
-CONCURSOS TI: BACEN E COFEN
+CONCURSOS TI: BACEN
 
 Como abrir
   Dê dois cliques em index.html. Funciona sem internet, menos os links para
