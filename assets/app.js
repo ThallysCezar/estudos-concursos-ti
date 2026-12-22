@@ -161,6 +161,28 @@ var DSEM=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira"
 /* --- trilha (início) --- */
 function noTrilha(w,i,k,at){var x=item(i),t=TP[i],f=feito(w,i),pv=i.indexOf("prova:")===0,d=t?dominio(i).n:0,c=t?cor(t.m):pv?"#d9a400":"#22a35a",dx=[0,58,92,58,0,-58,-92,-58][k%8];
   return '<div class="no'+(f?" ok":"")+(at?" at":"")+(t?"":" gr2")+'" style="--c:'+c+';--dx:'+dx+'px">'+(at?'<span class="balao">Comece aqui</span>':"")+'<button data-no="'+w+'|'+i+'" aria-expanded="false" aria-label="'+esc(x.t)+(f?", feito":"")+'">'+ic(f&&!t?"ok":t?t.m:pv?"trof":"dis")+'</button><span class="nm">'+(t?t.t:x.t.replace(/^Prova: |^Discursiva: /,""))+'</span>'+(t&&(f||d)?estrelas(d):"")+'</div>';}
+/* caminho que liga as bolinhas; medido na tela, porque as fileiras quebram conforme a largura */
+function ligaTrilha(){
+  var tri=$(".tri"),sv=$("#cam");if(!tri||!sv)return;
+  var o=tri.getBoundingClientRect(),cx=function(e){var r=e.getBoundingClientRect();return {x:r.left+r.width/2-o.left,y:r.top+r.height/2-o.top,b:r.bottom-o.top};};
+  // desce, atravessa na altura m e desce de novo, com cantos arredondados
+  var dobra=function(a,b,m){var d=b.x-a.x,q=Math.min(16,Math.abs(d)/2),s=d<0?-1:1;return q<2?"M"+a.x+" "+a.y+"L"+b.x+" "+b.y:"M"+a.x+" "+a.y+"V"+(m-q)+"Q"+a.x+" "+m+" "+(a.x+s*q)+" "+m+"H"+(b.x-s*q)+"Q"+b.x+" "+m+" "+b.x+" "+(m+q)+"V"+b.y;};
+  var ant=null,base="",ok="";
+  $$(".un",tri).forEach(function(u){
+    var h=cx($("header",u)),col=getComputedStyle($(".nos",u)).flexDirection==="column",fila=0;
+    $$(".no",u).forEach(function(n,k){
+      var c=cx($("button",n)),f=n.classList.contains("ok"),d,r=n.getBoundingClientRect().bottom-o.top;
+      if(!k)d=ant?dobra(ant,c,ant.fim+(h.y*2-h.b-ant.fim)/2):"M"+c.x+" "+h.y+"V"+c.y;
+      else if(col)d="M"+ant.x+" "+ant.y+"V"+ant.fim+"C"+ant.x+" "+(ant.fim+c.y)/2+" "+c.x+" "+(ant.fim+c.y)/2+" "+c.x+" "+c.y;
+      else if(c.x>ant.x){var m=(ant.x+c.x)/2;d="M"+ant.x+" "+ant.y+"C"+m+" "+ant.y+" "+m+" "+c.y+" "+c.x+" "+c.y;}
+      else {d=dobra(ant,c,fila+17);fila=0;}
+      if(f&&(!ant||ant.f)||ant&&ant.f&&n.classList.contains("at"))ok+=d;else base+=d;
+      fila=Math.max(fila,r);ant={x:c.x,y:c.y,f:f,fim:r};
+    });
+    if(ant)ant.fim=u.getBoundingClientRect().bottom-o.top;
+  });
+  sv.innerHTML='<path d="'+base+'"/><path class="f" d="'+ok+'"/>';
+}
 R[""]=function(){
   var at=semAtual(),pr=null,v=vencidos().length+cartoes().length,ver=R.ver==null?at:R.ver,n=PLANO.semanas.length;
   var ordem=function(w){var s=PLANO.semanas[w];if(!s)return PLANO.depois.itens;var a=s.ti.slice(),b=s.base.slice(),o=[],tr=s.treino.slice();if(w===0)o.push(tr.shift());while(a.length||b.length){if(a.length)o.push(a.shift());if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o.concat(tr);};
@@ -169,13 +191,14 @@ R[""]=function(){
       '<div class="nos">'+l.map(function(i,k){var e=!pr&&w>=at&&!feito(w,i);if(e)pr=i;return noTrilha(w,i,k,e);}).join("")+'</div></section>';};
   var ini=Math.min(ver,at),us="";for(var w=ini;w<=Math.min(n,Math.max(ver,at)+1);w++)us+=un(w);var fimU=Math.min(n,Math.max(ver,at)+1);
   var ms=listaMissoes(),ag=agenda().slice(0,3);
-  main('<h1 class="so">Trilha de estudos</h1><div class="casa"><div class="tri">'+(ini>0?'<p class="cen"><button class="btn lim" id="antes">Ver a semana anterior</button></p>':"")+us+(fimU<n?'<p class="cen"><button class="btn lim" id="depois">Ver mais semanas</button></p>':"")+'</div><aside class="dir">'+
+  main('<h1 class="so">Trilha de estudos</h1><div class="casa"><div class="tri"><svg id="cam" aria-hidden="true"></svg>'+(ini>0?'<p class="cen"><button class="btn lim" id="antes">Ver a semana anterior</button></p>':"")+us+(fimU<n?'<p class="cen"><button class="btn lim" id="depois">Ver mais semanas</button></p>':"")+'</div><aside class="dir">'+
   (v?'<a class="cx chama rv" href="#/revisoes">'+siri("estuda")+'<div><h3>'+pl(v,"revisão","revisões")+' para hoje</h3><p class="m p">Revise antes de abrir assunto novo.</p></div></a>':"")+
   '<section class="cx"><h3>Missões de hoje</h3>'+ms.map(function(m){var p=Math.min(1,m[1]/m[2]);return '<div class="mis'+(p===1?" ok":"")+'">'+ic(p===1?"ok":m[3]==="meta"?"raio":m[3]==="q"?"cad":"mat")+'<div><b>'+m[0]+'</b><i class="mb"><i style="width:'+100*p+'%"></i></i></div><span>'+Math.min(m[1],m[2])+'/'+m[2]+'</span></div>';}).join("")+'<p class="m p">Cada missão vale '+PT.missao+' pontos.</p><div class="metas" role="group" aria-label="Meta diária">'+[["30","Leve"],["50","Normal"],["100","Forte"]].map(function(x){return '<button data-a="meta" data-i="'+x[0]+'" aria-pressed="'+(S.meta===+x[0])+'">'+x[1]+'<small>'+x[0]+' pontos</small></button>';}).join("")+'</div></section>'+
   '<section class="cx"><h3>Sua constância</h3>'+semana7()+'</section>'+
   '<section class="cx"><h3>Datas de concurso</h3><ul class="agenda">'+ag.map(linhaAg).join("")+'</ul><p><a href="#/previstos">Ver concursos previstos</a></p></section>'+
   '<section class="cx"><h3>Cópia do progresso</h3><p class="m p">Tudo fica só neste navegador. Exporte de vez em quando.</p><div class="lin"><button class="btn mini" data-a="exporta">Exportar</button><button class="btn mini lim" data-a="importa">Importar</button><input type="file" id="arq" accept="application/json,.json" hidden></div></section></aside></div><div id="pop" hidden></div>');
   if($("#antes"))$("#antes").onclick=function(){R.ver=ini-1;rota(true);};if($("#depois"))$("#depois").onclick=function(){R.ver=fimU;rota(true);};
+  ligaTrilha();var ro=new ResizeObserver(ligaTrilha);ro.observe($(".tri"));solta=function(){ro.disconnect();};
   var pop=$("#pop"),ab=null,fecha=function(){if(ab){ab.setAttribute("aria-expanded","false");ab=null;}pop.hidden=true;};
   $("#conteudo").onclick=function(e){var b=e.target.closest("[data-no]");if(!b){if(!e.target.closest("#pop"))fecha();return;}if(ab===b)return fecha();fecha();ab=b;b.setAttribute("aria-expanded","true");
     var x=b.dataset.no.split("|"),w=+x[0],i=x[1],t=TP[i],pv=PV[i.slice(6)],q=item(i),d=t&&dominio(i);
