@@ -18,4 +18,6 @@ Outros arquivos
   dados/intro-*.js     explicação simples, palavras novas e revisão de 1 minuto
   dados/fundo-*.js     parte aprofundada de cada tópico. Acrescente cartões e
                        questões só no fim da lista, para não trocar o progresso salvo
+  dados/aula-*.js      figuras, exemplo em passos e questões de prova comentadas
+  dados/jogo.js        pares, ordens e lacunas do jogo. Novos só no fim da lista
   assets/              aparência e funcionamento

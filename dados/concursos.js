@@ -5,7 +5,7 @@ window.CONCURSOS = {
     nome: "BACEN", completo: "Banco Central do Brasil", cargo: "Analista, área de Tecnologia da Informação",
     papel: "Objetivo principal", cor: "var(--purple)",
     editalPublicado: false,              // mude para true quando o edital sair
-    verificadoEm: "2026-12-22",          // última vez que alguém conferiu a situação
+    verificadoEm: "2026-12-23",          // última vez que alguém conferiu a situação
     prova: null,                         // ex.: "2027-05-16"
     inscricaoAte: null, taxa: "R$ 150,00 em 2024 (referência)",
     banca: "FGV (contratada). A prova de 2024 foi do Cebraspe.",

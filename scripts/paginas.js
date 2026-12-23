@@ -11,9 +11,15 @@ const rotas = {
   "materias": "Matérias", "materias/todas/C": "Matérias extras", "edital": "Edital verticalizado", "revisoes": "Revisões",
   "caderno": "Questões de prova", "provas": "Provas anteriores", "questoes": "Questões inéditas", "discursivas": "Discursivas",
   "desempenho": "Desempenho", "onde-melhorar": "Onde melhorar", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai",
-  "bacen": "Banco Central do Brasil", "concursos": "Concursos de TI previstos", "metodo": "Método"
+  "bacen": "Banco Central do Brasil", "concursos": "Concursos de TI previstos", "metodo": "Método",
+  "jogar": "Jogar", "jogar/partida": "Partida", "jogar/relampago": "Relâmpago", "jogar/erros": "Corrigir erros"
 };
 Object.values(MATERIAS).filter(m => !m.fora).forEach(m => rotas["materias/" + slug(m.n)] = m.n);
+Object.entries(MATERIAS).forEach(([k, m]) => {
+  const n = TOPICOS.filter(t => t.m === k).length, j = "jogar/" + slug(m.n);
+  if (m.fora || !n) return;
+  ["", "/chefe", ...Array.from({ length: n }, (_, i) => "/" + (i + 1))].forEach(x => rotas[j + x] = "Jogar: " + m.n);
+});
 for (const t of TOPICOS) {
   const s = slug(t.t);
   if (rotas["topico/" + s]) throw new Error("Dois tópicos com o mesmo endereço: " + s);
