@@ -329,7 +329,11 @@ conf:[["include","extend","include é obrigatório, e a seta vai do base para o 
 casos:`<ul><li><b>Quadrado herda de retângulo?</b> Em matemática, sim. Em código, mudar só a largura do quadrado quebra o que se espera de um retângulo. Fere a substituição de Liskov.</li>
 <li><b>Multiplicidade lida ao contrário.</b> O número perto da classe B diz quantos B se ligam a <b>um</b> A.</li>
 <li><b>Ator não é pessoa.</b> Outro sistema ou um relógio também pode ser ator em caso de uso.</li></ul>`,
-reais:[],
+reais:[["crosp25","86 e 87","Trocava os diagramas. O 86 dizia que o de classes mostra servidores: isso é <b>implantação</b>. O 87 dizia que o de componentes mostra tabelas: isso é modelo de dados. Os dois errados."],
+["dperj14","59 e 60","Partes do sistema com interfaces oferecidas e exigidas: diagrama de <b>componentes</b> (B). O que o de classes define: atributos e métodos (C)."],
+["tcees23","72 e 73","A 72 pedia o diagrama que estende a UML com estereótipos: o de <b>perfil</b> (A). A 73 era de Processo Unificado: as fases em que o esforço de análise e construção se concentra são Elaboração e Construção (B)."],
+["bacen13","72","Chamava a UML de metodologia. Ela é linguagem: diz como desenhar, e não em que ordem trabalhar. Errado."],
+["crefito21","111-115","Associação pode ligar três classes ao mesmo tempo, a ternária. O item que negava isso estava errado."]],
 fon:[["Especificação da UML na OMG","https://www.omg.org/spec/UML/","A versão formal é a 2.5.1, de dezembro de 2017"]],
 lig:["eng-gof","eng-req","eng-arq"]});
 

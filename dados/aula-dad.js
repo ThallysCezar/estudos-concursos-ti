@@ -153,7 +153,10 @@ conf:[["Precisão","Recall","Precisão: dos que <b>apontei</b>, quantos eram? Re
 casos:`<ul><li><b>Baixei o limiar. O que muda?</b> O recall sobe ou fica igual. A precisão em geral cai, mas pode subir em um trecho.</li>
 <li><b>Classe muito rara.</b> A curva ROC pode parecer ótima. A curva de precisão por recall mostra melhor o problema.</li>
 <li><b>R² negativo existe?</b> Sim, em dado novo, quando o modelo é pior que chutar a média.</li></ul>`,
-reais:[],lig:["dad-ml","log-pro","dad-mlo"]});
+reais:[["tcerr25","85","Dava a matriz: 90 VP, 93 VN, 60 FP e 10 FN. Precisão: 90 ÷ 150 = 0,6. Recall: 90 ÷ 100 = 0,9. F1: 2 × 0,6 × 0,9 ÷ 1,5 = 0,72. Alternativa B. Escrever a matriz antes de olhar as opções evita trocar linha por coluna."],
+["tcepi25","71","Matriz de três classes. A acurácia é a diagonal sobre o total: 15 + 23 + 35 = 73 em 100, ou 0,73. Alternativa C. Com mais classes, a conta não muda."],
+["tcees23","79","Que métrica sai de uma matriz de confusão pronta? O F1, sim. A AUC, não: ela precisa das pontuações do modelo em vários limiares, e a matriz é a foto de um só. Alternativa D."],
+["tcepi25","70","Subajuste e sobreajuste pelo erro. Ruim no treino e no teste: subajuste. Ótimo no treino e ruim no teste: sobreajuste. Alternativa E."]],lig:["dad-ml","log-pro","dad-mlo"]});
 
 A("bd-mod",{
 fig:[fig(170,"Do modelo conceitual à tabela. O relacionamento N:M vira uma tabela com as duas chaves.",

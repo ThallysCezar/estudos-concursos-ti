@@ -140,7 +140,7 @@ window.PROVAS=window.PROVAS.concat([
 {id:"cfo22",nome:"CFO 2022, Desenvolvimento de Sistemas",banca:"Quadrix",ano:2022,tipo:"CE",erro:-1,horas:4,grupo:"quadrix",
  serve:"Conselho federal, com Java, padrões de projeto, Scrum e bancos. A discursiva foi sobre Oracle.",
  pdf:ET+"prova/quadrix-2022-cfo-df-analista-de-desenvolvimento-de-sistemas-e-informacao-prova.pdf",fonte:ET+"gabarito/quadrix-2022-cfo-df-analista-de-desenvolvimento-de-sistemas-e-informacao-gabarito.pdf",status:"preliminar",
- nota:"Os itens 56 a 70 são da legislação de odontologia."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
+ nota:"Os itens 56 a 70 são da legislação de odontologia. Itens 47 e 48, de improbidade: o STF mudou essa parte da lei em 2026."+M1,blocos:[["Básicos",1,40,null],["Complementares",41,70,null],["Específicos",71,120,null]],
  gab:g("CECECEEECCCECCEECEEC CEECCEECECECCCEECCEE CECECEECCCCCECCECCEE ECECCECECCECCECCECEC ECCEECECCCECEEEECEEC CECECECECCEECEECECEC"),
  disc:r("1-16:por;17-24:log;25-32:ati;33-40:ing;41-55:adm;56-70:leg;71-75:seg;76-80:ges;81-85:eng;86-90:bd;91-98:eng;99-100:bd;101-115:eng;116-119:dad;120:bd"),
  top:r("1-2,6-7:por-int;3,9:por-sin;4-5,8,10-15:por-coe;16:por-red;17-20:log-mat;21-24:log-com;33-40:ing-lei;46-50:adm-imp;51-55:adm-pro;71-75:seg-cri;80:ges-pmb;81-85:eng-agil;91-95,111-115:eng-cod;96-98:eng-uml;99-100:bd-sql;101-105:eng-req;106-110:eng-gof;116-119:dad-big")},

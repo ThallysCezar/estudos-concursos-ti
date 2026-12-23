@@ -49,6 +49,17 @@ window.Fg = (function () {
    reais: [[prova, item, o que cobrou e como resolver]]  (sem copiar o enunciado)
    fon: [[texto, endereço]] conferidas na data "em"      lig: tópicos relacionados */
 window.AULA = {};
+/* Provas citadas nas aulas que não estão no caderno: [nome, caderno, gabarito definitivo] */
+(function () {
+  var f = "https://conhecimento.fgv.br/sites/default/files/concursos/";
+  window.EXTERNAS = {
+    tcerr25: ["TCE-RR 2025, Análise de Dados (FGV), tipo 1", f + "auditor-de-controle-externo-tecnologia-com-especialidade-em-analise-de-dadoscns306-tipo-1.pdf", f + "gabarito_definitivo_tcerr_10.03.2025.pdf"],
+    tcepi25: ["TCE-PI 2025, Engenharia e Ciência de Dados (FGV), tipo 1", f + "auditor-de-controle-externo-tec-informacao-sistema-de-engenharia-de-dados-e-ciencias-de-dados-manha-tipo-1.pdf", f + "255_tce-pi-gabarito-definitivo-13.02.2025.pdf"],
+    tcees23: ["TCE-ES 2023, Tecnologia da Informação (FGV), tipo 1", f + "auditor-de-controle-externo-ace-tecnologia-da-informacaotecnologiadainformacao-tipo-1.pdf", "https://arquivos.qconcursos.com/prova/arquivo_gabarito/91181/fgv-2023-tce-es-auditor-de-controle-externo-tecnologia-da-informacao-gabarito.pdf"],
+    stneco24: ["Tesouro Nacional 2024, Econômico-Financeira (FGV), tipo 3", f + "area-economico-financeiracns101-tipo-3.pdf", f + "stn2024_gabaritos_manha-e-tarde_sdjsldds.pdf"],
+    alego25: ["Assembleia de Goiás 2025, Economista (FGV), tipo 1", f + "analista-legislativo-economista-cns207-tipo-1.pdf", f + "gabarito-definitivo-ale-go.pdf"]
+  };
+})();
 window.A = function (id, o) {
   if (!TOPICOS.some(function (t) { return t.id === id; })) throw new Error("tópico " + id);
   if (AULA[id]) throw new Error("aula repetida " + id);

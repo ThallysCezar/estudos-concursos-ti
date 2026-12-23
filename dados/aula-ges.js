@@ -172,7 +172,11 @@ casos:`<ul><li><b>O que não se delega?</b> Edição de ato normativo, decisão 
 <li><b>Recurso suspende a decisão?</b> Em regra, não. A autoridade pode dar esse efeito se houver risco de prejuízo difícil de reparar.</li>
 <li><b>Precisa pagar para recorrer?</b> Não. A Súmula Vinculante 21 proíbe exigir depósito prévio.</li>
 <li><b>Desistir encerra?</b> Só para quem desistiu. A Administração pode seguir, se o interesse público pedir.</li></ul>`,
-reais:[],em:"22/12/2026",fon:[pl("9.784/1999","https://www.planalto.gov.br/ccivil_03/leis/l9784.htm")],
+reais:[["crosp25","66-70","Cidadão não pode esconder a verdade (67 errado). Recusar documento exige motivo (68 errado). A forma é livre, salvo lei (69 certo). Recurso contra a recusa da suspeição <b>não</b> tem efeito suspensivo (70 errado)."],
+["crfpr26","57-60","Formalismo moderado: forma simples, mas que dê certeza (57 certo). Advogado é opcional (58 errado). Recurso alcança legalidade <b>e mérito</b> (59 errado). A prioridade por idade começa aos 60, e não aos 65 (60 errado)."],
+["corenpr24","49 e 50","Recurso fora do prazo não é conhecido, mesmo que ataque o mérito (49 errado). Decisão baseada em princípio abstrato precisa mostrar os fatos (50 certo)."],
+["tcees23","53","Delegação. Órgão colegiado pode delegar ao seu presidente. Continuam fora: ato normativo, decisão de recurso e competência exclusiva. Alternativa D."],
+["cfo22","51-55","Quando motivar? O 53 dizia que aplicar jurisprudência firmada exige motivação. É o contrário: exige quando se <b>afasta</b> dela. Errado."]],em:"22/12/2026",fon:[pl("9.784/1999","https://www.planalto.gov.br/ccivil_03/leis/l9784.htm")],
 lig:["adm-ato","adm-811","adm-lai"]});
 
 A("adm-imp",{
@@ -194,8 +198,15 @@ conf:[["Enriquecimento","Dano","No art. 9º, o agente ganha. No art. 10, o Estad
 casos:`<ul><li><b>"Segundo a lei" ou "segundo o STF"?</b> No prazo após interrupção, a lei ainda pode mostrar "metade", ou 4 anos. Pelo STF, são 8, com teto de 20.</li>
 <li><b>Sócio e diretor de empresa.</b> A lei exigia benefício direto para que respondessem. O STF derrubou a palavra "diretos": o indireto também conta.</li>
 <li><b>Proibição de contratar.</b> A lei a limitava, em regra, ao ente lesado. O STF derrubou esse limite.</li>
-<li><b>Divergência de interpretação.</b> A regra que protege quem segue uma interpretação razoável foi mantida, mas o STF ressalvou dolo e erro grosseiro. Os resumos que li variam na redação. Leia o acórdão quando sair.</li></ul>`,
-reais:[],em:"23/12/2026",fon:[pl("8.429/1992","https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"),["MPF: decisão de 1º de julho de 2026","https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/supremo-anula-dispositivo-que-reduzia-pela-metade-o-prazo-de-prescricao-da-acao-de-improbidade","Notícia"],["Atlas Público: dispositivos atingidos","https://atlaspublico.com.br/noticias/stf-conclui-julgamento-de-adis-e-declara-inconstitucionais-77153","Notícia. O acórdão não foi lido"]],
+<li><b>Divergência de interpretação (art. 1º, § 8º).</b> Só protege quem seguiu jurisprudência pacificada de tribunal superior ou decisão colegiada definitiva de segundo grau. Nunca cobre dolo, fraude nem erro grosseiro.</li>
+<li><b>Desde quando conta a suspensão dos direitos políticos?</b> A lei mandava descontar o tempo entre a decisão colegiada e o trânsito em julgado (art. 12, § 10). O STF derrubou: a suspensão corre inteira depois do trânsito.</li>
+<li><b>Solidariedade.</b> A sanção é de cada um. O <b>ressarcimento</b> pode ser cobrado de todos, em solidariedade.</li></ul>`,
+reais:[["crosp25","41-46","Sem dolo, não há improbidade (41 certo, 45 errado). Seguir interpretação defendida nos tribunais não é improbidade (42 errado). Sócio só responde se participou (43 errado). Herdeiro paga até o limite da herança (44 certo). Qualquer pessoa pode pedir a apuração (46 errado)."],
+["crfpr26","50-54","Um servidor e o cunhado lucram, e o chefe foi só negligente. Ressarcimento por ato doloso não prescreve (50 certo). O cunhado responde, mesmo sem vínculo (51 errado). O chefe, não (52 errado). É enriquecimento ilícito, com até 14 anos de suspensão (54 certo)."],
+["tcees23","50","Presidente de autarquia recebe R$ 20 mil, com ajuda do primo. Os dois respondem pelo art. 9º. Alternativa A."],
+["corenpr24","43-46","Culpa não basta (43 errado). A ação pode ser julgada improcedente a qualquer momento (44 certo). Bem de família só entra se veio do ilícito (45 errado)."],
+["crosp25","54","Dizia que o sócio responde só pelo <b>benefício direto</b>. O gabarito foi certo, pela lei. Depois do STF, em julho de 2026, a palavra \"direto\" caiu. Hoje eu marcaria com cuidado e leria o comando."],
+["cfo22","48","Dizia que a proibição de contratar fica, em princípio, no ente lesado. O gabarito de 2022 foi certo. Pelo STF de 2026, esse limite caiu."]],em:"23/12/2026",fon:[pl("8.429/1992","https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"),["MPF: decisão de 1º de julho de 2026","https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/supremo-anula-dispositivo-que-reduzia-pela-metade-o-prazo-de-prescricao-da-acao-de-improbidade","Notícia"],["Informativo STF 1225, comentado pelo Estratégia","https://dhg1h5j42swfq.cloudfront.net/2026/08/26075239/stf-info-1225-doc.pdf","Lido. Resume o julgamento artigo por artigo"],["Informativo STF 1225, página oficial","https://www.stf.jus.br/arquivo/informativo/documento/informativo1225.htm","Não consegui abrir. Confira aqui o texto do próprio STF"],["Atlas Público: dispositivos atingidos","https://atlaspublico.com.br/noticias/stf-conclui-julgamento-de-adis-e-declara-inconstitucionais-77153","Notícia"]],
 lig:["adm-ato","adm-811","adm-lai"]});
 
 A("adm-lai",{

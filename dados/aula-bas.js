@@ -345,6 +345,10 @@ conf:[["Seleção adversa","Risco moral","Antes do contrato, a informação esco
 casos:`<ul><li><b>Fechar ou continuar no prejuízo?</b> Se o preço cobre o custo variável médio, continue no curto prazo: o que sobra ajuda a pagar o custo fixo, que existiria de qualquer jeito.</li>
 <li><b>Concorrência monopolística.</b> Tem marca própria, como o monopólio, e livre entrada, como a concorrência. No longo prazo, o lucro econômico tende a zero.</li>
 <li><b>Nash não é o melhor.</b> É só a situação em que ninguém melhora mudando sozinho. Pode ser ruim para todos.</li></ul>`,
-reais:[],lig:["eco-mic","eco-pib"]});
+reais:[["alego25","50","Firma em concorrência perfeita: produz onde o preço iguala o custo marginal, desde que o preço cubra o custo <b>variável</b> médio. Alternativa A. A opção que exigia cobrir o custo total médio vale para o longo prazo."],
+["alego25","51","Três afirmações sobre monopólio, todas certas (E): receita marginal igual ao custo marginal, margem maior quando a demanda é menos elástica, e peso morto."],
+["alego25","52 e 53","Oligopólio. Cournot disputa quantidade, Bertrand disputa preço, e Stackelberg tem líder. Era falso dizer que cartel é estável: cada um ganha furando o acordo. A 53 é o dilema do prisioneiro, com Nash em trair e trair."],
+["stneco24","11","Setor de rede, com custo fixo enorme e custo por cliente baixo. É <b>monopólio natural</b>: uma empresa só produz mais barato que duas. Alternativa D."],
+["stneco24","62","Pedia o que <b>não</b> corrige o monopólio. Um imposto do tamanho do peso morto não resolve: não faz a empresa produzir mais. Alternativa D."]],lig:["eco-mic","eco-pib"]});
 
 })();
