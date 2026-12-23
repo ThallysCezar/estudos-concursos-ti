@@ -15,7 +15,7 @@ F("ges-iti",`
 <h4>O que mudou da v3 para a 4</h4>
 <p>A v3 (2011) tinha ciclo de vida em 5 estágios e 26 processos. A 4 (2019) traz o sistema de valor, com 34 <b>práticas</b>. Melhoria contínua tem 7 passos, que começam por "qual é a visão?".</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>"O gerenciamento de incidentes busca a causa raiz." Errado, isso é problema. Também cai a contagem: 7 princípios, 4 dimensões, 6 atividades e 34 práticas.</p></section>`,
-[["Utilidade ou garantia: o serviço está disponível?","Garantia."],["Mudança já autorizada e de baixo risco é de que tipo?","Padrão."],["Erro conhecido é o quê?","Problema já analisado e ainda não resolvido."],["OLA é acordo entre quem?","Áreas internas do provedor."]],
+[["Utilidade ou garantia: o serviço está disponível?","Garantia."],["Mudança já autorizada e de baixo risco é de que tipo?","Padrão."],["Erro conhecido é o quê?","Problema já analisado e ainda não resolvido."],["Quais são as quatro dimensões da ITIL 4?","Organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos."]],
 [["Um usuário solicita a instalação de um programa homologado em seu computador. Na ITIL 4, isso é",["requisição de serviço","incidente","problema","erro conhecido","mudança emergencial"],0,"Não houve interrupção nem queda de qualidade."],
 ["Um serviço que cumpre sua função, mas fica indisponível com frequência, tem utilidade e falha na garantia.",true,"Garantia trata de disponibilidade, capacidade, segurança e continuidade."],
 ["Na ITIL 4, os elementos do ciclo de vida da v3 permanecem como estrutura central.",false,"O centro passou a ser o sistema de valor de serviço."]]);
@@ -38,7 +38,7 @@ F("ges-cob",`
 <table><tr><th>Referência</th><th>Foco</th></tr><tr><td>ISO/IEC 38500</td><td>Governança de TI para a alta direção: avaliar, dirigir e monitorar</td></tr><tr><td>ITIL</td><td>Gestão de serviços</td></tr><tr><td>PETI</td><td>Plano estratégico de TI: para onde ir</td></tr><tr><td>PDTI</td><td>Plano diretor: que projetos e recursos, em que prazo</td></tr><tr><td>BSC</td><td>Estratégia em quatro perspectivas: financeira, clientes, processos internos, aprendizado e crescimento</td></tr></table>
 <section class="caso"><h4>Como a banca cobra</h4><p>"Gerenciar mudanças pertence ao DSS." Errado, é BAI06. "O COBIT diz como configurar servidores." Errado: ele não é técnico nem descreve processos em detalhe operacional.</p></section>`,
 [["Incidentes ficam em que domínio?","DSS."],["Qual objetivo trata de otimização do risco?","EDM03."],["Quantos fatores de desenho há?","11."],["Que norma trata de governança de TI para a direção?","ISO/IEC 38500."]],
-[["No COBIT 2019, o domínio que reúne objetivos de governança é",["EDM","APO","BAI","DSS","MEA"],0,"Os outros quatro são de gestão."],
+[["No COBIT 2019, gerenciar mudanças de TI pertence ao domínio",["BAI","DSS","EDM","APO","MEA"],0,"É o BAI06. O DSS cuida da operação, como incidentes e requisições."],
 ["A cascata de objetivos traduz necessidades das partes interessadas em objetivos acionáveis.",true,"Vai das partes interessadas até os objetivos de governança e gestão."]]);
 
 F("ges-pmb",`
@@ -61,7 +61,7 @@ F("ges-pmb",`
 <h4>Quantos canais?</h4>
 <p>Com n pessoas, há <code>n(n − 1) ÷ 2</code> canais. De 5 para 8 pessoas, passam de 10 para 28.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Ela dá IDC 1,1 e IDP 0,9 e pede a situação: <b>abaixo do custo previsto e atrasado</b>. Lembre-se também de que projeto é temporário e gera resultado único. Rotina é operação.</p></section>`,
-[["IDC de 0,8 indica o quê?","Custo acima do previsto para o que foi feito."],["Crashing aumenta custo ou risco, principalmente?","Custo. Fast tracking aumenta o risco."],["PERT: fórmula da média?","(O + 4M + P) ÷ 6."],["Folga de atividade no caminho crítico?","Zero, em regra."]],
+[["IDC de 0,8 indica o quê?","Custo acima do previsto para o que foi feito."],["Crashing aumenta custo ou risco, principalmente?","Custo. Fast tracking aumenta o risco."],["PERT: fórmula da média?","(O + 4M + P) ÷ 6."],["Estimativa no término, se o custo seguir no mesmo ritmo?","Orçamento total ÷ IDC."]],
 [["Um projeto tem VA = 60, CR = 50 e VP = 80. Ele está",["abaixo do custo e atrasado","acima do custo e atrasado","abaixo do custo e adiantado","acima do custo e adiantado","dentro do custo e do prazo"],0,"IDC = 1,2 e IDP = 0,75."],
 ["A reserva gerencial faz parte da linha de base dos custos.",false,"Ela fica fora. Quem integra a linha de base é a de contingência."],
 ["Estimativas de 2, 5 e 8 dias, pela média PERT, resultam em 5 dias.",true,"(2 + 20 + 8) ÷ 6 = 5."]]);
@@ -108,7 +108,7 @@ F("log-pro",`
 <section class="caso"><h4>Como a banca cobra</h4><p>O Cebraspe gosta de perguntar pela negação e de oferecer a recíproca (q → p) como se fosse equivalente. Só a <b>contrapositiva</b> equivale. Decore a frase: inverte e nega.</p></section>`,
 [["\"P somente se Q\" vira o quê?","p → q."],["A recíproca equivale ao condicional?","Não. Só a contrapositiva."],["Negação de \"p → q\"?","p e ~q."],["Afirmar o consequente é válido?","Não."]],
 [["\"Se o servidor cai, o alarme toca. O alarme tocou. Logo, o servidor caiu.\" O argumento é válido.",false,"Afirma o consequente. O alarme pode ter tocado por outro motivo."],
-["A negação de \"Todo candidato estudou lógica\" é",["algum candidato não estudou lógica","nenhum candidato estudou lógica","todo candidato não estudou lógica","algum candidato estudou lógica","se é candidato, não estudou lógica"],0,"Basta um que não tenha estudado."],
+["A negação de \"O servidor é rápido e o banco é seguro\" é",["o servidor não é rápido ou o banco não é seguro","o servidor não é rápido e o banco não é seguro","o servidor é lento, mas o banco é seguro","se o servidor é rápido, o banco é seguro","o servidor é rápido ou o banco é seguro"],0,"Negar uma conjunção nega as duas partes e troca \"e\" por \"ou\"."],
 ["A proposição composta por quatro proposições simples distintas tem tabela-verdade com 16 linhas.",true,"2 elevado a 4."]]);
 
 F("log-com",`
@@ -133,7 +133,7 @@ F("log-com",`
 <h4>Independente e exclusivo</h4>
 <p>Eventos <b>mutuamente exclusivos</b> não ocorrem juntos: P(A e B) = 0. <b>Independentes</b> não se influenciam: P(A e B) = P(A) × P(B). Se os dois têm chance maior que zero, não podem ser as duas coisas ao mesmo tempo.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Ela usa "pelo menos um". Vá pelo complementar. Três moedas: a chance de pelo menos uma cara é 1 − (1/2)³ = <b>7/8</b>.</p></section>`,
-[["Comissão: arranjo ou combinação?","Combinação, porque a ordem não importa."],["Pelo menos uma cara em 3 moedas?","7/8."],["Permutação circular de n?","(n − 1)!"],["Eventos exclusivos com chance positiva podem ser independentes?","Não."]],
+[["Comissão: arranjo ou combinação?","Combinação, porque a ordem não importa."],["Dois eventos independentes de chance 0,5: qual a chance de ocorrer pelo menos um?","0,75: 1 − 0,5 × 0,5."],["Permutação circular de n?","(n − 1)!"],["Eventos exclusivos com chance positiva podem ser independentes?","Não."]],
 [["De 6 homens e 4 mulheres, forma-se comissão com 2 homens e 1 mulher. O número de comissões é",["60","120","24","19","90"],0,"C(6,2) × 4 = 15 × 4 = 60."],
 ["Se P(A) = 0,4 e P(B) = 0,5 e os eventos são independentes, P(A ou B) = 0,7.",true,"0,4 + 0,5 − 0,2 = 0,7."],
 ["Há 24 modos de 4 pessoas se sentarem em torno de uma mesa redonda, considerando apenas a posição relativa.",false,"São (4 − 1)! = 6."]]);
@@ -186,7 +186,7 @@ F("log-var",`
 <table><tr><th></th><th>H0 verdadeira</th><th>H0 falsa</th></tr><tr><td>Rejeito H0</td><td>Erro tipo I (α)</td><td>Acerto (poder)</td></tr><tr><td>Não rejeito</td><td>Acerto</td><td>Erro tipo II (β)</td></tr></table>
 <p>Rejeita-se H0 quando o <b>valor-p</b> é menor ou igual ao nível de significância. O valor-p <b>não</b> é a probabilidade de H0 ser verdadeira.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>"Se X e Y são independentes, Var(X − Y) = Var(X) − Var(Y)." Errado: as variâncias se <b>somam</b>, porque o sinal é elevado ao quadrado.</p></section>`,
-[["Na Poisson, qual a relação entre média e variância?","São iguais."],["Rejeitar H0 verdadeira é erro de que tipo?","Tipo I."],["Covariância zero garante independência?","Não."],["Qual distribuição não tem memória, entre as contínuas?","A exponencial."]],
+[["Poisson com média de 3 por hora: qual é o λ de 20 minutos?","1. O λ acompanha o tamanho do intervalo."],["Rejeitar H0 verdadeira é erro de que tipo?","Tipo I."],["Covariância zero garante independência?","Não."],["Qual distribuição não tem memória, entre as contínuas?","A exponencial."]],
 [["Em uma binomial com n = 100 e p = 0,2, a média e a variância são",["20 e 16","20 e 4","80 e 16","20 e 20","16 e 20"],0,"np = 20 e np(1 − p) = 16."],
 ["O valor-p é a probabilidade de a hipótese nula ser verdadeira.",false,"É a chance de resultado tão ou mais extremo, supondo H0 verdadeira."],
 ["Se Var(X) = 4, então Var(3X + 5) = 36.",true,"3² × 4 = 36. A constante somada não conta."]]);
@@ -211,7 +211,7 @@ F("eco-mic",`
 <section class="caso"><h4>Como a banca cobra</h4><p>"Uma geada reduz a safra de café. O preço sobe e a demanda por café diminui." Errado no final: a <b>quantidade demandada</b> diminui, ao longo da mesma curva. Já a demanda por chá, substituto, aumenta.</p></section>`,
 [["Elasticidade cruzada negativa indica o quê?","Bens complementares."],["Quem arca mais com o imposto?","O lado menos elástico."],["Demanda e oferta sobem: o que se sabe?","A quantidade sobe. O preço é indefinido."],["O que é bem de Giffen?","Bem inferior cuja demanda sobe com o preço."]],
 [["Com Qd = 80 − P e Qo = 3P, o preço de equilíbrio é",["20","60","40","80","26"],0,"80 = 4P. A quantidade é 60."],
-["O aumento do preço da gasolina desloca para a esquerda a curva de demanda por gasolina.",false,"O movimento é ao longo da curva."],
+["O preço de um bem sobe de 10 para 11 e a quantidade cai de 100 para 80. Pela variação simples, a demanda é elástica.",true,"A quantidade caiu 20% e o preço subiu 10%: elasticidade 2, em módulo."],
 ["Um bem cujo consumo cai 4% quando a renda sobe 10% é inferior.",true,"A elasticidade-renda é −0,4."]]);
 
 F("eco-mer",`
@@ -236,7 +236,7 @@ F("eco-mer",`
 <p>O <b>teorema de Coase</b> diz que, com direitos de propriedade definidos e custo de negociação muito baixo, as partes resolvem a externalidade sozinhas.</p>
 <table><tr><th></th><th>Excludente</th><th>Não excludente</th></tr><tr><td>Rival</td><td>Privado: roupa</td><td>Recurso comum: peixe no mar</td></tr><tr><td>Não rival</td><td>De clube: TV por assinatura</td><td>Público: defesa nacional</td></tr></table>
 <section class="caso"><h4>Como a banca cobra</h4><p>Ela descreve o caso e pede o nome. "Após fazer o seguro, o motorista dirige com menos cuidado": <b>risco moral</b>, depois do contrato. "Quem tem mais doença procura mais o plano": <b>seleção adversa</b>, antes.</p></section>`,
-[["Regra do lucro máximo?","Receita marginal igual ao custo marginal."],["Bertrand compete por quê?","Preço."],["Peixe no mar é que tipo de bem?","Recurso comum: rival e não excludente."],["Imposto de Pigou corrige o quê?","Externalidade negativa."]],
+[["No monopólio, a receita marginal é maior ou menor que o preço?","Menor, porque vender mais exige baratear todas as unidades."],["Bertrand compete por quê?","Preço."],["Peixe no mar é que tipo de bem?","Recurso comum: rival e não excludente."],["Imposto de Pigou corrige o quê?","Externalidade negativa."]],
 [["Um monopolista enfrenta P = 50 − Q e tem custo marginal de 10. A quantidade que maximiza o lucro é",["20","40","10","50","30"],0,"Receita marginal: 50 − 2Q = 10, logo Q = 20 e P = 30."],
 ["A sala de cinema com lugares vagos é exemplo de bem público puro.",false,"É excludente, porque se cobra ingresso. É bem de clube."],
 ["Com o custo marginal abaixo do custo médio, o custo médio está caindo.",true,"O marginal puxa o médio para baixo."]]);

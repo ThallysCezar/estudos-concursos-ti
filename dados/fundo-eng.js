@@ -92,9 +92,9 @@ F("eng-test",`
 <p>Muitos testes de unidade na base, menos de integração no meio e poucos de ponta a ponta no topo. Quanto mais alto, mais lento, caro e frágil é o teste. O <b>teste de fumaça</b> verifica rápido se o básico funciona após uma publicação.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Ela apresenta teste de regressão como sinônimo de reteste. <b>Reteste</b> repete o caso que falhou, para confirmar a correção. <b>Regressão</b> procura efeito colateral no que já funcionava. Também troca alfa e beta: o <b>alfa</b> é feito no ambiente de quem desenvolve, e o <b>beta</b>, no ambiente do usuário.</p></section>`,
 [["Teste alfa e teste beta: onde ocorre cada um?","Alfa no ambiente do desenvolvedor. Beta no ambiente do usuário."],["Que dublê verifica se as chamadas esperadas aconteceram?","Mock."],["Cobertura de comandos garante a de decisões?","Não. O contrário é que vale."]],
-[["Um campo aceita valores inteiros de 1 a 100. Pela análise de valor limite, os valores de teste mais indicados são",["0, 1, 100 e 101","1, 50 e 100","25, 50 e 75","-100, 0 e 200","2, 49, 51 e 99"],0,"A técnica escolhe os valores nas fronteiras e imediatamente fora delas."],
+[["Uma regra concede frete grátis a pedidos acima de R$ 200, em valores inteiros. Pela análise de valor limite, o par de testes que revela a troca de > por >= é",["200 e 201","100 e 300","0 e 200","201 e 500","199 e 300"],0,"Com o operador errado, o pedido de 200 ganharia frete. Só o valor exato da borda mostra o defeito."],
 ["O teste de estresse avalia o sistema além da carga prevista, enquanto o de carga avalia o volume esperado.",true,"O estresse busca o ponto de ruptura e a recuperação."],
-["Uma suíte com 100% de cobertura de comandos garante que o programa não tem defeitos.",false,"Executar uma linha não prova que o resultado está certo para todas as entradas."]]);
+["Em uma função com um único if sem else, um só teste pode cobrir todos os comandos e ainda deixar uma decisão sem cobrir.",true,"O teste que entra no if passa por todas as linhas, mas o caminho em que a condição é falsa não foi exercitado."]]);
 
 F("eng-arq",`
 <h4>Por que separar em camadas</h4>
@@ -113,7 +113,7 @@ F("eng-arq",`
 <p>Na <b>fila</b>, cada mensagem é processada por um consumidor. No <b>tópico</b> (publicar e assinar), cada assinante recebe uma cópia. Como a entrega costuma ser "pelo menos uma vez", o consumidor precisa ser <b>idempotente</b>: processar a mesma mensagem duas vezes não muda o resultado. A <b>dead letter queue</b> guarda o que falhou repetidamente.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>O item costuma afirmar que microsserviços "reduzem a complexidade" ou que "compartilham um banco único por boa prática". Os dois estão errados. A complexidade sai do código e vai para a operação, e o padrão é um banco por serviço, para preservar a independência.</p></section>`,
 [["Que padrão grava dado e evento na mesma transação local?","Outbox."],["Saga garante isolamento?","Não. Garante consistência eventual por compensação."],["O que diz a Lei de Conway?","A arquitetura tende a refletir a comunicação da organização."]],
-[["Em microsserviços, é recomendável que todos os serviços acessem diretamente as mesmas tabelas, para evitar duplicação de dados.",false,"O banco compartilhado acopla os serviços. O usual é cada serviço ser dono dos seus dados."],
+[["Em uma saga, quando um passo falha, o banco desfaz sozinho as gravações já confirmadas nos outros serviços.",false,"Cada serviço já confirmou sua transação local. O desfazimento é feito por ações de compensação."],
 ["Um circuit breaker no estado meio aberto",["permite poucas chamadas para testar se o serviço voltou","bloqueia todas as chamadas por tempo indefinido","libera todas as chamadas sem contar falhas","desfaz as transações já confirmadas","reinicia o serviço que falhou"],0,"Se o teste der certo, ele fecha. Se falhar, volta a abrir."],
 ["Um consumidor idempotente produz o mesmo efeito final mesmo que receba a mesma mensagem mais de uma vez.",true,"É a proteção usual contra a entrega repetida."]]);
 

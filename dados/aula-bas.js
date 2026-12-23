@@ -118,7 +118,7 @@ casos:`<ul><li><b>"A distribuição" depois de verbo sem preposição.</b> Em "a
 <li><b>Sujeito longe do verbo.</b> "O aumento das demandas por serviços digitais exigem": o núcleo é "aumento". O correto é "exige".</li>
 <li><b>"Que" com dois antecedentes.</b> "O conjunto de regras que regula" ou "que regulam"? As duas são possíveis, conforme o que o "que" retoma. Item que diz ser obrigatória uma só forma tende a ser errado.</li></ul>`,
 reais:[["bacen24","8","Comparava dois advérbios. Um modificava verbo e outro, adjetivo, mas a função sintática era a mesma. Certo."],
-["bacen24","9","Oração sem vírgula antes do \"que\" é restritiva: delimita. O gabarito marcou errado, então releia o comando e a pontuação no caderno para ver o que o item atribuía a ela."],
+["bacen24","9","O item dizia que a oração do \"que\" restringia o termo anterior. No texto há vírgula antes do \"que\", então ela é explicativa. Por isso, errado."],
 ["bacen24","10","\"A\" que era só artigo diante de nome feminino. O item dizia que a crase era facultativa. Errado."],
 ["bacen24","11 e 22","Verbo que concorda com o antecedente do \"que\". Sempre localize esse antecedente antes de julgar."],
 ["dataprev26","5 e 10","Regência de intervir e requisitar, \"eu\" ou \"mim\" e o papel da preposição \"de\"."]],

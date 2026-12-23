@@ -259,7 +259,7 @@ porque:`<p>Quase toda falha de aplicação nasce de uma confiança indevida. O s
 ex:{t:`<p>Um sistema tem: (a) <code>/boleto?id=1050</code>, que mostra o boleto do número pedido; (b) comentário exibido como foi digitado; (c) tela "baixe a imagem deste endereço", feita pelo servidor; (d) senha padrão no painel de administração. Nomeie a falha, a categoria de 2025 e a correção.</p>`,
 p:["<b>(a)</b> Trocar o número mostra o boleto alheio: IDOR. Categoria A01, quebra de controle de acesso. Correção: conferir no servidor se o boleto é de quem está logado.",
 "<b>(b)</b> XSS armazenado. Categoria A05, injeção. Correção: codificar a saída e aplicar CSP.",
-"<b>(c)</b> SSRF: o servidor pode ser mandado para um endereço interno. Correção: lista de destinos permitidos e bloqueio da rede interna.",
+"<b>(c)</b> SSRF: o servidor pode ser mandado para um endereço interno. Correção: lista de destinos permitidos e bloqueio da rede interna. Na edição de 2025, o SSRF passou a fazer parte da A01, quebra de controle de acesso.",
 "<b>(d)</b> Categoria A02, configuração insegura. Correção: trocar a senha padrão e tirar o painel da internet.",
 "<b>Por que não esconder o id?</b> Um número difícil de adivinhar ajuda, mas não substitui a conferência."],
 r:"IDOR, XSS, SSRF e configuração insegura."},

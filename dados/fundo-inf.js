@@ -108,7 +108,7 @@ ENTRYPOINT ["java","-jar","/app.jar"]</pre>
 <h4>Estado que persiste</h4>
 <p><b>PersistentVolume</b> é o disco. <b>PersistentVolumeClaim</b> é o pedido do Pod. <b>StorageClass</b> cria o disco sob demanda.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Item: "Se a readiness falha, o kubelet reinicia o contêiner." Errado, isso é a liveness. Outro: "Pods de um Deployment mantêm nome e disco fixos." Errado, quem dá identidade estável é o <b>StatefulSet</b>.</p></section>`,
-[["Que sonda reinicia o contêiner?","Liveness. A readiness só o tira do Service."],["Secret do Kubernetes é cifrado por padrão?","Não. Fica em base64."],["Que componente fala diretamente com o etcd?","Só o kube-apiserver."],["O que faz passar do limite de memória?","O contêiner é encerrado (OOMKilled)."]],
+[["Que sonda segura as outras enquanto a aplicação lenta sobe?","Startup."],["Secret do Kubernetes é cifrado por padrão?","Não. Fica em base64."],["Que componente fala diretamente com o etcd?","Só o kube-apiserver."],["O que faz passar do limite de memória?","O contêiner é encerrado (OOMKilled)."]],
 [["Uma aplicação demora a aceitar conexões após iniciar, mas funciona bem depois. Para evitar tráfego antes da hora, configura-se",["a readiness probe","o NodePort","o ConfigMap","o DaemonSet","o limite de CPU"],0,"O Pod só entra no Service quando a readiness passa."],
 ["O HPA aumenta a memória e a CPU reservadas para cada Pod existente.",false,"Quem ajusta recursos por Pod é o VPA. O HPA muda o número de réplicas."],
 ["A instrução EXPOSE do Dockerfile publica a porta no host.",false,"Ela só documenta. A publicação é feita com -p."]]);

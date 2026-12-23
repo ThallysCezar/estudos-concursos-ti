@@ -78,7 +78,7 @@ fig:[fig(212,"O ciclo não termina na implantação. O monitoramento é o que ma
   t(180,162,"Três coisas mudam: código, dados e modelo.","n"),t(180,186,"Todas precisam de versão para refazer\num resultado antigo.","m")),
  fig(176,"Duas formas de o modelo envelhecer. À esquerda, mudam as entradas. À direita, muda a regra que liga entrada e resposta.",
   t(88,14,"data drift","n"),p("M10 120H166","n"),p("M12 118C40 118 46 44 66 44C86 44 92 118 118 118","a"),p("M56 118C84 118 92 58 112 58C132 58 138 118 164 118","b d"),t(88,140,"antes (cheia) e depois\n(tracejada)","m"),
-  t(272,14,"concept drift","n"),c(196,34,152,36,"antes: PIX de R$ 5 mil\né normal","o"),s(272,70,272,86,""),c(196,88,152,36,"depois: o mesmo PIX\né golpe","b"),t(272,146,"a entrada é igual,\na resposta certa mudou","m"))],
+  t(272,14,"concept drift","n"),c(196,34,152,36,"antes: PIX de R$ 5 mil\né normal","o"),s(272,70,272,86,""),c(196,88,152,36,"depois: o mesmo Pix\né golpe","b"),t(272,146,"a entrada é igual,\na resposta certa mudou","m"))],
 porque:`<p>Software comum quebra quando alguém mexe no código. Um modelo quebra <b>sem ninguém mexer em nada</b>, porque o mundo mudou. O DevOps não basta, e daí vem o MLOps.</p>
 <ul><li><b>Por que versionar dados?</b> O mesmo código com outros dados gera outro modelo. Sem a versão dos dados, não há como explicar uma decisão antiga.</li>
 <li><b>Por que a feature store?</b> Se o treino calcula "média de 30 dias" de um jeito e a produção de outro, o modelo recebe algo que nunca viu.</li>

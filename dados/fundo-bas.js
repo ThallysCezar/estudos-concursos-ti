@@ -63,9 +63,9 @@ F("por-pon",`
 <h4>Aspas e reticências</h4>
 <p>Aspas marcam citação, palavra em sentido especial, ironia, gíria ou estrangeirismo. Reticências indicam interrupção ou continuidade sugerida.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Item: "Sem prejuízo da correção e do sentido, as vírgulas que isolam 'que são servidores' poderiam ser retiradas." Resolva em dois tempos. Correção: a frase continua correta. Sentido: muda, porque a explicativa vira restritiva. Item errado. Quando a banca fala em <b>correção e sentido</b>, precisa passar nos dois testes.</p></section>`,
-[["Pode haver uma única vírgula entre sujeito e verbo?","Não. Ou duas, isolando intercalação, ou nenhuma."],["Que aposto não leva pontuação?","O especificativo: a cidade de Recife."],["Oração substantiva leva vírgula antes do \"que\"?","Não."]],
-[["Está corretamente pontuada a frase: \"A comissão responsável pela prova, divulgou o resultado.\"",false,"A vírgula separa o sujeito do verbo."],
-["Em \"O relatório — documento de 40 páginas — foi aprovado\", os travessões podem ser substituídos por vírgulas sem erro.",true,"Eles isolam um aposto explicativo, que admite vírgulas ou parênteses."],
+[["O que a vírgula marca em \"Eu estudo redes; ele, banco de dados\"?","A omissão do verbo \"estuda\"."],["Que aposto não leva pontuação?","O especificativo: a cidade de Recife."],["Oração substantiva leva vírgula antes do \"que\"?","Não."]],
+[["Está corretamente pontuada a frase: \"É necessário, que todos leiam o edital.\"",false,"\"Que todos leiam o edital\" é o sujeito de \"é necessário\". Não se separa por vírgula."],
+["Em \"O fiscal que chegou cedo abriu a sala\", inserir uma única vírgula, depois de \"cedo\", mantém a correção.",false,"A vírgula ficaria entre o sujeito e o verbo \"abriu\"."],
 ["Assinale a frase com pontuação correta.",["Quando o prazo terminou, a equipe entregou o sistema.","Quando o prazo terminou a equipe, entregou o sistema.","A equipe entregou, o sistema quando o prazo terminou.","A equipe, entregou o sistema quando o prazo terminou.","O prazo da equipe, terminou ontem."],0,"A oração adverbial anteposta vem separada por vírgula."]]);
 
 F("por-coe",`
@@ -87,8 +87,8 @@ F("por-coe",`
 <h4>Roteiro para questão de reescrita</h4>
 <ol><li>Compare os dois trechos e marque só o que mudou.</li><li>Verifique a gramática da mudança: concordância, regência, crase e pontuação.</li><li>Verifique o sentido: conectivo, tempo verbal, voz e posição de "só" e "não".</li><li>Se o enunciado só pede correção, o sentido pode mudar.</li></ol>
 <section class="caso"><h4>Como a banca cobra</h4><p>"Seriam preservados a correção e o sentido se 'Embora o prazo seja curto' fosse reescrito como 'Apesar do prazo ser curto'." O sentido é o mesmo. Na norma mais rígida, o sujeito do infinitivo não se funde com a preposição: <i>apesar de o prazo ser curto</i>. Em banca tradicional, esse detalhe derruba o item.</p></section>`,
-[["Conquanto e porquanto: qual é concessão?","Conquanto. Porquanto é causa ou explicação."],["\"Onde\" pode retomar uma reunião?","Não. Só lugar físico: use \"em que\"."],["Se eu ver ou se eu vir o edital?","Se eu vir, do verbo ver."],["\"Desde que\" com subjuntivo indica o quê?","Condição."]],
-[["Em \"Como o sistema falhou, a prova foi adiada\", o conectivo \"como\" expressa comparação.",false,"No início do período, com esse sentido, indica causa."],
+[["\"Ao encontro de\" ou \"de encontro a\": qual indica acordo?","\"Ao encontro de\". \"De encontro a\" indica choque."],["\"Onde\" pode retomar uma reunião?","Não. Só lugar físico: use \"em que\"."],["Se eu ver ou se eu vir o edital?","Se eu vir, do verbo ver."],["\"Desde que\" com subjuntivo indica o quê?","Condição."]],
+[["Em \"Desde que estude com método, será aprovado\", o conectivo expressa tempo.",false,"Com o verbo no subjuntivo, \"desde que\" indica condição."],
 ["Assinale a reescrita que mantém o sentido de \"Estudou pouco, mas foi aprovado\".",["Embora tenha estudado pouco, foi aprovado.","Estudou pouco, embora tenha sido aprovado por isso.","Como estudou pouco, foi aprovado.","Estudou pouco, portanto foi aprovado.","Se estudasse pouco, seria aprovado."],0,"A concessiva passa para a primeira oração e a aprovação continua como ideia principal."],
 ["Está correta a frase: \"O órgão cujo as metas foram cumpridas recebeu prêmio.\"",false,"\"Cujo\" concorda com o termo seguinte e não aceita artigo: \"cujas metas\"."],
 ["Em \"se o gestor manter a decisão\", a forma verbal está adequada à norma-padrão.",false,"O futuro do subjuntivo de manter é \"mantiver\"."]]);

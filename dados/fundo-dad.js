@@ -39,10 +39,10 @@ F("dad-met",`
 <h4>Agrupamento</h4>
 <p>Sem rótulos, usa-se o coeficiente de <b>silhueta</b>, de −1 a 1. Perto de 1, os grupos estão compactos e separados.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Ela entrega a matriz de confusão e pede uma métrica. O erro comum é trocar os denominadores. <b>Precisão</b> olha para a coluna do que foi <i>previsto</i> positivo. <b>Recall</b> olha para a linha do que é <i>de fato</i> positivo.</p></section>`,
-[["AUC de 0,5 indica o quê?","Desempenho igual ao de um sorteio."],["Baixar o limiar costuma fazer o que com a precisão?","Diminuir. O recall sobe ou fica igual."],["Qual métrica pesa mais o erro grande: MAE ou RMSE?","RMSE."]],
-[["Um teste apontou 50 casos positivos, dos quais 40 eram reais. Havia 80 positivos reais na base. A precisão e o recall são",["80% e 50%","50% e 80%","40% e 80%","80% e 40%","62,5% e 50%"],0,"Precisão: 40/50. Recall: 40/80."],
+[["Precisão de 60% e recall de 60%: quanto vale o F1?","60%. Com valores iguais, a média harmônica é o próprio valor."],["Baixar o limiar costuma fazer o que com a precisão?","Diminuir. O recall sobe ou fica igual."],["Especificidade olha quais casos?","Os negativos reais: VN ÷ (VN + FP)."]],
+[["Um filtro de spam não pode bloquear mensagem legítima. A métrica a priorizar é",["a precisão","o recall","a acurácia","o RMSE","a silhueta"],0,"Bloquear mensagem legítima é falso positivo, e a precisão cai quando ele cresce."],
 ["O F1 é a média aritmética entre precisão e recall.",false,"É a média harmônica."],
-["Em uma base com 99% de casos negativos, acurácia alta garante que o modelo identifica bem os positivos.",false,"Prever sempre negativo já daria 99%."]]);
+["Se o modelo não gera nenhum falso negativo, seu recall é de 100%.",true,"Recall = VP ÷ (VP + FN). Com FN igual a zero, a razão vale 1."]]);
 
 F("dad-llm",`
 <h4>Um neurônio com números</h4>
@@ -61,8 +61,8 @@ F("dad-llm",`
 <h4>Outros termos</h4>
 <p><b>NER</b> acha nomes, datas e lugares. <b>Análise de sentimentos</b> classifica a opinião. <b>Agente</b> é um modelo que planeja e usa ferramentas. <b>Injeção de prompt</b> pode vir escondida em um documento lido pelo sistema: trate conteúdo externo como dado e limite as permissões.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>"O RAG altera os pesos do modelo com os documentos da organização." Errado: ele só acrescenta contexto na hora da pergunta. Quem altera pesos é o ajuste fino. Outra: "RAG elimina alucinações." Ele reduz, sem eliminar.</p></section>`,
-[["RAG muda os pesos do modelo?","Não. Acrescenta contexto ao prompt."],["BERT é codificador ou decodificador?","Codificador."],["Para que serve a codificação posicional?","Informar a ordem dos tokens ao Transformer."],["Softmax devolve o quê?","Probabilidades que somam 1."]],
-[["Um órgão quer respostas baseadas em normas internas que mudam com frequência, com indicação da fonte. A técnica mais adequada é",["RAG","ajuste fino a cada pergunta","aumento da temperatura","stemming","redução da janela de contexto"],0,"O RAG consulta a base atual e permite citar o trecho."],
+[["O que o RAG compara para achar os trechos?","Os vetores (embeddings) da pergunta e dos trechos."],["BERT é codificador ou decodificador?","Codificador."],["Para que serve a codificação posicional?","Informar a ordem dos tokens ao Transformer."],["Softmax devolve o quê?","Probabilidades que somam 1."]],
+[["Um órgão quer que o modelo escreva sempre no formato e no tom dos seus pareceres. Os exemplos são muitos e quase não mudam. A técnica mais adequada é",["ajuste fino","RAG","aumento da temperatura","remoção de stop words","redução da janela de contexto"],0,"Estilo constante se aprende com exemplos, nos pesos. O RAG serve para informação que muda."],
 ["Uma palavra presente em todos os documentos da coleção tem IDF alto.",false,"O IDF é zero ou mínimo, porque ela não distingue documentos."],
 ["Os Transformers processam os tokens em paralelo e usam atenção para relacioná-los.",true,"As RNNs processam em sequência."]]);
 
@@ -71,7 +71,7 @@ F("dad-mlo",`
 <p>Um modelo não é só código. O resultado depende de três coisas que mudam: <b>código, dados e parâmetros</b>. Para reproduzir uma previsão, é preciso versionar as três.</p>
 <table><tr><th>Nível de maturidade</th><th>Como funciona</th></tr><tr><td>0: manual</td><td>Notebook, entrega à mão, sem monitoramento</td></tr><tr><td>1: pipeline automático</td><td>O treino roda sozinho com dados novos</td></tr><tr><td>2: CI/CD completo</td><td>O próprio pipeline é testado e entregue de forma automática</td></tr></table>
 <h4>Formas de servir o modelo</h4>
-<table><tr><th>Forma</th><th>Quando</th></tr><tr><td>Em lote</td><td>A resposta pode esperar: nota de crédito da madrugada</td></tr><tr><td>Online</td><td>A resposta é imediata: fraude em um PIX</td></tr><tr><td>Em fluxo</td><td>Eventos contínuos: sensor, clique</td></tr></table>
+<table><tr><th>Forma</th><th>Quando</th></tr><tr><td>Em lote</td><td>A resposta pode esperar: nota de crédito da madrugada</td></tr><tr><td>Online</td><td>A resposta é imediata: fraude em um Pix</td></tr><tr><td>Em fluxo</td><td>Eventos contínuos: sensor, clique</td></tr></table>
 <h4>Trocar o modelo com segurança</h4>
 <ul><li><b>Shadow</b>: o novo recebe as mesmas entradas, mas a resposta dele não é usada.</li><li><b>Canary</b>: o novo atende uma pequena parte.</li><li><b>Teste A/B</b>: divide o público para comparar resultado de negócio.</li></ul>
 <h4>Diagnosticar a queda</h4>
@@ -113,7 +113,7 @@ GROUP BY l.estado;</pre>
 <p><b>Catálogo</b> diz o que existe. <b>Linhagem</b> mostra de onde veio e por onde passou. <b>Dono</b> decide; o <i>steward</i> cuida da qualidade no dia a dia. O <b>DAMA-DMBOK</b> organiza o tema em áreas, com a governança no centro.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Ela troca as operações do cubo. <b>Drill down</b> desce ao detalhe, de ano para mês. <b>Roll up</b> sobe. <b>Slice</b> fixa um valor de uma dimensão. <b>Dice</b> filtra em duas ou mais.</p></section>`,
 [["Que SCD guarda o histórico completo?","Tipo 2."],["Saldo de conta é medida de que tipo?","Semiaditiva: não se soma no tempo."],["No Kafka, a ordem vale em que escopo?","Dentro de uma partição."],["Esquema na leitura é típico de quê?","Data lake."]],
-[["Passar da análise de vendas por ano para vendas por mês é uma operação de",["drill down","roll up","slice","pivot","dice"],0,"Desce para um nível mais detalhado."],
+[["Um analista fixa o ano de 2025 no cubo de vendas e examina as demais dimensões. A operação é",["slice","dice","drill down","roll up","pivot"],0,"Fixou um valor de uma só dimensão. Com filtro em duas ou mais, seria dice."],
 ["Na SCD tipo 1, o valor antigo do atributo é preservado em nova linha.",false,"O tipo 1 sobrescreve. Quem cria linha é o tipo 2."],
 ["As transformações do Spark são executadas imediatamente quando declaradas.",false,"A avaliação é preguiçosa: uma ação dispara a execução."]]);
 
@@ -136,7 +136,7 @@ F("seg-cri",`
 <h4>Computação quântica</h4>
 <p>O algoritmo de Shor ameaça RSA e curvas elípticas. O de Grover só enfraquece a simétrica, e AES-256 segue adequado. Em 2024, o NIST publicou padrões pós-quânticos, como ML-KEM e ML-DSA.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>"Para enviar mensagem sigilosa a Beto, Ana cifra com sua própria chave privada." Errado: qualquer um com a pública de Ana abriria. E "a assinatura digital garante confidencialidade" também é errado: ela não esconde o conteúdo.</p></section>`,
-[["Para sigilo, usa-se a chave de quem?","A pública do destinatário."],["HMAC garante não repúdio?","Não, pois a chave é compartilhada."],["Quem emite o certificado, AC ou AR?","AC. A AR confere a identidade."],["Por que evitar ECB?","Blocos iguais geram cifras iguais e revelam padrões."]],
+[["De quantas chaves simétricas 10 pessoas precisam para falar em pares?","45: 10 × 9 ÷ 2."],["HMAC garante não repúdio?","Não, pois a chave é compartilhada."],["LCR ou OCSP: qual consulta um certificado na hora?","OCSP. A LCR é uma lista publicada de tempos em tempos."],["Por que evitar ECB?","Blocos iguais geram cifras iguais e revelam padrões."]],
 [["Quantas chaves simétricas são necessárias para que 6 pessoas se comuniquem em pares, com sigilo entre cada par?",["15","6","12","30","36"],0,"6 × 5 ÷ 2 = 15."],
 ["Ana assina um documento com a chave pública de Beto.",false,"Assina-se com a própria chave privada."],
 ["No TLS, a criptografia assimétrica apoia o acordo de chaves e a autenticação, e a simétrica cifra os dados.",true,"É o esquema híbrido."]]);
@@ -197,9 +197,9 @@ p.setString(1, login);</pre>
 <h4>CVE, CVSS e CWE</h4>
 <p><b>CVE</b> identifica uma vulnerabilidade específica. <b>CVSS</b> dá nota de gravidade de 0 a 10. <b>CWE</b> classifica o tipo de fraqueza. Uma falha ainda sem correção conhecida é <b>zero-day</b>.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>A troca preferida é CSRF por XSS. No <b>XSS</b>, o código do atacante roda no navegador. No <b>CSRF</b>, nenhum código precisa rodar no site atacado: o navegador só envia um pedido legítimo que a vítima não quis fazer.</p></section>`,
-[["CSRF engana quem? E o SSRF?","CSRF engana o navegador da vítima. SSRF engana o servidor."],["Que malware se espalha sozinho?","Worm."],["Que teste analisa bibliotecas de terceiros?","SCA."],["IDS bloqueia?","Não. Quem bloqueia é o IPS."]],
+[["CSRF engana quem? E o SSRF?","CSRF engana o navegador da vítima. SSRF engana o servidor."],["O que é IDOR?","Acessar dado alheio trocando o identificador, porque o servidor não confere o dono."],["Que teste analisa bibliotecas de terceiros?","SCA."],["IDS bloqueia?","Não. Quem bloqueia é o IPS."]],
 [["Alterando o parâmetro da URL de pedido=100 para pedido=101, um usuário vê o pedido de outra pessoa. A falha é",["quebra de controle de acesso","injeção de SQL","falha criptográfica","negação de serviço","XSS armazenado"],0,"É IDOR: o servidor não confere o dono do recurso."],
-["O DAST examina o código-fonte sem executar a aplicação.",false,"Isso é SAST. O DAST testa a aplicação em execução."],
+["Marcar o cookie de sessão como HttpOnly elimina a vulnerabilidade de XSS.",false,"O script não lê o cookie, mas ainda age na página em nome da vítima. A correção é codificar a saída."],
 ["O pharming pode levar a vítima a um site falso mesmo que ela digite o endereço correto.",true,"A resolução do nome foi adulterada."]]);
 
 F("seg-nor",`
@@ -224,7 +224,7 @@ F("seg-nor",`
 <h4>Continuidade</h4>
 <p>A <b>BIA</b> (análise de impacto nos negócios) vem antes: aponta processos críticos, RTO e RPO. Só depois se escreve o plano. O <b>PCN</b> mantém o negócio, e o <b>plano de recuperação de desastres</b> restaura a TI.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>"A organização se certifica na ISO 27002." Errado: a certificável é a <b>27001</b>. A 27002 orienta. Outra troca: dizer que contratar seguro é evitar o risco. É compartilhar.</p></section>`,
-[["Qual função é nova no NIST CSF 2.0?","Governar."],["ALE é o produto de quê?","SLE × ARO."],["Contratar seguro é que tratamento?","Compartilhar o risco."],["O que a BIA define?","Processos críticos, RTO e RPO."]],
+[["Quais são os quatro temas dos controles de 2022?","Organizacionais, pessoas, físicos e tecnológicos."],["Um evento a cada 5 anos: qual é o ARO?","0,2."],["Contratar seguro é que tratamento?","Compartilhar o risco."],["O que a BIA define?","Processos críticos, RTO e RPO."]],
 [["Um ativo de R$ 50.000 sofre perda de 20% por evento, que ocorre duas vezes ao ano. A perda anual esperada é de",["R$ 20.000","R$ 10.000","R$ 5.000","R$ 100.000","R$ 2.000"],0,"50.000 × 0,2 × 2."],
 ["Para obter a certificação ISO/IEC 27001, a organização deve implantar todos os controles do Anexo A.",false,"Pode excluir controles, com justificativa na Declaração de Aplicabilidade."],
 ["O risco residual é o que permanece depois do tratamento.",true,"Ele deve ser aceito por quem tem autoridade."]]);
@@ -250,7 +250,7 @@ F("seg-lgpd",`
 <h4>ANPD</h4>
 <p>O texto em vigor traz a <b>Agência</b> Nacional de Proteção de Dados, autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública. Material antigo fala em <i>Autoridade</i>, ligada à Presidência.</p>
 <section class="caso"><h4>Como a banca cobra</h4><p>Itens com "sempre", "somente" e "em qualquer caso" pedem cuidado. "O tratamento de dado sensível exige sempre consentimento": errado, há as hipóteses do art. 11, II. "Pessoa jurídica é titular de dados pessoais": errado, só pessoa natural.</p></section>
-<p>Fonte conferida: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei 13.709/2018 no site do Planalto</a>, em 22/12/2026. O prazo de 3 dias úteis vem de regulamento da ANPD, que não foi relido.</p>`,
+<p>Fonte conferida: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei 13.709/2018 no site do Planalto</a>, em 22/12/2026. O prazo de 3 dias úteis vem da Resolução CD/ANPD 15/2024, lida em 23/12/2026 em um repositório de normas, e não no site da ANPD.</p>`,
 [["O encarregado é agente de tratamento?","Não. Só controlador e operador."],["Quem prova que o consentimento foi obtido?","O controlador."],["A lei exige revisão humana da decisão automatizada?","Não. Exige revisão, sem dizer que é por pessoa."],["Multa da LGPD vale para órgão público?","Não. As demais sanções podem valer."]],
 [["O operador responde solidariamente pelos danos quando descumpre as instruções lícitas do controlador.",true,"Art. 42, § 1º, I."],
 ["Um órgão contrata uma empresa para hospedar e processar sua folha, sob suas instruções. Na LGPD, a empresa é",["operadora","controladora","encarregada","titular","autoridade nacional"],0,"Ela trata os dados em nome do controlador."],
