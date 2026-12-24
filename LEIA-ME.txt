@@ -13,8 +13,11 @@ Outros arquivos
   dados/previstos.js   concursos de TI previstos
   scripts/paginas.js   gera os endereços do site publicado
   dados/provas.js      gabaritos e assunto de cada item
-  dados/banca.js       raio-x da banca, detector de pegadinhas e níveis das matérias
                        (preliminares: CREMESE, CRO SP, CRF PR, TCE-PE e CFO 2022)
+  dados/com/*.js       questões comentadas, um arquivo por prova. A lista fica em
+                       dados/coment.js. Texto com "~" no início está em revisão
+  dados/banca.js       raio-x da banca, detector de pegadinhas e níveis das matérias
+  dados/discursivas-ti.js  situações-problema de TI, modelos e critérios
   dados/t-*.js         matérias, cartões e questões inéditas
   dados/intro-*.js     explicação simples, palavras novas e revisão de 1 minuto
   dados/fundo-*.js     parte aprofundada de cada tópico. Acrescente cartões e

@@ -9,8 +9,8 @@ const slug = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "
 
 const rotas = {
   "materias": "Matérias", "materias/todas/C": "Matérias extras", "edital": "Edital verticalizado", "revisoes": "Revisões",
-  "caderno": "Questões de prova", "provas": "Provas anteriores", "questoes": "Questões inéditas", "discursivas": "Texto completo", "escrita": "Escrever", "escrita/hoje": "Parágrafo do dia", "jogar/hoje": "Partida do dia",
-  "desempenho": "Desempenho", "onde-melhorar": "Onde melhorar", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai", "raio-x-da-banca": "Raio-x da banca", "raio-x-da-banca/cebraspe": "Raio-x do Cebraspe", "raio-x-da-banca/treino": "Detector de pegadinhas", "comer-a-prova": "Comer a prova",
+  "caderno": "Questões de prova", "caderno/erros": "Questões que você errou", "provas": "Provas anteriores", "questoes": "Questões inéditas", "discursivas": "Texto completo", "escrita": "Escrever", "escrita/hoje": "Parágrafo do dia", "jogar/hoje": "Partida do dia",
+  "desempenho": "Desempenho", "onde-melhorar": "Onde melhorar", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-estudar-agora": "O que estudar agora", "o-que-mais-cai": "O que mais cai", "raio-x-da-banca": "Raio-x da banca", "raio-x-da-banca/cebraspe": "Raio-x do Cebraspe", "raio-x-da-banca/treino": "Detector de pegadinhas", "comer-a-prova": "Comer a prova",
   "bacen": "Banco Central do Brasil", "concursos": "Concursos de TI previstos", "metodo": "Método",
   "jogar": "Jogar", "jogar/partida": "Partida", "jogar/relampago": "Relâmpago", "jogar/erros": "Corrigir erros"
 };

@@ -18,7 +18,7 @@ function hT(t){return t.h&&t.w!=null?t.h:"#/t/"+t.id;}
    No site publicado os endereços são limpos (/topico/scrum-kanban-e-xp/). Aberto como arquivo, o navegador só aceita "#/".
    O código usa sempre a forma interna "#/t/id"; U() traduz para a que o visitante vê. */
 var WEB=location.protocol!=="file:", RAIZ=WEB?new URL(document.documentElement.dataset.raiz||"./",location.href.split(/[?#]/)[0]).pathname:"";
-var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",reforco:"onde-melhorar",previstos:"concursos",banca:"raio-x-da-banca",devorar:"comer-a-prova"}, ROTA="#/";
+var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",reforco:"onde-melhorar",previstos:"concursos",banca:"raio-x-da-banca",devorar:"comer-a-prova",agora:"o-que-estudar-agora"}, ROTA="#/";
 var slug=function(x){return norm(x).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
 var SL={t:{},m:{}};TOPICOS.forEach(function(t){SL.t[slug(t.t)]=t.id;});Object.keys(MATERIAS).forEach(function(m){SL.m[slug(MATERIAS[m].n)]=m;});
 function U(h){if(!WEB)return h;var p=h.slice(2).split("/"),a=p[0];if(!a)return RAIZ;
@@ -43,7 +43,7 @@ function pl(n,a,b){return n+" "+(n===1?a:b);}
 function num(n){return String(Math.round(n*10)/10).replace(".",",");}
 
 /* ---------- estado ---------- */
-var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},dg:{},rf:{},rfok:{},lp:{},jg:{rec:{},f:{},e:{},v:{},n:0,ac:0,cb:0,w:0},horas:15,pomo:{},hd:3,ds:5,dd:{},dj:{},es:{u:{},t:{},p:{},c:[]},lt:{}};
+var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},dg:{},rf:{},rfok:{},lp:{},jg:{rec:{},f:{},e:{},v:{},n:0,ac:0,cb:0,w:0},horas:15,pomo:{},hd:3,ds:5,dd:{},dj:{},es:{u:{},t:{},p:{},c:[]},lt:{},ag:{}};
 function limpo(o){var r=JSON.parse(JSON.stringify(VAZIO));Object.keys(r).forEach(function(k){if(o&&o[k]!=null&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k]))r[k]=o[k];});return r;}
 function tema(){document.documentElement.dataset.tema=S.tema;}
 var S; try{S=limpo(JSON.parse(localStorage.getItem(CH)||"{}"));}catch(e){S=limpo({});}
@@ -214,7 +214,7 @@ function lado(){
   var on=function(h){return r===h||(h==="#/materias"&&/^#\/(t|licao|materias)\//.test(r))||(h==="#/caderno"&&/^#\/caderno/.test(r))||(h==="#/provas"&&/^#\/prova\//.test(r))||(h==="#/jogar"&&/^#\/jogar/.test(r))||(h==="#/banca"&&/^#\/banca/.test(r))||(h==="#/devorar"&&/^#\/devorar/.test(r))||(h==="#/escrita"&&/^#\/(escrita|disc|discursivas)/.test(r));};
   var A=function(h,i,t,b){return '<a href="'+h+'"'+(on(h)?' aria-current="page"':"")+'>'+ic(i)+'<span>'+t+'</span>'+(b?'<span class="n">'+b+'</span>':"")+'</a>';};
   $("#lado").innerHTML=L('<a class="marca" href="#/">'+siri()+'<span><b>Rumo ao BACEN</b><span>'+f+' de '+n+' tópicos</span></span></a>'+
-  '<button class="btbusca" data-a="busca">'+ic("busca")+'<span>Buscar</span><kbd>Ctrl K</kbd></button><nav aria-label="Principal">'+A("#/","raio","Trilha")+A("#/jogar","jogo","Jogar",S.dj[hoje()]?0:1)+A("#/escrita","dis","Escrever")+A("#/materias","mat","Matérias")+A("#/edital","edi","Edital")+A("#/revisoes","rev","Revisões",rev)+
+  '<button class="btbusca" data-a="busca">'+ic("busca")+'<span>Buscar</span><kbd>Ctrl K</kbd></button><nav aria-label="Principal">'+A("#/","raio","Trilha")+A("#/agora","estrela","Estudar agora")+A("#/jogar","jogo","Jogar",S.dj[hoje()]?0:1)+A("#/escrita","dis","Escrever")+A("#/materias","mat","Matérias")+A("#/edital","edi","Edital")+A("#/revisoes","rev","Revisões",rev)+
   '<p class="gr">Praticar</p>'+A("#/caderno","cad","Questões de prova",errosCT().length)+A("#/provas","prv","Provas inteiras")+A("#/devorar","trof","Comer a prova")+A("#/questoes","ine","Questões inéditas",er)+
   '<p class="gr">Acompanhar</p>'+A("#/reforco","alvo","Onde melhorar",noReforco().length)+A("#/desempenho","desc","Desempenho")+A("#/conquistas","trof","Conquistas")+A("#/cronograma","cro","Cronograma")+A("#/raiox","pie","O que mais cai")+A("#/banca","busca","Raio-x da banca")+
   '<p class="gr">Concursos</p>'+A("#/bacen","bc","BACEN")+A("#/previstos","prev","Previstos para TI")+A("#/metodo","met","Método")+'</nav>'+
@@ -255,7 +255,7 @@ function ligaTrilha(){
   sv.innerHTML=h;$$("path:not(.pt)",sv).forEach(function(p){var t=p.getTotalLength();p.style.strokeDasharray="0 "+t/Math.max(1,Math.round(t/16))*.9999;});
 }
 R[""]=function(){
-  var at=semAtual(),pr=null,v=vencidos().length+cartoes().length,ver=R.ver==null?at:R.ver,n=PLANO.semanas.length;
+  var at=semAtual(),pr=null,ver=R.ver==null?at:R.ver,n=PLANO.semanas.length;
   var ordem=function(w){var s=PLANO.semanas[w];if(!s)return PLANO.depois.itens;var a=s.ti.slice(),b=s.base.slice(),o=[],tr=s.treino.slice();if(w===0)o.push(tr.shift());while(a.length||b.length){if(a.length)o.push(a.shift());if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o.concat(tr);};
   var un=function(w){var s=PLANO.semanas[w],l=ordem(w),f=l.filter(function(i){return feito(w,i);}).length;
     return '<section class="un" id="u'+w+'" style="--c:'+["#7c5cff","#0e9fd8","#e0457b","#0f9f7a","#e0701a"][w%5]+'"><header><div><p>'+(s?"Semana "+(w+1)+", "+br(s.ini)+" a "+br(s.fim):"A partir de 01/03/2027")+(w===at?", agora":"")+'</p><h2>'+(s?s.nome:"Até a prova")+'</h2>'+(s?s.nota?'<p class="av">'+s.nota+'</p>':w===at?'<p class="av">Clique em uma bolinha para começar.</p>':"":'<p class="av">'+PLANO.depois.nota+'</p>')+'</div>'+(w===at?siri(f===l.length?"festa":"estuda"):"")+'<span class="cont"><b>'+f+'/'+l.length+'</b></span></header>'+
@@ -263,7 +263,7 @@ R[""]=function(){
   var ini=Math.min(ver,at),us="";for(var w=ini;w<=Math.min(n,Math.max(ver,at)+1);w++)us+=un(w);var fimU=Math.min(n,Math.max(ver,at)+1);
   var ag=agenda().slice(0,3);
   main('<h1 class="so">Trilha de estudos</h1>'+faixaRf()+'<div class="casa"><div class="tri"><svg id="cam" aria-hidden="true"></svg>'+(ini>0?'<p class="cen"><button class="btn lim" id="antes">Ver a semana anterior</button></p>':"")+us+(fimU<n?'<p class="cen"><button class="btn lim" id="depois">Ver mais semanas</button></p>':"")+'</div><aside class="dir">'+
-  (v?'<a class="cx chama rv" href="#/revisoes">'+siri("estuda")+'<div><h3>'+pl(v,"revisão","revisões")+' para hoje</h3><p class="m p">Revise antes de abrir assunto novo.</p></div></a>':"")+
+  cartaAgora()+
   cartaHoje()+cartaLote()+
   '<section class="cx"><h3>Meta de pontos por dia</h3><div class="metas" role="group" aria-label="Meta diária">'+[["30","Leve"],["50","Normal"],["100","Forte"]].map(function(x){return '<button data-a="meta" data-i="'+x[0]+'" aria-pressed="'+(S.meta===+x[0])+'">'+x[1]+'<small>'+x[0]+' pontos</small></button>';}).join("")+'</div></section>'+
   '<section class="cx"><h3>Sua constância</h3>'+semana7()+'</section>'+
@@ -673,7 +673,7 @@ R.devorar=function(id){
   main(topo("Praticar","Comer a prova","Todas as provas de 2016 a 2026 desta coleção, questão por questão. Um lote por dia, sempre de uma prova só, para você abrir um PDF e resolver em uns 25 minutos.")+
   '<div class="geral cx"><b>'+Math.round(100*tt.f/tt.n)+'%</b><div><p>'+tt.f+' de '+tt.n.toLocaleString("pt-BR")+' questões respondidas'+(tt.f?", com "+Math.round(100*tt.a/tt.f)+"% de acerto":"")+'</p>'+barra(tt.f,tt.n)+'</div></div>'+
   '<section id="lt" class="lote"></section>'+
-  [["FGV","A banca do próximo BACEN"],["Cebraspe","A banca do BACEN de 2024"],["Quadrix","Treino extra de TI"]].map(function(b){return '<h2>'+b[0]+'</h2><p class="m">'+b[1]+'. Cada quadrado é uma questão: verde é acerto, vermelho é erro.</p><div class="g g3">'+al.filter(function(x){return x.banca===b[0];}).sort(function(x,y){return y.ano-x.ano;}).map(function(x){var c=comida(x),g=x.ano>2024;return '<a class="cx cp" href="#/'+(g?"prova/":"devorar/")+x.id+'"><h3>'+x.nome.replace(/ \(Tipo.*/,"")+'</h3>'+mapaP(x)+'<p class="m p">'+c.f+' de '+c.n+(c.f?", "+Math.round(100*c.a/c.f)+"% certas":"")+(g?". Guarde para fazer inteira, como simulado":"")+'</p></a>';}).join("")+'</div>';}).join("")+
+  [["FGV","A banca do próximo BACEN"],["Cebraspe","A banca do BACEN de 2024"],["Quadrix","Treino extra de TI"]].map(function(b){return '<h2>'+b[0]+'</h2><p class="m">'+b[1]+'. Cada quadrado é uma questão: verde é acerto, vermelho é erro.</p><div class="g g3">'+al.filter(function(x){return x.banca===b[0];}).sort(function(x,y){return y.ano-x.ano;}).map(function(x){var c=comida(x),g=x.ano>2024;return '<a class="cx cp" href="#/'+(g?"prova/":"devorar/")+x.id+'"><h3>'+x.nome.replace(/ \(Tipo.*/,"")+'</h3>'+mapaP(x)+'<p class="m p">'+c.f+' de '+c.n+(c.f?", "+Math.round(100*c.a/c.f)+"% certas":"")+(g?". Guarde para fazer inteira, como simulado":"")+'</p>'+(COM_DE[x.id]?'<p class="lin"><span class="tag at">comentada</span></p>':"")+'</a>';}).join("")+'</div>';}).join("")+
   '<p class="m p">Entram só as questões com assunto no site. O enunciado fica no caderno original, em PDF.</p>');
   var pinta=function(){var e=estL(),ok=e.f>=e.n&&e.n,er=e.ks.concat(e.rv).filter(function(k){return S.ct[k]&&!S.ct[k].ok;}),ts=[];er.forEach(function(k){var t=itK(k).t;if(ts.indexOf(t)<0)ts.push(t);});
     if(ok&&ganha("lt:"+hoje(),PT.lote)){salva();festa();avisa("Lote do dia feito: "+PT.lote+" pontos.");lado();}
@@ -720,30 +720,43 @@ var aoResp=null; // avisado a cada questão real respondida
 var VELHA="Prova antiga: a Lei 8.429 mudou em 2021, a Lei 8.666 foi substituída pela 14.133, o COBIT 5 pelo COBIT 2019 e o ITIL v3 pelo ITIL 4. Compare com a versão atual.";
 var BANCAS=["Cebraspe","FGV","Quadrix"],cd={de:2014,ate:2024,b:"",m:"",o:"todas"},LOTE=60;
 function itensDe(f){var o=[];PROVAS.slice().sort(function(x,y){return y.ano-x.ano;}).forEach(function(p){if(p.ano<f.de||p.ano>f.ate||(f.b&&p.banca!==f.b))return;
-  p.gab.forEach(function(g,i){var n=i+1,t=p.top[n],c=S.ct[p.id+"#"+n];if(!t||(f.t&&t!==f.t)||(f.m&&TP[t].m!==f.m)||(f.o==="novas"&&c)||(f.o==="erros"&&!(c&&!c.ok)))return;o.push({p:p,n:n,t:t,g:g});});});return o;}
+  p.gab.forEach(function(g,i){var n=i+1,t=p.top[n],c=S.ct[p.id+"#"+n];if(!t||(f.t&&t!==f.t)||(f.m&&TP[t].m!==f.m)||(f.o==="novas"&&c)||(f.o==="erros"&&!(c&&!c.ok))||(f.o==="com"&&!COM_DE[p.id]))return;o.push({p:p,n:n,t:t,g:g});});});return o;}
 function errosCT(){return Object.keys(S.ct).filter(function(k){var a=k.split("#");return !S.ct[k].ok&&PV[a[0]]&&PV[a[0]].top[a[1]];});}
 /* limpo=true esconde a resposta anterior, para refazer */
+/* ---------- questões comentadas ----------
+   Cada prova comentada tem um arquivo em dados/com/. Texto que começa com "~" não fechou com o gabarito e está em revisão. */
+var COM_F={};
+function comDe(id,f){if(!COM_DE[id])return;if((window.COM||{})[id])return f(COM[id]);if(COM_F[id]){COM_F[id].push(f);return;}COM_F[id]=[f];
+  var e=document.createElement("script");e.src=(WEB?RAIZ:"")+"dados/com/"+id+".js";e.onload=function(){var l=COM_F[id];delete COM_F[id];l.forEach(function(g){g(COM[id]);});};
+  e.onerror=function(){delete COM_F[id];e.remove();$$('[data-cm^="'+id+'#"]').forEach(function(x){x.textContent="O comentário não carregou. Verifique a internet e abra de novo.";});};document.head.appendChild(e);}
+function caixaCom(k){return COM_DE[k.split("#")[0]]?'<div class="cmt" data-cm="'+k+'"></div>':"";}
+function pintaCom(el){$$("[data-cm]:empty",el).forEach(function(x){var a=x.dataset.cm.split("#");comDe(a[0],function(c){var t=c[a[1]];if(!t){x.remove();return;}var rv=t.charAt(0)==="~";
+  x.innerHTML=(rv?'<b>Comentário em revisão.</b> ':"")+t.replace(/^~/,"");});});}
+function comentadas(p,r){if(!COM_DE[p.id])return "";var er=[],ou=[];p.gab.forEach(function(g,i){var n=i+1;(g!=="X"&&r[n]!==g?er:ou).push(n);});
+  var li=function(n){var g=p.gab[n-1],x=r[n],t=p.top[n];return '<li class="'+(g==="X"?"":x===g?"cc":"ce2")+'"><p><b>'+(p.tipo==="CE"?"Item ":"Questão ")+n+'.</b> '+(g==="X"?"Anulada.":"Gabarito: "+g+". "+(x?x===g?"Você acertou.":"Você marcou "+x+".":"Em branco."))+(t?' <a href="#/t/'+t+'">'+TP[t].t+'</a>':"")+'</p>'+caixaCom(p.id+"#"+n)+'</li>';};
+  return '<h2>Questões comentadas</h2><p class="m">Por que cada resposta é a certa. Os comentários são deste site, escritos a partir do gabarito da banca.</p>'+(er.length?'<details class="cx cms" open><summary>Erradas e em branco ('+er.length+')</summary><ol>'+er.map(li).join("")+'</ol></details>':"")+(ou.length?'<details class="cx cms"><summary>Certas e anuladas ('+ou.length+')</summary><ol>'+ou.map(li).join("")+'</ol></details>':"");}
 function pintaItens(el,l,limpo,mostraT){
   var max=LOTE;
   function linha(x){var c=limpo?null:S.ct[x.p.id+"#"+x.n];
-    return '<div class="ql'+(c?" fim":"")+'" data-k="'+x.p.id+"#"+x.n+'"><span class="qn">'+(x.p.tipo==="CE"?"Item ":"Questão ")+x.n+'</span>'+(mostraT?'<a class="qt p" href="#/t/'+x.t+'">'+TP[x.t].t+'</a>':"")+'<span class="it" role="group" aria-label="'+(x.p.tipo==="CE"?"Item ":"Questão ")+x.n+', '+x.p.nome+'">'+botoes(x,c)+'</span><span class="qr p" role="status">'+(c?fala(x,c):"")+'</span></div>';}
+    return '<div class="ql'+(c?" fim":"")+'" data-k="'+x.p.id+"#"+x.n+'"><span class="qn">'+(x.p.tipo==="CE"?"Item ":"Questão ")+x.n+'</span>'+(mostraT?'<a class="qt p" href="#/t/'+x.t+'">'+TP[x.t].t+'</a>':"")+'<span class="it" role="group" aria-label="'+(x.p.tipo==="CE"?"Item ":"Questão ")+x.n+', '+x.p.nome+'">'+botoes(x,c)+'</span><span class="qr p" role="status">'+(c?fala(x,c):"")+'</span>'+(c?caixaCom(x.p.id+"#"+x.n):"")+'</div>';}
   function botoes(x,c){return (x.p.tipo==="CE"?CE:AE).map(function(y){var on=c&&c.r===y;return '<button data-y="'+y+'" aria-label="'+y+'" aria-pressed="'+!!on+'"'+(c?' disabled class="'+(y===x.g||x.g==="X"&&on?"gab":"nao")+'"':"")+'>'+y+'</button>';}).join("");}
   function fala(x,c){return x.g==="X"?"Anulada pela banca.":c.ok?"Certo.":"Errado. Gabarito: "+x.g+".";}
-  function tudo(){var h="",p=null;l.slice(0,max).forEach(function(x){if(x.p!==p){if(p)h+="</div></section>";p=x.p;h+='<section class="qg"><div class="lin entre"><h3>'+p.nome+'</h3><a class="btn mini lim" target="_blank" rel="noopener" href="'+p.pdf+'">Abrir o caderno (PDF)</a></div><p class="m p">'+p.banca+", "+p.ano+(p.status==="definitivo"?"":", gabarito "+p.status)+(p.velha?". Confira se a norma ou a versão mudou desde então":"")+'.</p><div>';}h+=linha(x);});
-    if(p)h+="</div></section>";el.innerHTML=L(h)+(l.length>max?'<p><button class="btn" data-mais>Mostrar mais '+Math.min(LOTE,l.length-max)+' de '+(l.length-max)+'</button></p>':"")+(!limpo&&l.some(function(x){return S.ct[x.p.id+"#"+x.n];})?'<p><button class="btn mini lim" data-zera>Limpar as respostas desta lista</button></p>':"");}
+  function tudo(){var h="",p=null;l.slice(0,max).forEach(function(x){if(x.p!==p){if(p)h+="</div></section>";p=x.p;h+='<section class="qg"><div class="lin entre"><h3>'+p.nome+'</h3><a class="btn mini lim" target="_blank" rel="noopener" href="'+p.pdf+'">Abrir o caderno (PDF)</a></div><p class="m p">'+p.banca+", "+p.ano+(p.status==="definitivo"?"":", gabarito "+p.status)+(p.velha?". Confira se a norma ou a versão mudou desde então":"")+(COM_DE[p.id]?". Com comentário depois da resposta":"")+'.</p><div>';}h+=linha(x);});
+    if(p)h+="</div></section>";el.innerHTML=L(h)+(l.length>max?'<p><button class="btn" data-mais>Mostrar mais '+Math.min(LOTE,l.length-max)+' de '+(l.length-max)+'</button></p>':"")+(!limpo&&l.some(function(x){return S.ct[x.p.id+"#"+x.n];})?'<p><button class="btn mini lim" data-zera>Limpar as respostas desta lista</button></p>':"");pintaCom(el);}
   tudo();
   el.onclick=function(e){var b=e.target.closest("button");if(!b)return;
     if(b.hasAttribute("data-mais")){max+=LOTE;tudo();return;}
     if(b.hasAttribute("data-zera")){dois(b,"Confirmar: apagar estas respostas",function(){l.forEach(function(x){delete S.ct[x.p.id+"#"+x.n];});salva();tudo();lado();});return;}
     var y=b.dataset.y;if(!y)return;var q=b.closest(".ql"),k=q.dataset.k,x=l.filter(function(z){return z.p.id+"#"+z.n===k;})[0],c={r:y,ok:x.g==="X"||y===x.g,u:hoje()};
-    if(x.g!=="X")anota(x.t,c.ok,S.ct[k]||limpo?"r":"p");S.ct[k]=c;ganha("p:"+k,c.ok?PT.prova:PT.provaE);somaHoje("q");salva();if(aoResp)aoResp();q.classList.add("fim");$(".it",q).innerHTML=botoes(x,c);$(".qr",q).textContent=fala(x,c);lado();};
+    if(x.g!=="X")anota(x.t,c.ok,S.ct[k]||limpo?"r":"p");S.ct[k]=c;ganha("p:"+k,c.ok?PT.prova:PT.provaE);somaHoje("q");salva();if(aoResp)aoResp();q.classList.add("fim");$(".it",q).innerHTML=botoes(x,c);$(".qr",q).textContent=fala(x,c);if(!$(".cmt",q))q.insertAdjacentHTML("beforeend",caixaCom(k));pintaCom(q);lado();};
 }
 R.caderno=function(t){
+  if(t==="erros"){cd={de:2013,ate:2026,b:"",m:"",o:"erros"};if(WEB){history.replaceState(null,"",U("#/caderno"));rota();}else location.replace("#/caderno");return;}
   t=TP[t]?t:"";var f={de:cd.de,ate:cd.ate,b:cd.b,m:t?"":cd.m,t:t,o:cd.o},l=itensDe(f),er=errosCT().length;
   var op=function(v,x){return x.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(v)?" selected":"")+'>'+o[1]+'</option>';}).join("");},anos=[];for(var y=2013;y<=2026;y++)anos.push([y,y]);
   var lista=t||cd.m||cd.o==="erros";
   main(topo("Treinar",t?TP[t].t:"Caderno de questões",(t?"Questões reais deste assunto.":"Questões reais de "+PROVAS.length+" provas de TI, separadas por assunto. Revise o tópico e depois resolva o que as bancas já cobraram dele.")+" O enunciado abre no PDF do caderno, e a correção sai aqui, pelo gabarito da banca.")+
-  '<form class="cx" id="cd"><div class="g g3"><label class="f">De<select name="de">'+op(cd.de,anos)+'</select></label><label class="f">Até<select name="ate">'+op(cd.ate,anos)+'</select></label><label class="f">Banca<select name="b">'+op(cd.b,[["","Todas"]].concat(BANCAS.map(function(b){return [b,b];})))+'</select></label>'+(t?"":'<label class="f">Matéria<select name="m">'+op(cd.m,[["","Todas, por assunto"]].concat(materias().map(function(m){return [m,MATERIAS[m].n];})))+'</select></label>')+'<label class="f">Quais<select name="o">'+op(cd.o,[["todas","Todas"],["novas","Ainda não respondidas"],["erros","Que errei ("+er+")"]])+'</select></label></div></form>'+
+  '<form class="cx" id="cd"><div class="g g3"><label class="f">De<select name="de">'+op(cd.de,anos)+'</select></label><label class="f">Até<select name="ate">'+op(cd.ate,anos)+'</select></label><label class="f">Banca<select name="b">'+op(cd.b,[["","Todas"]].concat(BANCAS.map(function(b){return [b,b];})))+'</select></label>'+(t?"":'<label class="f">Matéria<select name="m">'+op(cd.m,[["","Todas, por assunto"]].concat(materias().map(function(m){return [m,MATERIAS[m].n];})))+'</select></label>')+'<label class="f">Quais<select name="o">'+op(cd.o,[["todas","Todas"],["novas","Ainda não respondidas"],["erros","Que errei ("+er+")"],["com","Com comentário"]])+'</select></label></div></form>'+
   (t?'<p class="lin" style="margin-top:18px"><a class="btn pri" href="#/t/'+t+'">Revisar o tópico antes</a><a class="btn lim" href="#/caderno">Todos os assuntos</a>'+(S.rf[t]?'<a class="btn lim" href="#/reforco">Voltar ao plano de reforço</a>':"")+'</p>':"")+
   '<p class="m p" style="margin:18px 0">'+pl(l.length,"questão","questões")+' com esses filtros.'+(cd.ate<2025?" As provas de 2025 e 2026 ficam fora do filtro inicial, para você fazer inteiras como simulado.":"")+'</p><div id="qp"></div>');
   if(lista)pintaItens($("#qp"),l,cd.o==="erros",!t);
@@ -760,7 +773,7 @@ R.provas=function(){
   main(topo("Treinar","Provas anteriores","Provas reais, com caderno na banca ou no Qconcursos e correção aqui, de 2013 a 2026. Para estudar por assunto, use o <a href=\"#/caderno\">caderno de questões</a>. Abra o PDF, marque a folha de respostas e veja a nota com a regra da prova.")+
   [["bacen","BACEN"],["fgv","FGV, a banca contratada pelo BACEN"],["cebraspe","Cebraspe, a banca do BACEN em 2013 e 2024"],["quadrix","Quadrix, treino de TI em conselhos"]].map(function(g){return '<h2>'+g[1]+'</h2><div class="g g2">'+PROVAS.filter(function(p){return p.grupo===g[0];}).sort(function(x,y){return y.ano-x.ano;}).map(function(p){
     var h=S.hist.filter(function(x){return x.p===p.id;}),u=h[h.length-1],a=S.pv[p.id];
-    return '<a class="cx pv" style="--c:'+BC[p.grupo]+'" href="#/prova/'+p.id+'"><span class="ano">'+p.ano+'</span><h3>'+p.nome+'</h3><p style="margin-top:8px">'+p.serve+'</p><p class="lin"><span class="tag">'+p.n+' questões</span><span class="tag">'+(p.tipo==="CE"?"certo ou errado":"5 alternativas")+'</span><span class="tag '+(p.status==="definitivo"?"ok":"at")+'">gabarito '+p.status+'</span>'+(u?'<span class="tag ok">última nota '+num(u.n)+'</span>':a&&Object.keys(a.r).length?'<span class="tag at">em andamento</span>':"")+'</p></a>';}).join("")+'</div>';}).join("")+
+    return '<a class="cx pv" style="--c:'+BC[p.grupo]+'" href="#/prova/'+p.id+'"><span class="ano">'+p.ano+'</span><h3>'+p.nome+'</h3><p style="margin-top:8px">'+p.serve+'</p><p class="lin"><span class="tag">'+p.n+' questões</span><span class="tag">'+(p.tipo==="CE"?"certo ou errado":"5 alternativas")+'</span><span class="tag '+(p.status==="definitivo"?"ok":"at")+'">gabarito '+p.status+'</span>'+(COM_DE[p.id]?'<span class="tag at">comentada</span>':"")+(u?'<span class="tag ok">última nota '+num(u.n)+'</span>':a&&Object.keys(a.r).length?'<span class="tag at">em andamento</span>':"")+'</p></a>';}).join("")+'</div>';}).join("")+
   (S.hist.length?'<h2>Histórico</h2><div class="rol"><table><tr><th>Data</th><th>Prova</th><th class="num">Acertos</th><th class="num">Erros</th><th class="num">Em branco</th><th class="num">Nota</th><th class="num">Tempo</th></tr>'+S.hist.slice().reverse().map(function(h){return '<tr><td>'+esc(br(h.d))+'</td><td>'+(PV[h.p]?PV[h.p].nome:esc(h.p))+'</td><td class="num">'+esc(h.a)+'</td><td class="num">'+esc(h.e)+'</td><td class="num">'+esc(h.b)+'</td><td class="num">'+num(+h.n)+'</td><td class="num">'+relogio(+h.s)+'</td></tr>';}).join("")+'</table></div>':""));
 };
 function corrigeProva(p,r){
@@ -796,7 +809,7 @@ function dois(b,t,f){if(b.dataset.cf){f();return;}var o=b.textContent;b.dataset.
 function resultado(p,a){var c=corrigeProva(p,a.r),min=p.min,ok=min==null?null:c.T.n>=min&&p.blocos.every(function(b,i){return b[3]==null||c.B[i].n>=b[3];});
   $("#res").innerHTML=L('<section class="cx" style="margin-bottom:22px"><p class="k">Resultado</p><p class="placar">'+num(c.T.n)+' <span class="m" style="font-size:1.2rem">de '+c.T.t+'</span></p><p>'+pl(c.T.a,"acerto","acertos")+', '+pl(c.T.e,"erro","erros")+' e '+c.T.b+' em branco.'+(ok==null?"":ok?" Você passou dos mínimos.":" Você ficou abaixo de algum mínimo.")+'</p>'+
   '<div class="rol"><table><tr><th>Bloco</th><th class="num">Acertos</th><th class="num">Erros</th><th class="num">Nota</th>'+(min==null?"":'<th class="num">Mínimo</th>')+'</tr>'+p.blocos.map(function(b,i){var x=c.B[i];return '<tr><td>'+b[0]+'</td><td class="num">'+x.a+' de '+x.t+'</td><td class="num">'+x.e+'</td><td class="num">'+num(x.n)+'</td>'+(min==null?"":'<td class="num">'+b[3]+(x.n>=b[3]?", passou":", abaixo")+'</td>')+'</tr>';}).join("")+(min==null?"":'<tr><td><b>Total</b></td><td class="num">'+c.T.a+' de '+c.T.t+'</td><td class="num">'+c.T.e+'</td><td class="num">'+num(c.T.n)+'</td><td class="num">'+min+(c.T.n>=min?", passou":", abaixo")+'</td></tr>')+'</table></div>'+
-  '</section>'+diagnostico(p,a.r,c));}
+  '</section>'+diagnostico(p,a.r,c)+comentadas(p,a.r));pintaCom($("#res"));}
 /* pontos que faltaram, pela regra da prova: o erro custa o ponto e o desconto; o branco, só o ponto */
 function perdas(p,r){var o={},m={},tt={e:0,b:0,pe:0,pb:0};p.gab.forEach(function(g,k){var n=k+1,x=r[n],t=p.top[n],d=p.disc[n];if(g==="X"||x===g)return;var v=x?1-p.erro:1;tt[x?"e":"b"]++;tt[x?"pe":"pb"]+=v;
   [[m,d],[o,t]].forEach(function(z){if(!z[1])return;var q=z[0][z[1]]=z[0][z[1]]||{p:0,e:0,b:0};q.p+=v;q[x?"e":"b"]++;});});return {t:o,m:m,T:tt};}
@@ -925,12 +938,65 @@ R.discursivas=function(){main('<header class="topo"><p class="k"><a href="#/escr
 R.disc=function(id){
   var d=DS[id];if(!d)return R.discursivas();tom("#22a35a");var s=S.disc[id];if(!s||typeof s!=="object")s={x:"",k:{},s:0,ok:false};s.k=s.k||{};var ini=0,tempo=function(){return (s.s||0)+(ini?(Date.now()-ini)/1000:0);},mx=d.n===80?50:30;
   main('<header class="topo"><p class="k"><a href="#/discursivas">Texto completo</a>, '+d.o+'</p><h1>'+d.t+'</h1><p>'+d.r+'</p></header>'+(d.real?'<p class="m p">Resumo do tema. O enunciado completo está na fonte: '+d.l.map(function(x){return link(x[1],x[0]);}).join(", ")+'.</p>':"")+
-  '<div class="fixa lin entre"><span class="tempo" id="tm"></span><button class="btn mini" id="anda">Iniciar tempo</button></div><section class="cx" style="margin-bottom:22px"><h3>O que o texto precisa ter</h3><ol style="margin-bottom:0">'+d.k.map(function(k){return '<li>'+k+'</li>';}).join("")+'</ol></section><div id="ed"></div>'+(d.top.length?'<h2>Estude antes</h2>'+lista(d.top):""));
+  '<div class="fixa lin entre"><span class="tempo" id="tm"></span><button class="btn mini" id="anda">Iniciar tempo</button></div><section class="cx" style="margin-bottom:22px"><h3>O que o texto precisa ter</h3><ol style="margin-bottom:0">'+d.k.map(function(k){return '<li>'+k+'</li>';}).join("")+'</ol></section><div id="ed"></div>'+(d.cr?'<section class="cx crt"><h2 style="margin-top:0">Dê a sua nota</h2><p>Releia o seu texto e compare com cada critério. A divisão dos pontos é deste site, no molde da prova de 2024: '+num(mx*.95)+' de conteúdo, em partes iguais, e '+num(mx*.05)+' de apresentação e estrutura.</p><div id="crt"></div></section>':"")+(d.top.length?'<h2>Estude antes</h2>'+lista(d.top):""));
   var junta=function(x){x.s=tempo();if(ini)ini=Date.now();S.disc[id]=x;salva();},pt=function(){$("#tm").textContent=relogio(tempo());};pt();
   var e=editor($("#ed"),{id:"d-"+id,tipo:(d.at||id==="alimentos"?"dissertação de atualidades":"questão dissertativa de TI")+", até "+d.n+" linhas",tema:d.t,p:d.r,q:d.k,m:d.m?d.m.map(function(x){return '<p class="nt">'+x[0]+'</p><p>'+x[1]+'</p>';}).join(""):"",min:60,linhas:d.n,max:mx,peso:d.n===80?5:6,s:s,bt:"Marcar como concluída",grava:junta,fim:function(){if(ganha("d:"+id,PT.disc)){somaHoje("t");somaHoje("et");}}});
+  if(d.cr){var cs=d.cr.concat(["Letra legível, parágrafos definidos e texto dentro do limite de linhas"]),val=function(i){return i<d.cr.length?mx*.95/d.cr.length:mx*.05;};s.n=s.n||{};
+    var pc=function(){var tt=0,f=0;cs.forEach(function(_,i){if(s.n[i]!=null){tt+=s.n[i]*val(i)/2;f++;}});
+      $("#crt").innerHTML='<ol class="crl">'+cs.map(function(t,i){return '<li><span>'+t+'<small>vale '+num(val(i))+'</small></span><span class="lin" role="group" aria-label="Critério '+(i+1)+'">'+[["Não",0],["Em parte",1],["Sim",2]].map(function(o){return '<button class="chip" data-cv="'+i+"|"+o[1]+'" aria-pressed="'+(s.n[i]===o[1])+'">'+o[0]+'</button>';}).join("")+'</span></li>';}).join("")+'</ol><p role="status"><b>'+(f<cs.length?"Avalie os "+cs.length+" critérios para ver a nota. Faltam "+(cs.length-f)+".":"Conteúdo: "+num(tt)+" de "+mx+". ")+'</b>'+(f<cs.length?"":"Desconte agora os erros de português: "+(d.n===80?5:6)+" vezes o número de erros, dividido pelas linhas escritas. Em 2024 era preciso ter metade dos pontos dos dois textos somados.")+'</p>';};
+    pc();$("#crt").onclick=function(ev){var b=ev.target.closest("[data-cv]");if(!b)return;var a=b.dataset.cv;s.n[a.split("|")[0]]=+a.split("|")[1];junta(s);pc();var z=$('[data-cv="'+a+'"]');if(z)z.focus({preventScroll:true});};}
   var iv=setInterval(function(){if(ini)pt();},1000);
   $("#anda").onclick=function(){if(ini){junta(s);ini=0;this.textContent="Continuar";}else{ini=Date.now();this.textContent="Pausar";e.tx.focus();}};
   solta=function(){clearInterval(iv);e.solta();if(ini)junta(s);};
+};
+
+/* --- o que estudar agora ---
+   Monta o dia dentro do tempo escolhido. A ordem: o que vence hoje, o ponto fraco que mais pesa, o assunto da semana e questões.
+   S.ag guarda o plano do dia: {d: dia, m: minutos, l: [[minutos, tipo, alvo]], k: {posição marcada à mão}}. */
+function pesoP(i){return (PESO[i]||0)*4+(TP[i]&&TP[i].p?4-TP[i].p:0);}
+function faltaSem(b){var o=[],at=semAtual();for(var w=0;w<=Math.min(at,PLANO.semanas.length-1);w++)PLANO.semanas[w][b].forEach(function(i){if(!feito(w,i)&&o.indexOf(i)<0)o.push(i);});
+  if(!o.length)DOBC.forEach(function(t){if(!S.est[t.id]&&(TI.indexOf(t.m)>=0)===(b==="ti"))o.push(t.id);});return o;}
+function montaDia(T){var l=[],q=T,ds=dt(hoje()).getDay(),por=function(m,t,a){if(q<m||l.some(function(x){return x[1]===t&&x[2]===(a||"");}))return false;l.push([m,t,a||""]);q-=m;return true;};
+  var nr=vencidos().length+Math.ceil(cartoes().length/8),rf=noReforco(),ti=faltaSem("ti").sort(function(a,b){return pesoP(b)-pesoP(a);}),ba=faltaSem("base").sort(function(a,b){return pesoP(b)-pesoP(a);}),qt=function(i){return itensDe({t:i,de:2013,ate:2024,o:"novas"}).length;};
+  if(nr)por(Math.min(T<60?10:25,5+5*nr),"rev");
+  if(!S.dj[hoje()])por(5,"jogo");
+  if(!fez("bacen24")&&T>=120)por(T>=180?105:90,"diag");
+  if(ds===5&&T>=120){var d=DISCURSIVAS.filter(function(x){return !(S.disc[x.id]||{}).ok&&(x.cr||x.real);})[0];if(d)por(d.n===80&&q>=90?90:60,"disc",d.id);}
+  if(rf[0])por(q>=30?30:15,"rf",rf[0]);
+  if(ds===1||ds===2)ba=ba.filter(function(i){return TP[i].m==="por";}).concat(ba.filter(function(i){return TP[i].m!=="por";}));
+  if(T<40&&estL().n)por(25,"lote");
+  if(ti[0]&&por(40,"top",ti[0])&&qt(ti[0]))por(20,"cad",ti[0]);
+  if(!(S.es.p[hoje()]||{}).ok)por(15,"par");
+  if(ba[0])por(30,"top",ba[0]);
+  if(errosCT().length>=5)por(15,"err");
+  if(estL().n)por(25,"lote");
+  if(rf[1])por(25,"rf",rf[1]);
+  for(var k=1;k<6;k++){if(ti[k])por(40,"top",ti[k]);if(ba[k])por(30,"top",ba[k]);}
+  var e=etapaAt();if(e)por(15,"esc",e.id);return l;}
+function feitosHoje(i){return (S.dg[i]||[]).filter(function(x){return x[0]===hoje()&&(x[2]==="p"||x[2]==="r");}).length;}
+function bloco(b){var t=b[1],a=b[2],T=TP[a],m=T&&medida(a),at=PLANO.semanas[semAtual()],p,e;switch(t){
+  case "rev":return ["Revisar o que vence hoje","#/revisoes","Rever perto de esquecer é o que mais fixa. São "+pl(vencidos().length,"tópico","tópicos")+" e "+pl(cartoes().length,"cartão","cartões")+".",!vencidos().length&&!cartoes().length,"rev","#58c4f6"];
+  case "jogo":return ["Partida do dia","#/jogar/hoje","Aquecimento curto com o que você errou antes.",!!S.dj[hoje()],"jogo","#ff9f43"];
+  case "diag":p=S.pv.bacen24;return ["Prova do BACEN 2024, "+(p&&Object.keys(p.r||{}).length?"continuar":"primeira parte"),"#/prova/bacen24","Sem este diagnóstico, o site ainda não sabe onde você perde pontos. Faça metade hoje e o resto no próximo dia.",fez("bacen24"),"prv","#ffd43b"];
+  case "disc":return ["Texto completo: "+DS[a].t,"#/disc/"+a,"Sexta é dia de escrita. Em 2024, os dois textos somaram 80 pontos.",!!(S.disc[a]||{}).ok,"dis","#4ade80"];
+  case "rf":return ["Reforço: "+T.t,"#/reforco",(m.n?"Você acertou "+m.a+" de "+m.n+" aqui. ":"")+(PESO[a]?"Caíram "+pl(PESO[a],"item","itens")+" em 2024.":"Está no programa."),!S.rf[a],"alvo","#ff7096"];
+  case "top":return ["Estudar: "+T.t,"#/t/"+a,(at&&(at.ti.indexOf(a)>=0||at.base.indexOf(a)>=0)?"É assunto desta semana. ":"Ficou de uma semana anterior ou vem a seguir. ")+(PESO[a]?"Caíram "+pl(PESO[a],"item","itens")+" em 2024.":"Está no programa, mas não caiu em 2024."),!!S.est[a],T.m,cor(T.m)];
+  case "cad":return ["Questões de prova: "+T.t,"#/caderno/"+a,"Resolver logo depois da aula mostra se você entendeu. Faça 5 ou mais.",feitosHoje(a)>=5,"cad","#a78bfa"];
+  case "par":return ["Parágrafo do dia","#/escrita/hoje","Escrever um pouco todo dia rende mais que um texto longo por mês.",!!(S.es.p[hoje()]||{}).ok,"dis","#4ade80"];
+  case "esc":return ["Escrita: "+EU[a].t,"#/escrita/"+a,"Próxima etapa do treino de escrita.",!!S.es.u[a],"por","#4ade80"];
+  case "err":return ["Refazer questões que você errou","#/caderno/erros","Você tem "+pl(errosCT().length,"questão errada","questões erradas")+" guardadas.",false,"rev","#ff7096"];
+  default:e=estL();return ["Lote do dia: questões de uma prova real","#/devorar",e.f+" de "+e.n+" respondidas.",e.f>=e.n,"trof","#ff9f43"];}}
+function diaAg(novo,T){var g=S.ag;if(novo||g.d!==hoje()||!g.l){T=T||g.m||S.hd*60;S.ag=g={d:hoje(),m:T,l:montaDia(T),k:{}};salva();}
+  return g.l.filter(function(b){return (b[1]!=="top"&&b[1]!=="cad"&&b[1]!=="rf"||TP[b[2]])&&(b[1]!=="disc"||DS[b[2]])&&(b[1]!=="esc"||EU[b[2]]);}).map(function(b,i){var x=bloco(b);return {i:i,m:b[0],t:x[0],h:x[1],p:x[2],ok:x[3]||!!g.k[i],au:x[3],ic:x[4],c:x[5]};});}
+function cartaAgora(){var l=diaAg(),px=l.filter(function(x){return !x.ok;})[0],f=l.filter(function(x){return x.ok;}).length;
+  return '<section class="cx agr"><div class="lin entre"><h3>O que estudar agora</h3><span class="tag'+(px?"":" ok")+'">'+f+' de '+l.length+'</span></div>'+(px?'<p><b>'+px.t+'</b><span class="m p">'+px.m+' minutos</span></p><p class="lin"><a class="btn pri" href="'+px.h+'">Começar</a><a class="btn lim" href="#/agora">Ver o dia</a></p>':'<p>Você terminou o plano de hoje. <a href="#/agora">Ver o dia</a></p>')+'</section>';}
+R.agora=function(){tom("#8b6cff");var l=diaAg(),f=l.filter(function(x){return x.ok;}),px=l.filter(function(x){return !x.ok;})[0],s=function(v){return v.reduce(function(a,x){return a+x.m;},0);},h=function(m){return m<60?m+" min":Math.floor(m/60)+"h"+(m%60?("0"+m%60).slice(-2):"");};
+  main(topo("Hoje, "+DSEM[dt(hoje()).getDay()].toLowerCase(),"O que estudar agora","Diga quanto tempo você tem. O site monta o dia com as revisões que vencem, os assuntos que você mais erra e o que mais pesa no BACEN.")+
+  '<div class="chips" role="group" aria-label="Tempo de estudo hoje">'+[30,60,90,120,180].map(function(m){return '<button class="chip" data-tp="'+m+'" aria-pressed="'+(S.ag.m===m)+'">'+(m<60?m+" minutos":h(m).replace("h","h"))+'</button>';}).join("")+'</div>'+
+  (px?'<section class="cx chama agp">'+siri("estuda")+'<div><p class="k">'+(f.length?"Próximo passo":"Comece por aqui")+'</p><h2>'+px.t+'</h2><p>'+px.p+'</p><p class="lin"><a class="btn pri" href="'+px.h+'">Começar, '+px.m+' minutos</a></p></div></section>':'<section class="cx chama agp">'+siri("festa")+'<div><h2>Dia concluído</h2><p>Descanse. O plano de amanhã usa o que você acertou e errou hoje.</p></div></section>')+
+  '<h2>Seu dia</h2><p class="m">'+f.length+' de '+l.length+' blocos feitos, '+h(s(f))+' de '+h(s(l))+'. A maioria é marcada sozinha quando você termina.</p><ol class="agl">'+l.map(function(x){return '<li class="cx'+(x.ok?" ok":"")+(x===px?" at":"")+'" style="--c:'+x.c+'"><span class="icm">'+ic(x.ok?"ok":x.ic)+'</span><div><h3><a href="'+x.h+'">'+x.t+'</a></h3><p class="m p">'+x.p+'</p></div><b class="mn">'+x.m+' min</b>'+(x.au?'<span class="tag ok">feito</span>':'<button class="btn mini lim" data-fz="'+x.i+'" aria-pressed="'+x.ok+'">'+(x.ok?"Desmarcar":"Marcar como feito")+'</button>')+'</li>';}).join("")+'</ol>'+
+  '<p class="lin"><button class="btn" id="agn">Montar de novo</button><a class="btn lim" href="#/cronograma">Ver o cronograma</a></p><details class="cx" style="margin-top:20px"><summary>Como o site escolhe</summary><p>Primeiro vêm as revisões vencidas. Depois, o assunto do reforço com a pior combinação de erros e peso. Em seguida, o assunto da semana que mais caiu em 2024, com questões de prova logo após a aula. Segunda e terça dão preferência a português, e sexta é dia de texto completo. O máximo é de 3 horas por dia.</p></details>');
+  $("#conteudo").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.tp){diaAg(true,+b.dataset.tp);rota(true);}else if(b.id==="agn"){diaAg(true);rota(true);avisa("Plano refeito com o que você já fez hoje.");}else if(b.dataset.fz!=null){var k=S.ag.k;if(k[b.dataset.fz])delete k[b.dataset.fz];else k[b.dataset.fz]=1;salva();rota(true);}};
 };
 
 /* --- cronograma --- */
@@ -959,7 +1025,7 @@ R.metodo=function(){
 
 /* ---------- busca ---------- */
 var IDX=null,sel=0,volta=null;
-function indice(){return IDX||(IDX=[["Caderno de questões de prova","#/caderno","Página"],["Trilha","#/","Página"],["Edital verticalizado","#/edital","Página"],["Onde melhorar, plano de reforço","#/reforco","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["O que mais cai","#/raiox","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões inéditas","#/questoes","Página"],["Jogar","#/jogar","Página"],["Raio-x da banca: como FGV e Cebraspe montam as questões","#/banca","Página"],["Detector de pegadinhas","#/banca/treino","Página"],["Comer a prova, lote do dia","#/devorar","Página"],["Escrever, treino de português e discursiva","#/escrita","Página"],["Parágrafo do dia","#/escrita/hoje","Página"],["Texto completo, discursivas","#/discursivas","Página"],["BACEN","#/bacen","Concurso"],["Concursos previstos para TI","#/previstos","Página"],["Extras, fora do programa do BACEN","#/materias/todas/C","Página"]]
+function indice(){return IDX||(IDX=[["Caderno de questões de prova","#/caderno","Página"],["Trilha","#/","Página"],["Edital verticalizado","#/edital","Página"],["Onde melhorar, plano de reforço","#/reforco","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["O que mais cai","#/raiox","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões inéditas","#/questoes","Página"],["Jogar","#/jogar","Página"],["O que estudar agora, plano do dia","#/agora","Página"],["Raio-x da banca: como FGV e Cebraspe montam as questões","#/banca","Página"],["Detector de pegadinhas","#/banca/treino","Página"],["Comer a prova, lote do dia","#/devorar","Página"],["Escrever, treino de português e discursiva","#/escrita","Página"],["Parágrafo do dia","#/escrita/hoje","Página"],["Texto completo, discursivas","#/discursivas","Página"],["BACEN","#/bacen","Concurso"],["Concursos previstos para TI","#/previstos","Página"],["Extras, fora do programa do BACEN","#/materias/todas/C","Página"]]
   .concat(TOPICOS.map(function(t){return [t.t,"#/t/"+t.id,MATERIAS[t.m].n,semTags(t.d+textoAula(t.id)+" "+t.h+" "+((window.FUNDO||{})[t.id]||"")+" "+((window.INTRO||{})[t.id]?INTRO[t.id].h+" "+INTRO[t.id].v.join(" "):"")+" "+t.pg.join(" ")+" "+t.f.join(" "))];}),PROVAS.map(function(p){return [p.nome,"#/prova/"+p.id,"Prova, "+p.banca];}),DISCURSIVAS.map(function(d){return [d.t,"#/disc/"+d.id,"Discursiva"];}),ESCRITA.map(function(u){return [u.t,"#/escrita/"+u.id,"Escrita",semTags(u.d+" "+u.aula)];}))
   .map(function(x){return {t:x[0],h:x[1],s:x[2],a:norm(x[0]),b:norm(x[3]||"")};}));}
 function abreBusca(){volta=document.activeElement;$("#busca").hidden=false;$("#busca-q").value="";acha();$("#busca-q").focus();}
