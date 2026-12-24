@@ -1,6 +1,6 @@
 /* Engenharia de Software. T(id, matéria, título, concursos, prioridade 1 a 3, direto, corpo, pegadinhas, flashcards, questões inéditas)
    Questão certo/errado: [enunciado, true|false, explicação]. Múltipla escolha: [enunciado, [alternativas], índice da correta, explicação]. */
-T("eng-req","eng","Engenharia de requisitos","BC",2,
+T("eng-req","eng","Engenharia de requisitos","F",2,
 "Requisito funcional diz o que o sistema faz. Requisito não funcional diz com que qualidade ou sob qual restrição ele faz.",
 `<p>O processo clássico tem quatro atividades: <b>elicitação</b> (descobrir), <b>análise e negociação</b> (resolver conflitos), <b>especificação</b> (documentar) e <b>validação</b> (conferir com quem pediu). A <b>gerência de requisitos</b> corre em paralelo e cuida de mudança e rastreabilidade.</p>
 <table><tr><th>Tipo</th><th>Exemplo no sistema de inscrições</th></tr><tr><td>Funcional</td><td>Emitir o boleto da taxa</td></tr><tr><td>Não funcional de produto</td><td>Responder em até 2 segundos com 5 mil usuários</td></tr><tr><td>Não funcional organizacional</td><td>Usar a linguagem padrão do órgão</td></tr><tr><td>Não funcional externo</td><td>Cumprir a LGPD</td></tr></table>
@@ -12,7 +12,7 @@ T("eng-req","eng","Engenharia de requisitos","BC",2,
 ["A validação de requisitos verifica se o código foi escrito conforme o padrão de codificação da equipe.",false,"Isso é verificação de código. Validar requisito é conferir se ele representa a necessidade do cliente."],
 ["Uma equipe precisa descobrir práticas que os atendentes executam, mas não relatam em entrevistas. A técnica mais adequada é",["etnografia","questionário fechado","análise de pontos de função","teste de regressão","matriz RACI"],0,"A observação no ambiente de trabalho revela o que as pessoas fazem sem perceber."]]);
 
-T("eng-uml","eng","UML e orientação a objetos","BC",2,
+T("eng-uml","eng","UML e orientação a objetos","F",2,
 "A UML tem diagramas estruturais (o que existe) e comportamentais (o que acontece). A prova costuma trocar um pelo outro.",
 `<table><tr><th>Estruturais</th><th>Comportamentais</th></tr><tr><td>Classes, objetos, componentes, implantação, pacotes, estrutura composta, perfil</td><td>Casos de uso, atividades, máquina de estados e os de interação: sequência, comunicação, tempo e visão geral de interação</td></tr></table>
 <h4>Relações entre classes</h4><ul><li><b>Associação</b>: as classes se conhecem.</li><li><b>Agregação</b> (losango vazio): a parte vive sem o todo. Turma e Aluno.</li><li><b>Composição</b> (losango cheio): a parte morre com o todo. Pedido e ItemPedido.</li><li><b>Generalização</b>: herança. <b>Realização</b>: classe implementa interface. <b>Dependência</b>: uso temporário.</li></ul>
@@ -160,7 +160,7 @@ print(sum(n*n for n in x))         # 30, com gerador</pre><p>Lista é mutável, 
 ["Em Java, comparar duas strings com o operador == verifica se o conteúdo delas é igual.",false,"Compara referências. O conteúdo é comparado com equals."],
 ["Considere f(n) = 0 se n = 0, e f(n) = n + f(n-1) nos demais casos. O valor de f(5) é",["15","5","10","20","120"],0,"5 + 4 + 3 + 2 + 1 + 0 = 15."]]);
 
-T("eng-front","eng","HTML, CSS, JavaScript e XML/JSON","C",3,
+T("eng-front","eng","HTML, CSS, JavaScript e XML/JSON","F",3,
 "HTML estrutura, CSS apresenta e JavaScript dá comportamento. A Quadrix troca essas funções entre si.",
 `<table><tr><th>Tecnologia</th><th>Papel</th><th>Não faz</th></tr><tr><td>HTML</td><td>Marcação e semântica: header, nav, main, section, article, footer</td><td>Lógica condicional</td></tr><tr><td>CSS</td><td>Cor, fonte e layout (flexbox, grid)</td><td>Acesso a banco de dados</td></tr><tr><td>JavaScript</td><td>Comportamento no navegador e, com Node.js, no servidor</td><td></td></tr></table>
 <h4>CSS que cai</h4><p><b>position</b>: static (padrão), relative (em relação a si), absolute (ao ancestral posicionado), fixed (à janela) e sticky. Especificidade: estilo inline, depois id, depois classe, depois elemento.</p>

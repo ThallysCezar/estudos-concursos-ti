@@ -73,7 +73,7 @@ T("ges-iti","ges","ITIL 4","BC",1,
 ["A cadeia de valor de serviço da ITIL 4 é composta por estratégia, desenho, transição, operação e melhoria contínua.",false,"Essas são as fases do ciclo de vida da ITIL v3."],
 ["Após cinco quedas do mesmo sistema em um mês, a equipe investiga a causa comum. Essa atividade pertence à prática de gestão de",["problemas","incidentes","requisições de serviço","níveis de serviço","ativos"],0,"O foco passou a ser a causa dos incidentes."]]);
 
-T("ges-cob","ges","COBIT 2019 e governança de TI","BC",2,
+T("ges-cob","ges","COBIT 2019 e governança de TI","F",2,
 "Governança avalia, direciona e monitora. Gestão planeja, constrói, executa e monitora.",
 `<table><tr><th>Domínio</th><th>Tipo</th><th>Objetivos</th></tr><tr><td>EDM: Avaliar, Dirigir e Monitorar</td><td>Governança</td><td>5</td></tr><tr><td>APO: Alinhar, Planejar e Organizar</td><td>Gestão</td><td>14</td></tr><tr><td>BAI: Construir, Adquirir e Implementar</td><td>Gestão</td><td>11</td></tr><tr><td>DSS: Entregar, Servir e Suportar</td><td>Gestão</td><td>6</td></tr><tr><td>MEA: Monitorar, Avaliar e Analisar</td><td>Gestão</td><td>4</td></tr></table><p>Total: <b>40 objetivos</b>. O COBIT 5 tinha 37 processos.</p>
 <h4>Seis princípios do sistema de governança</h4><p>Entregar valor às partes interessadas; abordagem holística; sistema dinâmico; governança distinta da gestão; adaptado às necessidades da organização; sistema de ponta a ponta.</p>
@@ -85,7 +85,7 @@ T("ges-cob","ges","COBIT 2019 e governança de TI","BC",2,
 ["O COBIT distingue governança de gestão, com estruturas e finalidades diferentes.",true,"É um dos princípios do sistema de governança."],
 ["Definir a direção por meio de priorização e tomada de decisão, avaliando as necessidades das partes interessadas, é atribuição",["da governança","da operação de serviços","do service desk","do escritório de projetos","da gestão de incidentes"],0,"Corresponde a avaliar, dirigir e monitorar."]]);
 
-T("ges-pmb","ges","PMBOK e gestão de projetos","BC",2,
+T("ges-pmb","ges","PMBOK e gestão de projetos","F",2,
 "Projeto é temporário e gera resultado único. Confira qual edição do PMBOK o edital ou o enunciado cita.",
 `<table><tr><th>Edição</th><th>Organização</th></tr><tr><td>6ª (2017)</td><td>5 grupos de processos, 10 áreas de conhecimento e 49 processos</td></tr><tr><td>7ª (2021)</td><td>12 princípios e 8 domínios de desempenho</td></tr><tr><td>8ª (2025)</td><td>6 princípios, 7 domínios de desempenho e 5 áreas de foco. Volta a detalhar processos</td></tr></table>
 <h4>Cinco grupos</h4><p>Iniciação, planejamento, execução, monitoramento e controle, encerramento. O <b>termo de abertura</b> autoriza o projeto e nasce na iniciação.</p>
@@ -97,7 +97,7 @@ T("ges-pmb","ges","PMBOK e gestão de projetos","BC",2,
 ["O caminho crítico é a sequência de atividades que determina a menor duração possível do projeto.",true,"Atraso em atividade crítica atrasa o projeto."],
 ["Um projeto tem EV = 200, AC = 250 e PV = 200. É correto afirmar que está",["no prazo e acima do custo","atrasado e abaixo do custo","adiantado e no custo","no prazo e abaixo do custo","atrasado e acima do custo"],0,"SPI = 1 e CPI = 0,8."]]);
 
-T("ges-bpm","ges","BPM e BPMN","BC",2,
+T("ges-bpm","ges","BPM e BPMN","F",2,
 "No gateway exclusivo só um caminho segue. No paralelo, todos seguem. No inclusivo, um ou mais.",
 `<table><tr><th>Elemento</th><th>Símbolo</th><th>Leitura</th></tr><tr><td>Evento de início</td><td>Círculo de borda fina</td><td>Dispara o processo</td></tr><tr><td>Evento intermediário</td><td>Círculo de borda dupla</td><td>Acontece no meio</td></tr><tr><td>Evento de fim</td><td>Círculo de borda grossa</td><td>Encerra o fluxo</td></tr><tr><td>Atividade</td><td>Retângulo arredondado</td><td>Trabalho: tarefa ou subprocesso</td></tr><tr><td>Gateway exclusivo</td><td>Losango, vazio ou com X</td><td>Um caminho</td></tr><tr><td>Gateway paralelo</td><td>Losango com +</td><td>Todos os caminhos</td></tr><tr><td>Gateway inclusivo</td><td>Losango com círculo</td><td>Um ou mais</td></tr></table>
 <h4>Piscina e raia</h4><p><b>Pool</b>: um participante, como uma organização. <b>Lane</b>: divisão interna, como uma área. O <b>fluxo de sequência</b> (linha contínua) não sai da piscina. O <b>fluxo de mensagem</b> (linha tracejada) liga piscinas diferentes.</p>

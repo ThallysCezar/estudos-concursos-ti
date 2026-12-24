@@ -105,16 +105,15 @@ det:[
 ],
 /* do básico ao avançado: ordem de estudo em cada matéria */
 niveis:{
- eng:[["eng-req","eng-uml","eng-agil","eng-web"],["eng-api","eng-front","eng-cod","eng-test","eng-gof"],["eng-arq","eng-devops","eng-srv","eng-ux"]],
- inf:[["inf-osi","inf-lin"],["inf-red","inf-nuv","inf-ha"],["inf-k8s","inf-obs"]],
- dad:[["dad-big","dad-ml"],["dad-met","dad-llm"],["dad-mlo"]],
- seg:[["seg-cri","seg-lgpd"],["seg-iam","seg-owa"],["seg-nor"]],
- bd:[["bd-mod"],["bd-sql"],["bd-tra","bd-nos"]],
- ges:[["ges-pmb","ges-bpm"],["ges-iti"],["ges-cob"]],
- por:[["por-sin","por-pon"],["por-coe","por-int"],["por-red"]],
- log:[["log-pro","log-mat"],["log-com","log-est"],["log-var"]],
- eco:[["eco-mic"],["eco-mer","eco-pib"],["eco-mon"]],
- ing:[["ing-gra"],["ing-lei"],[]],
- adm:[["adm-ato"],["adm-pro","adm-lai","adm-811"],["adm-imp","adm-lic","adm-ant"]],
- con:[["con-dir"],["con-est"],["con-sau"]]
-}};
+eng:[["eng-req","eng-uml","eng-agil","eng-web","eng-alg"],["eng-api","eng-front","eng-cod","eng-test","eng-gof","eng-qua"],["eng-arq","eng-asy","eng-devops","eng-srv","eng-jee","eng-ux"]],
+inf:[["inf-osi","inf-so","inf-lin"],["inf-red","inf-win","inf-wif","inf-nuv","inf-ha"],["inf-k8s","inf-obs"]],
+dad:[["dad-big","dad-gov","dad-ml"],["dad-min","dad-met","dad-llm"],["dad-mlo"]],
+seg:[["seg-cri","seg-lgpd"],["seg-iam","seg-owa","seg-def"],["seg-nor"]],
+bd:[["bd-mod"],["bd-sql"],["bd-proc","bd-tra","bd-nos"]],
+ges:[["ges-pmb","ges-bpm"],["ges-iti","ges-cti"],["ges-cob"]],
+por:[["por-ort","por-sin","por-pon"],["por-coe","por-int"],["por-red"]],
+log:[["log-pro","log-mat"],["log-com","log-est"],["log-var"]],
+eco:[["eco-con","eco-mic"],["eco-mer","eco-pib"],["eco-mon","eco-bp"]],
+ing:[["ing-gra"],["ing-lei"],[]],
+adm:[["adm-ato"],["adm-pro","adm-lai","adm-811"],["adm-imp","adm-lic","adm-ant"]],
+con:[["con-dir"],["con-est"],["con-sau"]]}};

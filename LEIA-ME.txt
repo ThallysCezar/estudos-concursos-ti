@@ -21,6 +21,8 @@ Outros arquivos
   dados/simulado.js    simulado inédito. Refazer quando sair o edital
   dados/t-*.js         matérias, cartões e questões inéditas
   dados/intro-*.js     explicação simples, palavras novas e revisão de 1 minuto
+  dados/novos-*.js     15 aulas acrescentadas em 24/12/2026, com tudo de cada tópico no mesmo lugar
+  dados/reforco.js     complementos de aulas antigas. Cartões e questões novos só no fim
   dados/fundo-*.js     parte aprofundada de cada tópico. Acrescente cartões e
                        questões só no fim da lista, para não trocar o progresso salvo
   dados/aula-*.js      figuras, exemplo em passos e questões de prova comentadas

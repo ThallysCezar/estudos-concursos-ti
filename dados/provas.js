@@ -359,6 +359,37 @@ window.PROVAS=window.PROVAS.concat([
  disc:r("1-10:por;11-20:adm;21-30:log;31,34:adm;32,36:con;33,35,37-40:out;41-42,44-45,47,49:dad;43,46,50,57-59,61,63:ges;48,55,64:inf;51-52,56,60,62,65:eng;53,66-70:seg;54:bd"),
  top:r("1-3,8,10:por-coe;4-7:por-int;9:por-coe;21:log-pro;22-24,26-28,30:log-mat;25,29:log-com;31:adm-lic;32:con-dir;34:adm-imp;36:con-est;41,47:dad-ml;42,44:dad-llm;45:dad-mlo;49:dad-big;43,46,57-58,61:ges-cob;50:ges-iti;59,63:ges-pmb;48:inf-nuv;51:eng-cod;54:bd-nos;55-56:eng-arq;60,62:eng-agil;65:eng-ux;53,66:seg-nor;67,69:seg-cri;68:seg-lgpd;70:seg-owa")}
 ]);
+/* Acréscimo da revisão de 24/12/2026: questões que ganharam tópico próprio. Vale sobre o que está em top.
+   Questão repetida em cargos do mesmo concurso entra uma vez só. */
+var MAIS={
+bacen24:"13:por-ort;49:eco-con;103-104,110:inf-win",
+dataprev26:"45:seg-def;49:dad-gov;60:eng-jee",
+tcepe26:"48:ges-cti;52:eng-qua;72:bd-proc",
+dperj14:"41-42,44:inf-so;43:eng-alg;45,77-78:bd-proc;48:inf-wif;53:eng-front;57-58:eng-qua;73-74:eng-jee",
+ibge16:"38-39:bd-proc;47,51-52:eng-jee;49,58:eng-qua",
+stninf24:"10:inf-so;20,28,30-32,35:ges-cti;42:dad-min;43-44,47:bd-proc;51-52,56-59:inf-wif;61:inf-win;65:eng-jee;70:eng-asy",
+stntd24:"6:inf-wif;23,37,39:ges-cti;25:dad-gov;52:dad-min",
+dtpdev24:"41,48:eng-jee;47:eng-qua;65:dad-gov",
+dtpseg24:"42:inf-wif",
+dtparq24:"43:inf-wif",
+dtpint24:"67:dad-min",
+tcerr25:"60:eng-asy;62:eng-jee",
+niteroi24:"43,59:inf-so;45,56:inf-wif;51,58:eng-jee;60:eng-alg;76:seg-def",
+trf124:"41-42:eng-qua;51:dad-min;59,63,67-68,76:ges-cti;70:ges-pmb;75:seg-def",
+tjap24:"53-54,61:inf-so;63,73:eng-jee;67,71:eng-qua;69:bd-proc",
+dpers23:"41-46,49:inf-so;56-57,65:eng-jee;67-68:bd-proc",
+tjdft22:"32:bd-proc;39-41:inf-wif",
+tceto22:"37:eng-alg;47:inf-win;63:seg-def",
+tjro21:"32:bd-proc;33:eng-alg;35:inf-so;39:eng-jee;49:inf-win;51:eng-qua;63:seg-def;65:inf-wif",
+banestes21:"38:eng-alg",
+alero18:"41:eng-jee;42-43:inf-win;55:bd-proc;63:eng-alg;64:inf-so",
+mpeal18:"32:eng-qua;40:inf-win;52:inf-so;66:bd-proc",
+tjrrdev24:"38-39:inf-so;42:inf-win;46:eng-qua;49,62-63:bd-proc;51:dad-min;57:eng-req;59:eng-jee",
+tjrrinf24:"44,48,51:inf-win;47:eng-alg;49-50:inf-osi;61:eng-api;67:eng-asy;68-69:inf-k8s",
+tjrrgov24:"41:inf-wif;43:eng-qua;44:eng-uml;51:dad-min;53:ges-bpm;63,66:ges-cti;67:adm-lic;68-70:seg-nor",
+tcego24:"62:ges-cti;83:seg-def;88:dad-min;91:dad-gov",
+tjmt24:"52:dad-min;70:seg-def"};
+window.PROVAS.forEach(function(p){if(MAIS[p.id])Object.assign(p.top,r(MAIS[p.id]));});
 /* Provas até 2021: normas e versões que mudaram depois. */
 window.PROVAS.forEach(function(p){p.n=0;p.gab.forEach(function(){p.n++;});if(p.ano<=2021)p.velha=true;});
 })();
