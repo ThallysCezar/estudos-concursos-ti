@@ -9,6 +9,8 @@ var semTags=function(s){return s.replace(/<[^>]+>/g," ");};
 var norm=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");};
 var TP={}; TOPICOS.forEach(function(t){TP[t.id]=t;});
 var PV={}; PROVAS.forEach(function(p){PV[p.id]=p;});
+/* simulados: mesma correção das provas, mas fora de PROVAS, porque as questões não são reais */
+SIMULADOS.forEach(function(x){var id="sim-"+x.id,p=PV[id]={id:id,nome:x.nome+", inédito",n:x.q.length,horas:x.horas,erro:0,tipo:"ME",gab:x.q.map(function(q){return "ABCDE"[q[3]];}),top:{},disc:{},blocos:x.blocos};x.q.forEach(function(q,i){p.top[i+1]=q[0];});x.p=p;});
 var DS={}; DISCURSIVAS.forEach(function(d){DS[d.id]=d;});
 /* etapas de escrita, como pseudotópicos: a chave de um exercício é "w-etapa~xN" */
 var EU={}; ESCRITA.forEach(function(u,i){EU[u.id]=u;u.n=i+1;u.tp={id:"w-"+u.id,t:u.t,m:"por",w:u.a,h:"#/escrita/"+u.id};});
@@ -18,7 +20,7 @@ function hT(t){return t.h&&t.w!=null?t.h:"#/t/"+t.id;}
    No site publicado os endereços são limpos (/topico/scrum-kanban-e-xp/). Aberto como arquivo, o navegador só aceita "#/".
    O código usa sempre a forma interna "#/t/id"; U() traduz para a que o visitante vê. */
 var WEB=location.protocol!=="file:", RAIZ=WEB?new URL(document.documentElement.dataset.raiz||"./",location.href.split(/[?#]/)[0]).pathname:"";
-var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",reforco:"onde-melhorar",previstos:"concursos",banca:"raio-x-da-banca",devorar:"comer-a-prova",agora:"o-que-estudar-agora"}, ROTA="#/";
+var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",reforco:"onde-melhorar",previstos:"concursos",banca:"raio-x-da-banca",devorar:"comer-a-prova",agora:"o-que-estudar-agora",sim:"simulado"}, ROTA="#/";
 var slug=function(x){return norm(x).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
 var SL={t:{},m:{}};TOPICOS.forEach(function(t){SL.t[slug(t.t)]=t.id;});Object.keys(MATERIAS).forEach(function(m){SL.m[slug(MATERIAS[m].n)]=m;});
 function U(h){if(!WEB)return h;var p=h.slice(2).split("/"),a=p[0];if(!a)return RAIZ;
@@ -639,7 +641,7 @@ function simulado(l){var resp={},fim=Date.now()+l.length*120000,pen=0.5,els=[],p
   main(topo("Simulado",pl(l.length,"questão","questões"))+'<div class="fixa lin entre"><span class="tempo" id="tm"></span><button class="btn mini pri" id="fecha">Entregar</button></div><div id="res"></div><div id="qs"></div>');
   l.forEach(function(k,i){var el=questao(k,i+1,false,function(r){resp[k]=r;});els.push([k,el]);$("#qs").appendChild(el);});scrollTo(0,0);
   function fecha(){if(pronto)return;pronto=true;clearInterval(id);var a=0,e=0,b=0,n=0,X={};els.forEach(function(x){var i=x[0].split("#")[0],ok=x[1].corrige(resp[x[0]]==null?null:resp[x[0]]);if(!ok)X[i]=(X[i]||0)+1;if(ok==null)b++;else if(ok){a++;n++;}else{e++;if(typeof pegaQ(x[0])[1]==="boolean")n-=pen;}});
-    $("#fecha").disabled=true;$("#res").innerHTML=L('<div class="cx" style="margin-bottom:20px"><p class="k">Nota líquida</p><p class="placar">'+num(n)+' <span class="m" style="font-size:1.2rem">de '+l.length+'</span></p><p>'+pl(a,"acerto","acertos")+', '+pl(e,"erro","erros")+' e '+b+' em branco. A correção está em cada questão.</p>'+pesou(X)+'<p><button class="btn" data-a="volta">Nova rodada</button></p></div>');scrollTo(0,0);lado();}
+    $("#fecha").disabled=true;$("#res").innerHTML=L('<div class="cx" style="margin-bottom:20px"><p class="k">Nota líquida</p><p class="pfim">'+num(n)+' <span class="m" style="font-size:1.2rem">de '+l.length+'</span></p><p>'+pl(a,"acerto","acertos")+', '+pl(e,"erro","erros")+' e '+b+' em branco. A correção está em cada questão.</p>'+pesou(X)+'<p><button class="btn" data-a="volta">Nova rodada</button></p></div>');scrollTo(0,0);lado();}
   var tic=function(){var r=(fim-Date.now())/1000;if(r<=0){fecha();avisa("O tempo acabou.");}else $("#tm").textContent=relogio(r);},id=setInterval(tic,500);tic();$("#fecha").onclick=fecha;solta=function(){clearInterval(id);};}
 
 /* --- do básico ao avançado: três níveis por matéria e quatro passos por tópico --- */
@@ -772,11 +774,13 @@ function antes(p,ok){var c={};p.gab.forEach(function(_,i){var t=p.top[i+1];if(t)
 var BC={bacen:"#bd93f9",fgv:"#8be9fd",cebraspe:"#ffb86c",quadrix:"#50fa7b"};
 R.provas=function(){
   main(topo("Treinar","Provas anteriores","Provas reais, com caderno na banca ou no Qconcursos e correção aqui, de 2013 a 2026. Para estudar por assunto, use o <a href=\"#/caderno\">caderno de questões</a>. Abra o PDF, marque a folha de respostas e veja a nota com a regra da prova.")+
+  SIMULADOS.map(function(x){var a=S.pv[x.p.id],h=S.hist.filter(function(k){return k.p===x.p.id;}).pop();return '<a class="cx pv" style="--c:#8be9fd;display:block" href="#/sim/'+x.id+'"><span class="ano">Inédito</span><h3>'+x.nome+', no estilo da FGV</h3><p style="margin-top:8px">'+x.q.length+' questões escritas para este site, com tempo, nota por matéria e explicação de cada resposta. Não é prova real.</p><p class="lin"><span class="tag">'+x.horas+' horas</span>'+(h?'<span class="tag ok">última nota '+num(h.n)+'</span>':a&&Object.keys(a.r).length?'<span class="tag at">em andamento</span>':"")+'</p></a>';}).join("")+
   [["bacen","BACEN"],["fgv","FGV, a banca contratada pelo BACEN"],["cebraspe","Cebraspe, a banca do BACEN em 2013 e 2024"],["quadrix","Quadrix, treino de TI em conselhos"]].map(function(g){return '<h2>'+g[1]+'</h2><div class="g g2">'+PROVAS.filter(function(p){return p.grupo===g[0];}).sort(function(x,y){return y.ano-x.ano;}).map(function(p){
     var h=S.hist.filter(function(x){return x.p===p.id;}),u=h[h.length-1],a=S.pv[p.id];
     return '<a class="cx pv" style="--c:'+BC[p.grupo]+'" href="#/prova/'+p.id+'"><span class="ano">'+p.ano+'</span><h3>'+p.nome+'</h3><p style="margin-top:8px">'+p.serve+'</p><p class="lin"><span class="tag">'+p.n+' questões</span><span class="tag">'+(p.tipo==="CE"?"certo ou errado":"5 alternativas")+'</span><span class="tag '+(p.status==="definitivo"?"ok":"at")+'">gabarito '+p.status+'</span>'+(COM_DE[p.id]?'<span class="tag at">'+(COM_DE[p.id]<p.n?COM_DE[p.id]+" comentadas":"comentada")+'</span>':"")+(u?'<span class="tag ok">última nota '+num(u.n)+'</span>':a&&Object.keys(a.r).length?'<span class="tag at">em andamento</span>':"")+'</p></a>';}).join("")+'</div>';}).join("")+
   (S.hist.length?'<h2>Histórico</h2><div class="rol"><table><tr><th>Data</th><th>Prova</th><th class="num">Acertos</th><th class="num">Erros</th><th class="num">Em branco</th><th class="num">Nota</th><th class="num">Tempo</th></tr>'+S.hist.slice().reverse().map(function(h){return '<tr><td>'+esc(br(h.d))+'</td><td>'+(PV[h.p]?PV[h.p].nome:esc(h.p))+'</td><td class="num">'+esc(h.a)+'</td><td class="num">'+esc(h.e)+'</td><td class="num">'+esc(h.b)+'</td><td class="num">'+num(+h.n)+'</td><td class="num">'+relogio(+h.s)+'</td></tr>';}).join("")+'</table></div>':""));
 };
+SIMULADOS.forEach(function(x){x.q.forEach(function(q,i){x.p.disc[i+1]=TP[q[0]].m;});});
 function corrigeProva(p,r){
   var z=function(){return {a:0,e:0,b:0,n:0,t:0};},T=z(),B=p.blocos.map(z),M={},X={};
   p.gab.forEach(function(g,i){var n=i+1,x=r[n],bi=0;p.blocos.forEach(function(b,k){if(n>=b[1]&&n<=b[2])bi=k;});
@@ -784,6 +788,32 @@ function corrigeProva(p,r){
     alv.forEach(function(o){o.t++;if(c){o.a++;o.n++;}else if(x){o.e++;o.n+=p.erro;}else o.b++;});
     if(!c&&tp){X[tp]=(X[tp]||0)+1;}});
   return {T:T,B:B,M:M,X:X};}
+/* --- simulado inédito --- */
+R.sim=function(id){
+  var x=SIMULADOS.filter(function(k){return k.id===id;})[0]||SIMULADOS[0],p=x.p,a=S.pv[p.id];if(!a||typeof a.r!=="object")a=S.pv[p.id]={r:{},s:0,ok:false};
+  var ini=0,tempo=function(){return a.s+(ini?(Date.now()-ini)/1000:0);},comecou=a.s>0||Object.keys(a.r).length>0;
+  var cab=topo("Treinar",x.nome+", no estilo da FGV",p.n+" questões inéditas de cinco alternativas, em "+p.horas+" horas. No fim, você vê a nota por matéria e a explicação de cada questão.");
+  if(!comecou&&!a.ok){main(cab+'<section class="cx chama agp">'+siri("estuda")+'<div><h2>Antes de começar</h2><p>Reserve '+p.horas+' horas sem interrupção, ou pause e continue depois: as respostas ficam guardadas. Erro não desconta ponto, então não deixe questão em branco.</p><p class="lin"><button class="btn pri" id="vai">Começar o simulado</button></p></div></section>'+
+    '<h2>O que cai</h2><div class="cx">'+contaSim(x).map(function(c){return '<div class="hb" '+mc(c[0])+'><span>'+MATERIAS[c[0]].n+'</span><div><i style="width:'+100*c[1]/15+'%"></i></div><b>'+c[1]+'</b></div>';}).join("")+'</div>'+
+    '<div class="nota"><b>Isto é uma aproximação.</b> As questões foram escritas para este site e não são da FGV. O número de questões por matéria segue a proporção do BACEN de 2024. O formato de 70 questões vem de provas de TI recentes da FGV. Quando o edital sair, o simulado será refeito.</div>');
+    $("#vai").onclick=function(){a.s=1;salva();rota();$("#anda").click();};return;}
+  var L5=["A","B","C","D","E"],q=function(k,i){var n=i+1,g=p.gab[i],m=a.r[n],ok=m===g;return (p.blocos.map(function(b){return b[1]===n?'<h2>'+b[0]+'</h2>':"";}).join(""))+(i===0?'<section class="cx txs"><p class="k">Texto para as questões de português</p>'+x.texto.map(function(t){return '<p>'+t+'</p>';}).join("")+'</section>':"")+
+    '<article class="q" id="q'+n+'"><p class="k">Questão '+n+(a.ok?", "+MATERIAS[TP[k[0]].m].n+(m?ok?", certa":", errada":", em branco"):"")+'</p><div class="eq">'+k[1]+'</div><div class="alts" data-n="'+n+'">'+k[2].map(function(t,j){var l=L5[j];return '<button class="alt'+(a.ok?l===g?" certa":l===m?" errada":"":"")+'" data-x="'+l+'" aria-pressed="'+(m===l)+'"'+(a.ok?" disabled":"")+'><b>'+l+'</b><span>'+t+'</span></button>';}).join("")+'</div>'+(a.ok?'<p class="exp">'+(m&&!ok?"Você marcou "+m+". ":"")+"Resposta: "+g+". "+k[4]+' <a href="#/t/'+k[0]+'">Rever '+TP[k[0]].t+'</a></p>':"")+'</article>';};
+  main(cab+'<div id="res"></div><div class="fixa lin entre"><span class="lin"><span class="tempo" id="tm"></span><span class="m p" id="qt"></span></span><span class="lin">'+(a.ok?'<button class="btn mini" id="zera">Refazer</button>':'<button class="btn mini lim" id="falta">Ir para a próxima em branco</button><button class="btn mini" id="anda">'+(a.s>1?"Continuar":"Iniciar")+' tempo</button><button class="btn mini pri" id="corr">Corrigir</button>')+'</span></div>'+x.q.map(q).join(""));
+  var pinta=function(){$("#tm").textContent=relogio(tempo())+" de "+relogio(p.horas*3600);$("#qt").textContent=Object.keys(a.r).length+" de "+p.n+" respondidas";};pinta();
+  if(a.ok){resultado(p,a);$("#zera").onclick=function(){dois(this,"Apagar as respostas e refazer?",function(){S.pv[p.id]={r:{},s:0,ok:false};salva();rota(true);scrollTo(0,0);});};return;}
+  var iv=setInterval(function(){if(ini)pinta();},1000),guarda=function(){a.s=tempo();if(ini)ini=Date.now();salva();},para=function(){a.s=tempo();ini=0;salva();};
+  solta=function(){clearInterval(iv);if(ini)para();removeEventListener("pagehide",guarda);};addEventListener("pagehide",guarda);
+  $("#conteudo").onclick=function(e){var b=e.target.closest("[data-x]");if(!b)return;var g=b.parentNode,n=g.dataset.n,on=a.r[n]===b.dataset.x;$$("button",g).forEach(function(y){y.setAttribute("aria-pressed","false");});if(on)delete a.r[n];else{a.r[n]=b.dataset.x;b.setAttribute("aria-pressed","true");}guarda();pinta();};
+  $("#anda").onclick=function(){if(ini){para();this.textContent="Continuar tempo";}else{ini=Date.now();this.textContent="Pausar";}pinta();};
+  $("#falta").onclick=function(){for(var n=1;n<=p.n;n++)if(!a.r[n]){var y=$("#q"+n).getBoundingClientRect().top+scrollY-($(".fixa").offsetHeight+70);scrollTo(0,y);return;}avisa("Todas as questões têm resposta.");};
+  $("#corr").onclick=function(){var f=p.n-Object.keys(a.r).length,go=function(){para();a.ok=true;var C=corrigeProva(p,a.r),c=C.T,tp={},M={};
+      p.gab.forEach(function(g,i){var t=p.top[i+1],m=a.r[i+1];if(m||f<p.n/2){tp[t]=1;anota(t,m===g,m?"q":"b",true);}});
+      Object.keys(tp).forEach(function(i){confere(i,true);});ordemProva(p,a.r).slice(0,3).forEach(function(z){if(situ(z.i)!=="bom")entra(z.i);});Object.keys(C.M).forEach(function(m){M[m]=[C.M[m].a,C.M[m].t];});
+      ganha("s:"+p.id+":"+hoje(),PT.simulado);somaHoje("q");S.hist.push({p:p.id,d:hoje(),a:c.a,e:c.e,b:c.b,n:c.n,s:Math.round(a.s),m:M});salva();rota(true);scrollTo(0,0);};
+    if(!Object.keys(a.r).length)return avisa("Responda pelo menos uma questão antes de corrigir.");if(f)dois(this,"Corrigir com "+f+" em branco?",go);else go();};
+};
+function contaSim(x){var o={};x.q.forEach(function(q){var m=TP[q[0]].m;o[m]=(o[m]||0)+1;});return Object.keys(o).map(function(m){return [m,o[m]];}).sort(function(a,b){return b[1]-a[1];});}
 R.prova=function(id){
   var p=PV[id];if(!p)return R.provas();
   var a=S.pv[id];if(!a||typeof a.r!=="object")a=S.pv[id]={r:{},s:0,ok:false};
@@ -808,7 +838,7 @@ R.prova=function(id){
 };
 function dois(b,t,f){if(b.dataset.cf){f();return;}var o=b.textContent;b.dataset.cf=1;b.textContent=t;setTimeout(function(){if(b.isConnected){b.textContent=o;delete b.dataset.cf;}},4000);}
 function resultado(p,a){var c=corrigeProva(p,a.r),min=p.min,ok=min==null?null:c.T.n>=min&&p.blocos.every(function(b,i){return b[3]==null||c.B[i].n>=b[3];});
-  $("#res").innerHTML=L('<section class="cx" style="margin-bottom:22px"><p class="k">Resultado</p><p class="placar">'+num(c.T.n)+' <span class="m" style="font-size:1.2rem">de '+c.T.t+'</span></p><p>'+pl(c.T.a,"acerto","acertos")+', '+pl(c.T.e,"erro","erros")+' e '+c.T.b+' em branco.'+(ok==null?"":ok?" Você passou dos mínimos.":" Você ficou abaixo de algum mínimo.")+'</p>'+
+  $("#res").innerHTML=L('<section class="cx" style="margin-bottom:22px"><p class="k">Resultado</p><p class="pfim">'+num(c.T.n)+' <span class="m" style="font-size:1.2rem">de '+c.T.t+'</span></p><p>'+pl(c.T.a,"acerto","acertos")+', '+pl(c.T.e,"erro","erros")+' e '+c.T.b+' em branco.'+(ok==null?"":ok?" Você passou dos mínimos.":" Você ficou abaixo de algum mínimo.")+'</p>'+
   '<div class="rol"><table><tr><th>Bloco</th><th class="num">Acertos</th><th class="num">Erros</th><th class="num">Nota</th>'+(min==null?"":'<th class="num">Mínimo</th>')+'</tr>'+p.blocos.map(function(b,i){var x=c.B[i];return '<tr><td>'+b[0]+'</td><td class="num">'+x.a+' de '+x.t+'</td><td class="num">'+x.e+'</td><td class="num">'+num(x.n)+'</td>'+(min==null?"":'<td class="num">'+b[3]+(x.n>=b[3]?", passou":", abaixo")+'</td>')+'</tr>';}).join("")+(min==null?"":'<tr><td><b>Total</b></td><td class="num">'+c.T.a+' de '+c.T.t+'</td><td class="num">'+c.T.e+'</td><td class="num">'+num(c.T.n)+'</td><td class="num">'+min+(c.T.n>=min?", passou":", abaixo")+'</td></tr>')+'</table></div>'+
   '</section>'+diagnostico(p,a.r,c)+comentadas(p,a.r));pintaCom($("#res"));}
 /* pontos que faltaram, pela regra da prova: o erro custa o ponto e o desconto; o branco, só o ponto */
