@@ -1,5 +1,5 @@
 /* Comentários do BACEN 2024 (Cebraspe). Texto próprio: o enunciado fica no caderno da banca.
-   O gabarito é o oficial. "~" no início marca item em que a explicação não fecha com ele. */
+   O gabarito é o oficial. "~" no início marca gabarito discutível. */
 (window.COM=window.COM||{}).bacen24={
 1:"O último parágrafo chama as leis de binárias porque elas só enxergam dois grupos: empregado e contratado. O item repete essa ideia com outras palavras.",
 2:"O texto cita a flexibilidade, mas o tom é de alerta: o trabalhador fica mais vulnerável. Dizer que há mais vantagens que desvantagens inverte a conclusão.",
@@ -118,7 +118,7 @@
 115:"Dependência multivalorada é assunto da 4FN. A 3FN elimina dependência transitiva, de atributo não chave para outro não chave.",
 116:"Deadlock vem de transações que disputam gravação, típico de OLTP. O data warehouse é quase todo leitura e carga em lote.",
 117:"Quem decide como fazer são os Developers. O Product Owner responde pelo que fazer e pela ordem do backlog.",
-118:"~O gabarito é certo, mas a explicação não fecha bem. O quadro Kanban mostra o andamento do trabalho, e prever o fim da sprint costuma ser papel do burndown. Leve daqui só que Kanban e Scrum podem ser usados juntos.",
+118:"~O gabarito é certo. A leitura que o sustenta: o quadro mostra o que está a fazer, em andamento e pronto, e com isso dá para estimar o avanço da sprint. A palavra que incomoda é prever: o quadro mostra a situação de agora, e projetar o fim da sprint é papel mais típico do burndown. Leve daqui que a banca aceita Kanban usado dentro do Scrum.",
 119:"Planejar a governança começa por entender a necessidade do negócio e termina em uma estratégia de dados mantida ao longo do tempo.",
 120:"No ITIL 4, risco é tratado de ponta a ponta. O que ameaça o nível de serviço combinado deve ser identificado e informado aos interessados."
 };

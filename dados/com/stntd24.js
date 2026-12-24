@@ -64,7 +64,7 @@
 62:"Qualquer comparação com nulo dá desconhecido, e o CASE cai no ELSE. \"C is null\" é a única forma que devolve verdadeiro para o nulo.",
 63:"K-means junta notas próximas. As opções certas têm grupos sem buracos: 10 e 8 juntos, 7 e 5 juntos, 2 e 1 juntos, 4 e 4 juntos.",
 64:"Divide, mapeia, embaralha e reduz. O shuffling leva as chaves iguais ao mesmo lugar antes da soma. Counting não é fase do modelo.",
-65:"~O gabarito aceita as três frases. A II e a III fecham: houve coleta e transferência sem consentimento. Mas o número do sapato não está na lista de dados sensíveis do art. 5º da LGPD. Para outras provas, siga a lista da lei: saúde, biometria, religião, opinião política e os demais itens.",
+65:"~O gabarito aceita as três frases. A II e a III são coerentes com ele: João não autorizou anotar o número do sapato nem passar o cadastro a outra empresa. A I é o problema: número de sapato é dado pessoal, mas não está na lista de dados sensíveis do art. 5º, II, da LGPD. Nas próximas provas, siga a lista da lei: origem racial ou étnica, religião, opinião política, sindicato, saúde, vida sexual, genética e biometria.",
 66:"Z mede a quantos desvios padrão um valor está da média. µ é a média, e σ é o desvio padrão. Variância seria σ ao quadrado.",
 67:"Plano de consulta é a sequência de operações que o banco pretende executar, com custo estimado. É previsão, e não medição da execução.",
 68:"DW exige esquema antes da carga; data lake aceita formato bruto. O lake não é um SGBD e costuma carregar primeiro e transformar depois, o que derruba a III.",

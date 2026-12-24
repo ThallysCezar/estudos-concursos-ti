@@ -689,7 +689,7 @@ R.devorar=function(id){
 
 /* --- raio-x da banca --- */
 function fx(s){var o=[];(s||"").split(",").forEach(function(x){if(!x)return;var a=x.split("-");for(var i=+a[0];i<=+(a[1]||a[0]);i++)o.push(i);});return o;}
-function formatos(f){var o={direta:0,neg:0},n=0,q=0;Object.keys(BANCA.fmt).forEach(function(i){if(!f(PV[i]))return;var b=BANCA.fmt[i],s=0;q++;n+=b[1]-b[0]+1;Object.keys(b[2]).forEach(function(k){var c=fx(b[2][k]).length;o[k]=(o[k]||0)+c;if(k!=="neg")s+=c;});o.direta+=b[1]-b[0]+1-s;});return {o:o,n:n,q:q};}
+function formatos(f){var o={direta:0,neg:0},n=0,q=0;Object.keys(BANCA.fmt).forEach(function(i){if(!f(PV[i]))return;var b=BANCA.fmt[i],s=0,t=b[1]-b[0]+1-fx(b[3]).length;q++;n+=t;Object.keys(b[2]).forEach(function(k){var c=fx(b[2][k]).length;o[k]=(o[k]||0)+c;if(k!=="neg")s+=c;});o.direta+=t-s;});return {o:o,n:n,q:q};}
 function motivos(){var o={},n=0,t=0;Object.keys(BANCA.erro).forEach(function(i){Object.keys(BANCA.erro[i]).forEach(function(k){var c=fx(BANCA.erro[i][k]).filter(function(x){return PV[i].gab[x-1]==="E";}).length;o[k]=(o[k]||0)+c;n+=c;});PV[i].gab.forEach(function(g,k){if(k>=50&&g==="E")t++;});});return {o:o,n:n,t:t};}
 function barrasB(o,nm,n,c){var ks=Object.keys(nm).filter(function(k){return o[k];}).sort(function(a,b){return o[b]-o[a];});return '<div class="cx brs" style="--c:'+c+'">'+ks.map(function(k){return '<div class="hb hx"><span><b>'+nm[k][0]+'</b><small>'+nm[k][1]+'</small></span><div><i style="width:'+100*o[k]/n+'%"></i></div><b>'+Math.round(100*o[k]/n)+'%</b></div>';}).join("")+'</div>';}
 function padroes(l){return '<div class="g g2 pds">'+l.map(function(x,i){return '<article class="cx"><h3>'+(i+1)+'. '+x[0]+'</h3><p>'+x[1]+'</p><p class="def"><b>Como se defender.</b> '+x[2]+'</p><p class="m p">Veja na prova real:</p><ul class="p">'+x[3].map(function(e){var p=PV[e[0]];return '<li><a href="'+p.pdf+'" target="_blank" rel="noopener">'+p.nome.replace(/ \(Tipo.*/,"")+'</a>, '+(p.tipo==="CE"?"item ":"questão ")+e[1]+": "+e[2]+'. <button class="gbt" data-g="'+p.gab[e[1]-1]+'">Ver o gabarito</button></li>';}).join("")+'</ul></article>';}).join("")+'</div>';}
@@ -702,7 +702,7 @@ R.banca=function(a){
   var ce=a==="cebraspe",h='<div class="chips" role="group" aria-label="Banca">'+[["FGV",""],["Cebraspe","/cebraspe"]].map(function(x){return '<a class="chip" href="#/banca'+x[1]+'"'+((x[1]?ce:!ce)?' aria-current="true"':"")+'>'+x[0]+'</a>';}).join("")+'</div>',c="";
   if(!ce){var f=formatos(function(){return true;}),v=formatos(function(p){return p.ano<=2021;}),n=formatos(function(p){return p.ano>=2024;}),pc=function(z,k){return Math.round(100*(z.o[k]||0)/z.n);},F=conta(dB("FGV")),sent=(F.t["por-int"]||0)+(F.t["por-coe"]||0),gram=(F.t["por-sin"]||0)+(F.t["por-pon"]||0),lt={},nl=0;
     dB("FGV").forEach(function(i){PV[i].gab.forEach(function(g){if(g!=="X"){lt[g]=(lt[g]||0)+1;nl++;}});});
-    c='<h2>O formato das questões de TI</h2><p class="m" style="max-width:70ch">'+f.n+' questões de TI em '+f.q+' provas da FGV, de 2018 a 2026.</p>'+barrasB(f.o,BANCA.nf,f.n,"#3aa9d6")+
+    c='<h2>O formato das questões de TI</h2><p class="m" style="max-width:70ch">'+f.n+' questões de TI em '+f.q+' provas da FGV, de 2018 a 2026. Questão repetida em cargos do mesmo concurso conta uma vez só.</p>'+barrasB(f.o,BANCA.nf,f.n,"#3aa9d6")+
     '<div class="nums">'+[[pc(v,"caso")+"% → "+pc(n,"caso")+"%","casos com personagem, até 2021 e de 2024 em diante"],[pc(v,"cod")+"% → "+pc(n,"cod")+"%","código ou SQL, nos mesmos períodos"],[Math.round(100*sent/(sent+gram))+"%","do português é sentido e reescrita, não regra de gramática"],[pc(f,"neg")+"%","pedem a alternativa errada"]].map(function(x){return '<div><b>'+x[0].replace("→","para")+'</b><span>'+x[1]+'</span></div>';}).join("")+'</div>'+
     '<p class="m" style="max-width:70ch">A letra do gabarito não ajuda a chutar: '+AE.map(function(x){return x+" "+num(100*lt[x]/nl)+"%";}).join(", ")+'.</p>'+
     '<h2>Os padrões que se repetem</h2>'+padroes(BANCA.fgv);}
@@ -726,7 +726,7 @@ function itensDe(f){var o=[];PROVAS.slice().sort(function(x,y){return y.ano-x.an
 function errosCT(){return Object.keys(S.ct).filter(function(k){var a=k.split("#");return !S.ct[k].ok&&PV[a[0]]&&PV[a[0]].top[a[1]];});}
 /* limpo=true esconde a resposta anterior, para refazer */
 /* ---------- questões comentadas ----------
-   Cada prova comentada tem um arquivo em dados/com/. Texto que começa com "~" não fechou com o gabarito e está em revisão. */
+   Cada prova comentada tem um arquivo em dados/com/. Texto que começa com "~" é de questão com gabarito discutível: a explicação diz onde ele não bate com a fonte. */
 var COM_F={};
 function comDe(id,f){if(!COM_DE[id])return;if((window.COM||{})[id])return f(COM[id]);if(COM_F[id]){COM_F[id].push(f);return;}COM_F[id]=[f];
   var e=document.createElement("script");e.src=(WEB?RAIZ:"")+"dados/com/"+id+".js";e.onload=function(){var l=COM_F[id];delete COM_F[id];l.forEach(function(g){g(COM[id]);});};
@@ -734,7 +734,7 @@ function comDe(id,f){if(!COM_DE[id])return;if((window.COM||{})[id])return f(COM[
 function temCom(id,n){return !!COM_DE[id]&&(!COM_Q[id]||COM_Q[id].split(",").some(function(x){x=x.split("-");return n>=+x[0]&&n<=+(x[1]||x[0]);}));}
 function caixaCom(k){var a=k.split("#");return temCom(a[0],+a[1])?'<div class="cmt" data-cm="'+k+'"></div>':"";}
 function pintaCom(el){$$("[data-cm]:empty",el).forEach(function(x){var a=x.dataset.cm.split("#");comDe(a[0],function(c){var t=c[a[1]];if(!t){x.remove();return;}var rv=t.charAt(0)==="~";
-  x.innerHTML=(rv?'<b>Comentário em revisão.</b> ':"")+t.replace(/^~/,"");});});}
+  x.innerHTML=(rv?'<b>Gabarito discutível.</b> ':"")+t.replace(/^~/,"");});});}
 function comentadas(p,r){if(!COM_DE[p.id])return "";var er=[],ou=[];p.gab.forEach(function(g,i){var n=i+1;(g!=="X"&&r[n]!==g?er:ou).push(n);});
   var li=function(n){var g=p.gab[n-1],x=r[n],t=p.top[n];return '<li class="'+(g==="X"?"":x===g?"cc":"ce2")+'"><p><b>'+(p.tipo==="CE"?"Item ":"Questão ")+n+'.</b> '+(g==="X"?"Anulada.":"Gabarito: "+g+". "+(x?x===g?"Você acertou.":"Você marcou "+x+".":"Em branco."))+(t?' <a href="#/t/'+t+'">'+TP[t].t+'</a>':"")+'</p>'+caixaCom(p.id+"#"+n)+'</li>';};
   return '<h2>Questões comentadas</h2><p class="m">Por que cada resposta é a certa.'+(COM_DE[p.id]<p.n?" Nesta prova, "+COM_DE[p.id]+" das "+p.n+" questões têm comentário.":"")+' Os comentários são deste site, escritos a partir do gabarito da banca.</p>'+(er.length?'<details class="cx cms" open><summary>Erradas e em branco ('+er.length+')</summary><ol>'+er.map(li).join("")+'</ol></details>':"")+(ou.length?'<details class="cx cms"><summary>Certas e anuladas ('+ou.length+')</summary><ol>'+ou.map(li).join("")+'</ol></details>':"");}

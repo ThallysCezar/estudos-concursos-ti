@@ -1,5 +1,5 @@
 /* COMO A BANCA MONTA AS QUESTÕES.
-   fmt: formato de cada questão de TI das provas da FGV, a partir da leitura dos cadernos. [primeira, última, {formato: questões}]. O que não está listado é pergunta direta.
+   fmt: formato de cada questão de TI das provas da FGV, a partir da leitura dos cadernos. [primeira, última, {formato: questões}]. O que não está listado é pergunta direta. O quarto campo traz questões repetidas de outro cargo do mesmo concurso, que não contam de novo.
         neg marca as que pedem a alternativa errada. Uma questão tem um formato só, e neg pode somar a qualquer um.
    erro: por que cada item falso do Cebraspe é falso. Itens sem motivo claro ficaram de fora.
    As duas classificações são nossas e aproximadas. Nenhum enunciado foi copiado. */
@@ -14,6 +14,12 @@ fmt:{
  dtpseg24:[41,70,{caso:"47,50,52-58,60,62-70",neg:"42,46,59"}],
  dtparq24:[41,70,{caso:"54-57,64-67",cod:"47-51,69",itens:"53",par:"70",neg:"42,59"}],
  dtpint24:[51,70,{caso:"56",cod:"57,63-65,70",conta:"62"}],
+ tjrrdev24:[36,70,{cod:"36-37,69",itens:"39-42,45,47,56,62-63,66-67",vf:"44,60,65",par:"43,46",neg:"48"}],
+ tjrrgov24:[36,70,{caso:"55,57",itens:"47-49,63-68",vf:"69"},"37-40,43-44,50-53,59-62"],
+ tjrrcib24:[36,70,{caso:"36,49,66",itens:"42,48",vf:"45",par:"37,39,41"},"47,50-65,67-70"],
+ tjrrinf24:[36,70,{caso:"41",itens:"47,53-54"},"36-40,43-46,49-52,55-69"],
+ tcego24:[61,94,{caso:"62",cod:"70-71",itens:"72,74,76,78,82,85",vf:"73,79",par:"75",neg:"93"}],
+ tjmt24:[41,70,{}],
  niteroi24:[41,80,{caso:"64,73,77",itens:"41,43,46,56-57,67,71,75",vf:"55,58,80",par:"44,63,66",conta:"42,59,78"}],
  trf124:[41,76,{caso:"41,43,49,61-62,69,71,74-75"}],
  tjap24:[41,80,{caso:"58,61,63-64,66-67,71,73-76,80",cod:"41-47,49-50,52,59,65,79",conta:"53"}],

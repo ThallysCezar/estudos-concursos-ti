@@ -4,7 +4,7 @@
 28:"A I está trocada: para suspender a verificação, usa-se unique_checks=0. Carregar na ordem da chave primária evita reorganizar o índice clusterizado.",
 29:"Two-phase commit: primeiro todos votam, depois todos confirmam ou todos desfazem.",
 30:"FULLTEXT só existe em InnoDB e MyISAM. A consulta usa MATCH e AGAINST, e o ALTER TABLE cria o índice, sim.",
-31:"~O gabarito aceita a I e a II. Os dados são mesmo visíveis só para a sessão. Mas, pela documentação do Oracle, sem cláusula nenhuma o padrão é ON COMMIT DELETE ROWS, que apaga a cada confirmação. Para guardar até o fim da sessão, escreve-se ON COMMIT PRESERVE ROWS.",
+31:"~O gabarito aceita só a I e a II: os dados são da sessão e só ela os vê. Mas o comando não traz ON COMMIT, e a documentação do Oracle diz que o padrão é por transação, com DELETE ROWS. Por ela, a III também estaria certa, e nenhuma opção reúne as três. Guarde a regra: sem cláusula, apaga no commit; com PRESERVE ROWS, dura até o fim da sessão.",
 32:"No PL/SQL, o cursor se declara com CURSOR nome IS SELECT, e se lê com FETCH nome INTO variáveis.",
 33:"Provar que alguém fez, sem poder negar, é irretratabilidade, ou não repúdio.",
 34:"Matriz de bytes e rodadas conforme a chave: AES, com 10, 12 ou 14 rodadas para 128, 192 ou 256 bits.",

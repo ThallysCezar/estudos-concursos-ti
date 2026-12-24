@@ -3,7 +3,7 @@
 57:"No cascata, as etapas são em sequência, e não simultâneas. Incremental intercala, e ágil trata requisitos e projeto juntos.",
 58:"Interação com mensagens no tempo é diagrama de sequência. Atividades mostra fluxo, e estados mostra a vida de um objeto.",
 59:"A Definição de Pronto é do time inteiro, e não uma ferramenta do Scrum Master. As outras duas frases estão certas.",
-60:"~O gabarito aceita só a I. A III cai mesmo: no Kafka, grupos diferentes leem a mesma mensagem. Já a II parece correta, porque o RabbitMQ usa o AMQP, protocolo binário sobre TCP. Em outra prova, analise a frase completa no caderno.",
+60:"Só a I. A II troca os nomes: em comparações como a da AWS, protocolo binário sobre TCP é a descrição do Kafka, e o RabbitMQ aparece com o AMQP. A III também troca: quem apaga a mensagem depois de confirmada é o RabbitMQ. O Kafka a guarda pelo prazo definido, e vários consumidores podem ler. Cuidado: o AMQP também é binário, então a II engana quem sabe demais.",
 61:"São as restrições do REST: cliente-servidor, sem estado, cache, interface uniforme, camadas e código sob demanda, esta opcional.",
 62:"Breeze é o pacote mínimo de autenticação do Laravel. Jetstream é o completo, com equipes e dois fatores. Sanctum cuida de tokens, e Eloquent é o ORM.",
 63:"Índice, partição e dependência do SGBD são do modelo físico. Entidade, relacionamento e tipo genérico são do lógico.",

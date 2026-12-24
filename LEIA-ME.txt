@@ -15,7 +15,7 @@ Outros arquivos
   dados/provas.js      gabaritos e assunto de cada item
                        (preliminares: CREMESE, CRO SP, CRF PR, TCE-PE e CFO 2022)
   dados/com/*.js       questões comentadas, um arquivo por prova. A lista fica em
-                       dados/coment.js. Texto com "~" no início está em revisão
+                       dados/coment.js. Texto com "~" no início é de gabarito discutível
   dados/banca.js       raio-x da banca, detector de pegadinhas e níveis das matérias
   dados/discursivas-ti.js  situações-problema de TI, modelos e critérios
   dados/simulado.js    simulado inédito. Refazer quando sair o edital
