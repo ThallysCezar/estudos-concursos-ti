@@ -1,0 +1,27 @@
+/* Comentários: TCE-RR 2025 (FGV, tipo 1), questões de TI e legislação ligadas ao cargo. Texto próprio, a partir do gabarito definitivo. */
+(window.COM=window.COM||{}).tcerr25={
+57:"No cascata, as etapas são em sequência, e não simultâneas. Incremental intercala, e ágil trata requisitos e projeto juntos.",
+58:"Interação com mensagens no tempo é diagrama de sequência. Atividades mostra fluxo, e estados mostra a vida de um objeto.",
+59:"A Definição de Pronto é do time inteiro, e não uma ferramenta do Scrum Master. As outras duas frases estão certas.",
+60:"~O gabarito aceita só a I. A III cai mesmo: no Kafka, grupos diferentes leem a mesma mensagem. Já a II parece correta, porque o RabbitMQ usa o AMQP, protocolo binário sobre TCP. Em outra prova, analise a frase completa no caderno.",
+61:"São as restrições do REST: cliente-servidor, sem estado, cache, interface uniforme, camadas e código sob demanda, esta opcional.",
+62:"Breeze é o pacote mínimo de autenticação do Laravel. Jetstream é o completo, com equipes e dois fatores. Sanctum cuida de tokens, e Eloquent é o ORM.",
+63:"Índice, partição e dependência do SGBD são do modelo físico. Entidade, relacionamento e tipo genérico são do lógico.",
+64:"DDL mexe na estrutura: CREATE, ALTER, DROP. As outras opções misturam INSERT, UPDATE ou DELETE, que são DML.",
+65:"O INSERT com várias linhas de valores existe no MySQL desde cedo. Os outros adotaram depois ou usavam outra sintaxe.",
+66:"Acesso por papel ajuda a separar funções, um controle clássico do COSO. As demais usam \"só\", \"desnecessários\" ou \"não se relaciona\".",
+67:"Kibana mostra, Elasticsearch guarda e busca, Logstash coleta e transforma. As opções trocam os papéis.",
+68:"O proxy coleta em redes remotas e repassa ao servidor. O agente fica dentro de cada máquina.",
+69:"Nuxt é baseado em Vue, e não em Angular. Vue não é do Google; Angular é. JSX no React está certo.",
+70:"Um método estático recebe o nome e devolve o objeto certo: fábrica. Quem chama só conhece a interface.",
+71:"Babel traduz código novo para navegador antigo. Webpack empacota, e npm gerencia pacotes.",
+72:"O código ficou guardado no servidor: XSS persistente. No refletido, ele vai e volta na mesma requisição.",
+73:"Responsabilização é provar que as medidas funcionam. Necessidade é coletar o mínimo, e não tudo.",
+74:"Para sigilo, cifra-se com a chave pública do destinatário, e só a privada dele abre. Chave privada nunca é enviada.",
+75:"O arquivo vem de fora e roda no servidor: inclusão remota, RFI. LFI usaria um arquivo local.",
+76:"O Repeater reenvia requisições à mão, e o Intruder automatiza ataques. A II e a III trocaram os dois.",
+77:"Ligar o plano do projeto a indicadores em tempo real mantém o alinhamento. Caminho crítico é o de menor folga, o que derruba C.",
+78:"Limite de trabalho em andamento é Kanban, excelência técnica é XP, papéis e sprints é Scrum: 2-3-1.",
+79:"A III é a única sem isolamento: auditoria com monitoramento reduz falhas. \"Separado\" e \"sem impacto\" entregam o erro das outras.",
+80:"COBIT diz o que controlar, e ITIL ajuda no como prestar o serviço. O ITIL tem prática de gestão de riscos, o que derruba a II."
+};
