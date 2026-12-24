@@ -9,7 +9,7 @@ const slug = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "
 
 const rotas = {
   "materias": "Matérias", "materias/todas/C": "Matérias extras", "edital": "Edital verticalizado", "revisoes": "Revisões",
-  "caderno": "Questões de prova", "provas": "Provas anteriores", "questoes": "Questões inéditas", "discursivas": "Discursivas",
+  "caderno": "Questões de prova", "provas": "Provas anteriores", "questoes": "Questões inéditas", "discursivas": "Texto completo", "escrita": "Escrever", "escrita/hoje": "Parágrafo do dia", "jogar/hoje": "Partida do dia",
   "desempenho": "Desempenho", "onde-melhorar": "Onde melhorar", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai",
   "bacen": "Banco Central do Brasil", "concursos": "Concursos de TI previstos", "metodo": "Método",
   "jogar": "Jogar", "jogar/partida": "Partida", "jogar/relampago": "Relâmpago", "jogar/erros": "Corrigir erros"
@@ -28,6 +28,7 @@ for (const t of TOPICOS) {
   rotas["caderno/" + s] = "Questões de prova: " + t.t;
 }
 PROVAS.forEach(p => rotas["prova/" + p.id] = p.nome);
+ESCRITA.forEach(u => { rotas["escrita/" + u.id] = u.t; rotas["escrita/" + u.id + "/treino"] = "Treino: " + u.t; });
 DISCURSIVAS.forEach(d => rotas["discursiva/" + d.id] = d.t);
 
 function pagina(prefixo, titulo) {
