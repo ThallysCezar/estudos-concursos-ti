@@ -18,7 +18,7 @@ function hT(t){return t.h&&t.w!=null?t.h:"#/t/"+t.id;}
    No site publicado os endereços são limpos (/topico/scrum-kanban-e-xp/). Aberto como arquivo, o navegador só aceita "#/".
    O código usa sempre a forma interna "#/t/id"; U() traduz para a que o visitante vê. */
 var WEB=location.protocol!=="file:", RAIZ=WEB?new URL(document.documentElement.dataset.raiz||"./",location.href.split(/[?#]/)[0]).pathname:"";
-var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",reforco:"onde-melhorar",previstos:"concursos"}, ROTA="#/";
+var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",reforco:"onde-melhorar",previstos:"concursos",banca:"raio-x-da-banca",devorar:"comer-a-prova"}, ROTA="#/";
 var slug=function(x){return norm(x).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
 var SL={t:{},m:{}};TOPICOS.forEach(function(t){SL.t[slug(t.t)]=t.id;});Object.keys(MATERIAS).forEach(function(m){SL.m[slug(MATERIAS[m].n)]=m;});
 function U(h){if(!WEB)return h;var p=h.slice(2).split("/"),a=p[0];if(!a)return RAIZ;
@@ -43,7 +43,7 @@ function pl(n,a,b){return n+" "+(n===1?a:b);}
 function num(n){return String(Math.round(n*10)/10).replace(".",",");}
 
 /* ---------- estado ---------- */
-var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},dg:{},rf:{},rfok:{},lp:{},jg:{rec:{},f:{},e:{},v:{},n:0,ac:0,cb:0,w:0},horas:15,pomo:{},hd:3,ds:5,dd:{},dj:{},es:{u:{},t:{},p:{},c:[]}};
+var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},dg:{},rf:{},rfok:{},lp:{},jg:{rec:{},f:{},e:{},v:{},n:0,ac:0,cb:0,w:0},horas:15,pomo:{},hd:3,ds:5,dd:{},dj:{},es:{u:{},t:{},p:{},c:[]},lt:{}};
 function limpo(o){var r=JSON.parse(JSON.stringify(VAZIO));Object.keys(r).forEach(function(k){if(o&&o[k]!=null&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k]))r[k]=o[k];});return r;}
 function tema(){document.documentElement.dataset.tema=S.tema;}
 var S; try{S=limpo(JSON.parse(localStorage.getItem(CH)||"{}"));}catch(e){S=limpo({});}
@@ -54,7 +54,7 @@ function estuda(id,sim){if(sim){ganha("t:"+id,PT.topico);somaHoje("t");}if(sim)S
 function revisa(id){ganha("r:"+id+":"+hoje(),PT.revisao);somaHoje("t");var e=S.est[id];e.n=Math.min(e.n+1,PASSOS.length-1);e.p=mais(PASSOS[e.n]);revi(id);salva();}
 /* ---------- jogo: pontos, nível, sequência, missões ----------
    Ponto é registrado uma vez por chave, para marcar e desmarcar não render. */
-var PT={topico:20,certa:10,errada:2,prova:5,provaE:1,cartao:3,revisao:15,simulado:100,disc:50,missao:15,reforco:30,hoje:30,bau:50,semana:100,etapa:40,tarefa:20,paragrafo:30};
+var PT={topico:20,certa:10,errada:2,prova:5,provaE:1,cartao:3,revisao:15,simulado:100,disc:50,missao:15,reforco:30,hoje:30,bau:50,semana:100,etapa:40,tarefa:20,paragrafo:30,lote:40};
 var NIV=["Inscrito","Candidato","Dedicado","Competitivo","Na nota de corte","Cadastro de reserva","Classificado","Aprovado","Nomeado","Empossado"];
 function ganha(ch,n){if(S.pk[ch])return 0;S.pk[ch]=1;var h=hoje();S.dias[h]=(+S.dias[h]||0)+n;S.pts+=n;S.novos=(S.novos||0)+n;return n;}
 function limite(n){return 60*n*(n-1);} // pontos para chegar ao nível n
@@ -158,6 +158,9 @@ var CONQ=[
  ["Hábito","Vença a partida do dia 7 dias seguidos",function(){return [melhorDJ(),7];},"fogo","#ff9f43"],
  ["Frase por frase","Conclua as 10 etapas de escrita",function(){return [ESCRITA.filter(function(u){return S.es.u[u.id];}).length,ESCRITA.length];},"dis","#4ade80"],
  ["Mão na massa","Escreva 20 parágrafos do dia",function(){return [Object.keys(S.es.p).length,20];},"dis","#4ade80"],
+ ["Prova inteira no prato","Responda tudo o que está separado de uma prova",function(){return [PROVAS.filter(function(p){var c=comida(p);return c.f===c.n;}).length,1];},"cad","#a78bfa"],
+ ["Mil questões","Responda 1.000 questões de prova",function(){return [Object.keys(S.ct).length,1000];},"cad","#a78bfa"],
+ ["Olho de banca","Tenha 30 frases do detector vistas e sem erro pendente",function(){return [Object.keys(S.jg.v).filter(function(k){return k.indexOf("k-x")===0&&!S.jg.e[k];}).length,30];},"alvo","#ff7096"],
  ["Dono do tabuleiro","Vença os chefões de todas as matérias",function(){return [chefes(),jgM().length];},"trof","#ff7096"]];
 function chefes(){return Object.keys(S.jg.f).filter(function(k){return /\/chefe$/.test(k)&&S.jg.f[k];}).length;}
 function melhorSeq(){var m=0;Object.keys(S.dias).forEach(function(d){if(!S.dias[d]||S.dias[mais(-1,d)])return;var n=0;while(S.dias[mais(n,d)])n++;m=Math.max(m,n);});return m;}
@@ -208,12 +211,12 @@ var pomo={fim:0,resta:25*60,pausa:false,id:0};
 function lado(){
   var n=DOBC.length,f=DOBC.filter(function(t){return S.est[t.id];}).length,pc=Math.round(100*f/n),c=2*Math.PI*20;
   var rev=vencidos().length+cartoes().length,er=chavesErro().length,r=ROTA;
-  var on=function(h){return r===h||(h==="#/materias"&&/^#\/(t|licao|materias)\//.test(r))||(h==="#/caderno"&&/^#\/caderno/.test(r))||(h==="#/provas"&&/^#\/prova\//.test(r))||(h==="#/jogar"&&/^#\/jogar/.test(r))||(h==="#/escrita"&&/^#\/(escrita|disc|discursivas)/.test(r));};
+  var on=function(h){return r===h||(h==="#/materias"&&/^#\/(t|licao|materias)\//.test(r))||(h==="#/caderno"&&/^#\/caderno/.test(r))||(h==="#/provas"&&/^#\/prova\//.test(r))||(h==="#/jogar"&&/^#\/jogar/.test(r))||(h==="#/banca"&&/^#\/banca/.test(r))||(h==="#/devorar"&&/^#\/devorar/.test(r))||(h==="#/escrita"&&/^#\/(escrita|disc|discursivas)/.test(r));};
   var A=function(h,i,t,b){return '<a href="'+h+'"'+(on(h)?' aria-current="page"':"")+'>'+ic(i)+'<span>'+t+'</span>'+(b?'<span class="n">'+b+'</span>':"")+'</a>';};
   $("#lado").innerHTML=L('<a class="marca" href="#/">'+siri()+'<span><b>Rumo ao BACEN</b><span>'+f+' de '+n+' tópicos</span></span></a>'+
   '<button class="btbusca" data-a="busca">'+ic("busca")+'<span>Buscar</span><kbd>Ctrl K</kbd></button><nav aria-label="Principal">'+A("#/","raio","Trilha")+A("#/jogar","jogo","Jogar",S.dj[hoje()]?0:1)+A("#/escrita","dis","Escrever")+A("#/materias","mat","Matérias")+A("#/edital","edi","Edital")+A("#/revisoes","rev","Revisões",rev)+
-  '<p class="gr">Praticar</p>'+A("#/caderno","cad","Questões de prova",errosCT().length)+A("#/provas","prv","Provas inteiras")+A("#/questoes","ine","Questões inéditas",er)+
-  '<p class="gr">Acompanhar</p>'+A("#/reforco","alvo","Onde melhorar",noReforco().length)+A("#/desempenho","desc","Desempenho")+A("#/conquistas","trof","Conquistas")+A("#/cronograma","cro","Cronograma")+A("#/raiox","pie","O que mais cai")+
+  '<p class="gr">Praticar</p>'+A("#/caderno","cad","Questões de prova",errosCT().length)+A("#/provas","prv","Provas inteiras")+A("#/devorar","trof","Comer a prova")+A("#/questoes","ine","Questões inéditas",er)+
+  '<p class="gr">Acompanhar</p>'+A("#/reforco","alvo","Onde melhorar",noReforco().length)+A("#/desempenho","desc","Desempenho")+A("#/conquistas","trof","Conquistas")+A("#/cronograma","cro","Cronograma")+A("#/raiox","pie","O que mais cai")+A("#/banca","busca","Raio-x da banca")+
   '<p class="gr">Concursos</p>'+A("#/bacen","bc","BACEN")+A("#/previstos","prev","Previstos para TI")+A("#/metodo","met","Método")+'</nav>'+
   '<div class="pomo"><p class="gr" id="pm-k"></p><div class="lin entre"><output id="pm-t"></output><span class="lin"><button class="btn mini" data-a="pomo" id="pm-b"></button><button class="btn mini lim" data-a="pomo0">Zerar</button></span></div></div>');
   $("#pe").innerHTML=L(A("#/","raio","Trilha")+A("#/materias","mat","Matérias")+A("#/jogar","jogo","Jogar")+A("#/caderno","cad","Questões")+'<button data-a="menu" aria-controls="lado">'+ic("menu")+'<span>Menu</span></button>');
@@ -261,7 +264,7 @@ R[""]=function(){
   var ag=agenda().slice(0,3);
   main('<h1 class="so">Trilha de estudos</h1>'+faixaRf()+'<div class="casa"><div class="tri"><svg id="cam" aria-hidden="true"></svg>'+(ini>0?'<p class="cen"><button class="btn lim" id="antes">Ver a semana anterior</button></p>':"")+us+(fimU<n?'<p class="cen"><button class="btn lim" id="depois">Ver mais semanas</button></p>':"")+'</div><aside class="dir">'+
   (v?'<a class="cx chama rv" href="#/revisoes">'+siri("estuda")+'<div><h3>'+pl(v,"revisão","revisões")+' para hoje</h3><p class="m p">Revise antes de abrir assunto novo.</p></div></a>':"")+
-  cartaHoje()+
+  cartaHoje()+cartaLote()+
   '<section class="cx"><h3>Meta de pontos por dia</h3><div class="metas" role="group" aria-label="Meta diária">'+[["30","Leve"],["50","Normal"],["100","Forte"]].map(function(x){return '<button data-a="meta" data-i="'+x[0]+'" aria-pressed="'+(S.meta===+x[0])+'">'+x[1]+'<small>'+x[0]+' pontos</small></button>';}).join("")+'</div></section>'+
   '<section class="cx"><h3>Sua constância</h3>'+semana7()+'</section>'+
   '<section class="cx"><h3>Datas de concurso</h3><ul class="agenda">'+ag.map(linhaAg).join("")+'</ul><p><a href="#/previstos">Ver concursos previstos</a></p></section>'+
@@ -315,6 +318,7 @@ R.licao=function(id){var t=TP[id];if(!t)return R[""]();tom(cor(t.m));main('<div 
 var VIDAS=5, TEMPO=90;
 var jgE=function(){var o={};Object.keys(S.jg.e||{}).forEach(function(k){if(exv(k))o[k]=1;});chavesErro().forEach(function(k){o[k]=1;});return Object.keys(o);};
 function exv(k){if(k.indexOf("w-")===0){var w=k.slice(2).split("~x"),u=EU[w[0]],y=u&&u.ex[w[1]];return y?{k:k,t:u.tp,y:y[0],q:y.slice(1),x:y.slice(1)}:null;}
+  if(k.indexOf("k-x")===0){var z=BANCA.det[+k.slice(3)];return z&&TP[z[3]]?{k:k,t:{id:"k-"+z[3],w:z[3],t:TP[z[3]].t,m:TP[z[3]].m,h:"#/banca"},y:"q",fx:true,r:"Onde está a pegadinha",q:[z[0],BANCA.tipos,z[1],"<b>"+BANCA.tipos[z[1]]+".</b> "+z[2]]}:null;}
   var a=k.split(/[#~]/),t=TP[a[0]],j=t&&JOGO[t.id],n;if(!t)return null;if(k.indexOf("#")>0)return t.q[+a[1]]?{k:k,t:t,y:"q",q:t.q[+a[1]]}:null;n=+a[1].slice(1);var x=((j||{})[{p:"par",o:"ord",l:"lac"}[a[1].charAt(0)]]||[])[n];return x?{k:k,t:t,y:a[1].charAt(0),x:x}:null;}
 function exs(id){var j=JOGO[id]||{},o=TP[id].q.map(function(_,i){return id+"#"+i;});[["p","par"],["o","ord"],["l","lac"]].forEach(function(z){(j[z[1]]||[]).forEach(function(_,i){o.push(id+"~"+z[0]+i);});});return o;}
 function fases(m){return TOPICOS.filter(function(t){return t.m===m;});}
@@ -340,7 +344,7 @@ function jgR(x,ok,cb,rep){var k=x.k,p=0,m=mult(cb),e=S.jg.e[k];S.jg.v[k]=(S.jg.v
   if(x.y==="q"&&!x.t.h){var a=S.pts;registra(k,ok,rep);p=S.pts-a;if(ok&&!rep&&m>1)p+=ganha("jb:"+k+":"+hoje(),Math.round(PT.certa*(m-1)));}
   else{if(!rep)anota(x.t.w||x.t.id,ok,"q");p=ok?ganha("j:"+k+":"+hoje(),Math.round(PT.certa*(rep?.5:m))):0;somaHoje("q");}
   if(!ok)S.jg.e[k]={d:mais(1),n:0};else if(e&&!rep){if(++e.n>=2)delete S.jg.e[k];else e.d=mais(3);}
-  if(ok&&!rep){S.jg.ac++;soma1("ac");if(x.t.h)soma1("ea");}if(ok&&jgR.erros)soma1("ce");if(cb>S.jg.cb)S.jg.cb=cb;maxHoje("cb",cb);missoes();salva();return p;}
+  if(ok&&!rep){S.jg.ac++;soma1("ac");if(k.indexOf("w-")===0)soma1("ea");}if(ok&&jgR.erros)soma1("ce");if(cb>S.jg.cb)S.jg.cb=cb;maxHoje("cb",cb);missoes();salva();return p;}
 function explica(x){if(x.y==="q")return x.q[typeof x.q[1]==="boolean"?2:3];if(x.y==="l")return x.x[0].replace(/\{([^}]+)\}/g,"<b>$1</b>")+" "+x.x[2];if(x.y==="e")return x.x[0].replace(/\[([^\]]+)\]/,"<b>"+x.x[1]+"</b>")+" "+x.x[2];
   return x.y==="p"?x.x.map(function(p){return "<b>"+p[0]+"</b>: "+p[1];}).join(". ")+".":"<b>"+x.x[0]+":</b> "+x.x[1].join("; ")+".";}
 function banca(m){return '<svg class="banca" viewBox="0 0 160 150" aria-hidden="true" style="--c:'+cor(m)+'"><path d="M36 128l-10 16M124 128l10 16" stroke="#23243a" stroke-width="9" stroke-linecap="round"/><path d="M62 52V34h36v18z" fill="#8a5a34"/><circle cx="80" cy="22" r="19" fill="#a8703f"/><circle cx="73" cy="16" r="5" fill="#c68d59"/><rect x="26" y="50" width="108" height="66" rx="16" fill="var(--c)"/><rect x="18" y="108" width="124" height="22" rx="8" fill="#33355a"/><circle cx="58" cy="78" r="13" fill="#fff"/><circle cx="102" cy="78" r="13" fill="#fff"/><circle cx="61" cy="81" r="6" fill="#23243a"/><circle cx="99" cy="81" r="6" fill="#23243a"/><path d="M42 62l27 9M118 62l-27 9" stroke="#23243a" stroke-width="7" stroke-linecap="round"/><path d="M62 102q18-11 36 0" fill="none" stroke="#23243a" stroke-width="5" stroke-linecap="round"/></svg>';}
@@ -348,8 +352,8 @@ function banca(m){return '<svg class="banca" viewBox="0 0 160 150" aria-hidden="
 /* tela de um exercício. pronto(sim) libera o botão; acaba(ok,msg) encerra na hora (pares). Devolve {ver: função que corrige} */
 function telaEx(pal,x,rep,pronto,acaba){
   var h=function(r,t,c){pal.innerHTML='<div class="tela"><p class="rot">'+(rep?"De novo: ":"")+r+', '+x.t.t+'</p>'+t+c+'</div>';},R0={};
-  if(x.y==="q"){var q=x.q,ce=typeof q[1]==="boolean",ord=ce?[1,0]:mistura(q[1].map(function(_,i){return i;})),cert=ce?(q[1]?1:0):q[2],es=null;
-    h(ce?"Certo ou errado":"Escolha a alternativa",'<h2 class="enu">'+q[0]+'</h2>','<div class="ops'+(ce?" ce":"")+'">'+ord.map(function(v,i){return '<button data-r="'+v+'" aria-pressed="false"><kbd>'+(ce?CE[i]:AE[i])+'</kbd><span>'+(ce?(v?"Certo":"Errado"):q[1][v])+'</span></button>';}).join("")+'</div>');
+  if(x.y==="q"){var q=x.q,ce=typeof q[1]==="boolean",ord=ce?[1,0]:x.fx?[0,1,2,3,4]:mistura(q[1].map(function(_,i){return i;})),cert=ce?(q[1]?1:0):q[2],es=null;
+    h(x.r||(ce?"Certo ou errado":"Escolha a alternativa"),'<h2 class="enu">'+q[0]+'</h2>','<div class="ops'+(ce?" ce":"")+'">'+ord.map(function(v,i){return '<button data-r="'+v+'" aria-pressed="false"><kbd>'+(ce?CE[i]:AE[i])+'</kbd><span>'+(ce?(v?"Certo":"Errado"):q[1][v])+'</span></button>';}).join("")+'</div>');
     var bs=$$(".ops button",pal);bs.forEach(function(b){b.onclick=function(){es=+b.dataset.r;bs.forEach(function(y){y.setAttribute("aria-pressed",y===b);});pronto(true);};});
     R0.tecla=function(k){var i=(ce?CE:AE).indexOf(k);if(i<0&&/^[1-5]$/.test(k))i=k-1;if(bs[i]&&!bs[i].disabled)bs[i].click();};
     R0.ver=function(){bs.forEach(function(b){b.disabled=true;if(+b.dataset.r===cert)b.classList.add("certa");else if(+b.dataset.r===es)b.classList.add("errada");});return [es===cert,explica(x)];};
@@ -517,7 +521,8 @@ R.bacen=function(){var c=CONCURSOS.bacen,tot=0;Object.keys(c.pesos).forEach(func
 
 /* --- o que mais cai --- */
 var DEZ=PROVAS.filter(function(p){return p.ano>=2014&&p.ano<=2024;}).map(function(p){return p.id;});
-var CONJ=[["bacen24","BACEN 2024",["bacen24"]],["quadrix","Conselhos, Quadrix (4 provas)",["cremese25","cfbio25","crosp25","crfpr26"]],["fgv","FGV em 2026 (2 provas)",["dataprev26","tcepe26"]],["anos","2014 a 2024 ("+DEZ.length+" provas)",DEZ]];
+function dB(b){return PROVAS.filter(function(p){return p.banca===b;}).map(function(p){return p.id;});}
+var CONJ=[["bacen24","BACEN 2024",["bacen24"]],["quadrix","Conselhos, Quadrix (4 provas)",["cremese25","cfbio25","crosp25","crfpr26"]],["fgv","FGV ("+dB("FGV").length+" provas)",dB("FGV")],["ceb","Cebraspe ("+dB("Cebraspe").length+" provas)",dB("Cebraspe")],["anos","2014 a 2024 ("+DEZ.length+" provas)",DEZ]];
 var GR=[["Português","#338ced",["por"]],["Infraestrutura","#e76624",["inf"]],["Dados e IA","#00a888",["bd","dad"]],["Economia","#d28e05",["eco"]],["Inglês","#d28e05",["ing"]],["Direito e legislação","#e24d8b",["adm","con","leg"]],["Lógica","#0aac23",["log"]],["Engenharia de software","#9887ef",["eng"]],["Segurança","#eb6263",["seg"]],["Outras","#8088a5",["ges","ati","out"]]];
 var GT=[["Infraestrutura","#e76624",["inf"]],["Ciência de dados e IA","#00a888",["dad"]],["Banco de dados","#d28e05",["bd"]],["Gestão de TI","#e24d8b",["ges"]],["Engenharia de software","#9887ef",["eng"]],["Segurança","#eb6263",["seg"]]];
 var TI=["inf","dad","bd","ges","eng","seg"], rx={c:"bacen24",v:"tudo",g:""};
@@ -555,9 +560,8 @@ var PRI=["","Prioridade alta","Prioridade média","Prioridade baixa"];
 var CNT=conta(PROVAS.map(function(p){return p.id;})).t;
 R.materias=function(m,a){
   if(!MATERIAS[m]||MATERIAS[m].fora)m="";
-  if(m){tom(cor(m));var l=TOPICOS.filter(function(t){return t.m===m;}).sort(function(p,q){return (p.c==="C")-(q.c==="C")||p.p-q.p;}),b=l.filter(function(t){return t.c!=="C";}),f=l.filter(function(t){return S.est[t.id];}).length,ps=CONCURSOS.bacen.pesos[m],mx=Math.max.apply(0,l.map(function(t){return CNT[t.id]||0;}).concat(1)),px=l.filter(function(t){return !S.est[t.id];})[0];
-    return main('<header class="topo capa" '+mc(m)+'><p class="k"><a href="#/materias">Matérias</a></p><h1>'+MATERIAS[m].n+'</h1><p>'+MATERIAS[m].s+'.</p><div class="prova24"><div><b>'+(ps||0)+'</b><span>itens no BACEN 2024</span></div><div><b>'+f+'<small>/'+l.length+'</small></b><span>tópicos estudados</span></div><div><b>'+l.reduce(function(s,t){return s+(CNT[t.id]||0);},0)+'</b><span>questões de prova separadas</span></div></div>'+(px?'<p class="lin"><a class="btn pri gd" href="#/t/'+px.id+'">'+(f?"Continuar":"Começar")+': '+px.t+'</a></p>':"")+'</header><div class="g g2">'+
-      l.map(function(t){return '<a class="cx tp'+(S.est[t.id]?" ok":"")+'" '+mc(m)+' href="#/t/'+t.id+'"><div class="lin entre"><h3>'+t.t+'</h3>'+(S.est[t.id]?'<span class="feito" aria-label="estudado">'+ic("ok")+'</span>':"")+'</div><p>'+t.d+'</p><div class="mini"><span>'+(t.c==="C"?"Extra, fora do BACEN 2024":PRI[t.p])+'</span><span>'+(CNT[t.id]?"caiu "+pl(CNT[t.id],"vez","vezes"):"não caiu nesta coleção")+'</span></div>'+barra(CNT[t.id]||0,mx)+'</a>';}).join("")+'</div>');}
+  if(m){tom(cor(m));var l=TOPICOS.filter(function(t){return t.m===m;}).sort(function(p,q){return (p.c==="C")-(q.c==="C")||p.p-q.p;}),b=l.filter(function(t){return t.c!=="C";}),f=l.filter(function(t){return S.est[t.id];}).length,ps=CONCURSOS.bacen.pesos[m],mx=Math.max.apply(0,l.map(function(t){return CNT[t.id]||0;}).concat(1)),px=l.filter(function(t){return !S.est[t.id];})[0];px=porNivel(m,l).filter(function(t){return dominio(t.id).n<4;})[0];
+    return main('<header class="topo capa" '+mc(m)+'><p class="k"><a href="#/materias">Matérias</a></p><h1>'+MATERIAS[m].n+'</h1><p>'+MATERIAS[m].s+'.</p><div class="prova24"><div><b>'+(ps||0)+'</b><span>itens no BACEN 2024</span></div><div><b>'+f+'<small>/'+l.length+'</small></b><span>tópicos estudados</span></div><div><b>'+l.reduce(function(s,t){return s+(CNT[t.id]||0);},0)+'</b><span>questões de prova separadas</span></div></div>'+(px?'<p class="lin"><a class="btn pri gd" href="'+passoT(px.id)[1]+'">'+(f?"Continuar":"Começar")+': '+px.t+', '+passoT(px.id)[0]+'</a></p>':"")+'</header>'+niveis(m,l,mx));}
   a=a==="C"?a:"B";var ms=porPeso(materias(a)).filter(function(x){return a!=="C"||TOPICOS.some(function(t){return t.m===x&&t.c==="C";});});
   main(topo("Estudar","Mapa das matérias",a==="C"?"Estes tópicos ficaram fora do programa do BACEN de 2024. Servem se o edital novo os incluir ou para outros concursos.":"Da matéria que mais pesou no BACEN de 2024 para a que menos pesou. Clique em um assunto para estudar ou na matéria para ver tudo dela.")+
   '<div class="lin entre"><div class="chips" role="group" aria-label="Programa">'+[["B","BACEN",""],["C","Extras","/todas/C"]].map(function(x){return '<a class="chip"'+(x[0]===a?' aria-current="true"':"")+' href="#/materias'+x[2]+'">'+x[1]+'</a>';}).join("")+'</div><p class="m p legm"><span class="c1">prioridade alta</span><span class="c2">média ou baixa</span><span class="c3">estudado</span></p></div>'+
@@ -638,7 +642,81 @@ function simulado(l){var resp={},fim=Date.now()+l.length*120000,pen=0.5,els=[],p
     $("#fecha").disabled=true;$("#res").innerHTML=L('<div class="cx" style="margin-bottom:20px"><p class="k">Nota líquida</p><p class="placar">'+num(n)+' <span class="m" style="font-size:1.2rem">de '+l.length+'</span></p><p>'+pl(a,"acerto","acertos")+', '+pl(e,"erro","erros")+' e '+b+' em branco. A correção está em cada questão.</p>'+pesou(X)+'<p><button class="btn" data-a="volta">Nova rodada</button></p></div>');scrollTo(0,0);lado();}
   var tic=function(){var r=(fim-Date.now())/1000;if(r<=0){fecha();avisa("O tempo acabou.");}else $("#tm").textContent=relogio(r);},id=setInterval(tic,500);tic();$("#fecha").onclick=fecha;solta=function(){clearInterval(id);};}
 
+/* --- do básico ao avançado: três níveis por matéria e quatro passos por tópico --- */
+var NN=[["Básico","A base da matéria. Comece por aqui, mesmo que já tenha visto."],["Intermediário","O que mais exige prática. Precisa da base firme."],["Avançado","Junta os assuntos anteriores e cobra detalhe."]];
+function nivelDe(t){var n=(BANCA.niveis[t.m]||[]).findIndex(function(x){return x.indexOf(t.id)>=0;});return n<0?2:n;}
+function porNivel(m,l){var o=[].concat.apply([],BANCA.niveis[m]||[]);return l.slice().sort(function(a,b){return (a.c==="C")-(b.c==="C")||o.indexOf(a.id)-o.indexOf(b.id);});}
+function passoT(id){var d=dominio(id).d,k=d.indexOf(false),z=[["ler a aula",""],["lembrar os cartões","/cartoes"],["acertar as inéditas","/questoes"],["fazer as questões de prova","/prova"]][k<0?3:k];return [k<0?"dominado":z[0],"#/t/"+id+z[1]];}
+function niveis(m,l,mx){var o=porNivel(m,l);return '<p class="m degr">Em cada assunto, suba quatro degraus: <b>ler</b>, <b>lembrar</b>, <b>acertar as inéditas</b> e <b>passar de 70% nas questões de prova</b>. Cada degrau acende uma estrela.</p>'+[0,1,2].map(function(n){var ts=o.filter(function(t){return nivelDe(t)===n;});if(!ts.length)return "";var c=ts.reduce(function(s,t){return s+dominio(t.id).n;},0);
+  return '<section class="nvl" '+mc(m)+'><header><span class="nn">'+(n+1)+'</span><div><h2>'+NN[n][0]+'</h2><p class="m">'+NN[n][1]+'</p></div><span class="m p">'+c+' de '+4*ts.length+' estrelas</span></header><div class="g g2">'+ts.map(function(t){var q=passoT(t.id);return '<a class="cx tp'+(S.est[t.id]?" ok":"")+'" '+mc(m)+' href="#/t/'+t.id+'"><div class="lin entre"><h3>'+t.t+'</h3>'+estrelas(dominio(t.id).n)+'</div><p>'+t.d+'</p><div class="mini"><span>'+(t.c==="C"?"Extra, fora do BACEN 2024":PRI[t.p])+'</span><span>'+(CNT[t.id]?"caiu "+pl(CNT[t.id],"vez","vezes"):"não caiu nesta coleção")+'</span><span class="prox">'+(q[0]==="dominado"?"Dominado":"Agora: "+q[0])+'</span></div>'+barra(CNT[t.id]||0,mx)+'</a>';}).join("")+'</div></section>';}).join("");}
+
+/* --- comer a prova: tudo o que já caiu, em lotes de 12 --- */
+function resp(p,n){var c=S.ct[p.id+"#"+n],a=S.pv[p.id];if(c)return c.ok?2:1;if(a&&a.ok&&a.r&&a.r[n])return p.gab[n-1]==="X"||a.r[n]===p.gab[n-1]?2:1;return 0;}
+function comida(p){var o={n:0,f:0,a:0};Object.keys(p.top).forEach(function(n){var x=resp(p,+n);o.n++;if(x)o.f++;if(x===2)o.a++;});return o;}
+/* sete de TI e cinco das outras matérias, de uma prova só, para abrir um PDF. Dois dias de FGV para cada um de Cebraspe. */
+function lote(){var h=hoje();if(S.lt.d===h&&S.lt.ks)return S.lt;var k=Math.floor(Date.UTC(+h.slice(0,4),+h.slice(5,7)-1,+h.slice(8))/864e5),
+  ab=function(b){return PROVAS.filter(function(p){return p.banca===b&&p.ano>=2016&&p.ano<=2024&&p.id!=="bacen24"&&livres(p).length;}).sort(function(x,y){return y.ano-x.ano||livres(x).length-livres(y).length;});},
+  l=k%3===2?ab("Cebraspe").concat(ab("FGV")):ab("FGV").concat(ab("Cebraspe")),p=l[0],ks=[];
+  if(p){var v=livres(p),ti=v.filter(function(n){return TI.indexOf(TP[p.top[n]].m)>=0;}),ba=v.filter(function(n){return TI.indexOf(TP[p.top[n]].m)<0;}),nt=Math.max(7,12-ba.length);ti=ti.slice(0,nt);ks=ti.concat(ba.slice(0,12-ti.length)).sort(function(a,b){return a-b;}).map(function(n){return p.id+"#"+n;});}
+  var rv=errosCT().filter(function(x){return S.ct[x].u<=mais(-7);}).sort(function(a,b){return S.ct[a].u<S.ct[b].u?-1:1;}).slice(0,3);
+  S.lt={d:h,ks:ks,rv:rv};return S.lt;}
+function livres(p){return Object.keys(p.top).map(Number).filter(function(n){return !resp(p,n)&&p.gab[n-1]!=="X"&&TP[p.top[n]].c!=="C";});}
+function itK(k){var a=k.split("#"),p=PV[a[0]];return {p:p,n:+a[1],t:p.top[a[1]],g:p.gab[a[1]-1]};}
+function valK(k){var a=k.split("#");return PV[a[0]]&&PV[a[0]].top[a[1]];}
+function estL(){var l=lote(),ks=l.ks.filter(valK),rv=l.rv.filter(valK),f=ks.filter(function(k){return S.ct[k];}).length+rv.filter(function(k){return S.ct[k]&&S.ct[k].u===hoje();}).length;return {ks:ks,rv:rv,f:f,n:ks.length+rv.length};}
+function cartaLote(){var e=estL();if(!e.n)return "";var p=e.ks[0]&&itK(e.ks[0]).p,ok=e.f>=e.n;return '<a class="cx chama lt" href="#/devorar"><span class="icm" style="--c:#ff9f43">'+ic(ok?"ok":"cad")+'</span><div><h3>Lote do dia</h3><p class="m p">'+(ok?"Feito. Amanhã tem outro.":(p?p.nome.replace(/ \(Tipo.*/,"")+". ":"")+e.f+" de "+e.n+" questões reais.")+'</p><i class="mb"><i style="width:'+100*e.f/e.n+'%"></i></i></div></a>';}
+function mapaP(p){return '<div class="mpq" aria-hidden="true">'+Object.keys(p.top).map(function(n){return '<i class="r'+resp(p,+n)+'"></i>';}).join("")+'</div>';}
+R.devorar=function(id){
+  tom("#ff9f43");var p=PV[id];
+  if(p&&p.ano<=2024){var l=Object.keys(p.top).map(function(n){return itK(p.id+"#"+n);}),c=comida(p);main('<header class="topo"><p class="k"><a href="#/devorar">Comer a prova</a></p><h1>'+p.nome+'</h1><p>'+p.serve+'</p></header><div class="nota">'+p.nota+(p.velha?" "+VELHA:"")+'</div><p>'+c.f+' de '+pl(c.n,"questão respondida","questões respondidas")+(c.f?", com "+Math.round(100*c.a/c.f)+"% de acerto":"")+'. As que não têm assunto no site ficam na <a href="#/prova/'+p.id+'">prova inteira</a>.</p><div id="qp"></div>');pintaItens($("#qp"),l,false,true);return;}
+  var tt={n:0,f:0,a:0},e=estL(),al=PROVAS.filter(function(x){return x.ano>=2016;});al.forEach(function(x){var c=comida(x);tt.n+=c.n;tt.f+=c.f;tt.a+=c.a;});
+  main(topo("Praticar","Comer a prova","Todas as provas de 2016 a 2026 desta coleção, questão por questão. Um lote por dia, sempre de uma prova só, para você abrir um PDF e resolver em uns 25 minutos.")+
+  '<div class="geral cx"><b>'+Math.round(100*tt.f/tt.n)+'%</b><div><p>'+tt.f+' de '+tt.n.toLocaleString("pt-BR")+' questões respondidas'+(tt.f?", com "+Math.round(100*tt.a/tt.f)+"% de acerto":"")+'</p>'+barra(tt.f,tt.n)+'</div></div>'+
+  '<section id="lt" class="lote"></section>'+
+  [["FGV","A banca do próximo BACEN"],["Cebraspe","A banca do BACEN de 2024"],["Quadrix","Treino extra de TI"]].map(function(b){return '<h2>'+b[0]+'</h2><p class="m">'+b[1]+'. Cada quadrado é uma questão: verde é acerto, vermelho é erro.</p><div class="g g3">'+al.filter(function(x){return x.banca===b[0];}).sort(function(x,y){return y.ano-x.ano;}).map(function(x){var c=comida(x),g=x.ano>2024;return '<a class="cx cp" href="#/'+(g?"prova/":"devorar/")+x.id+'"><h3>'+x.nome.replace(/ \(Tipo.*/,"")+'</h3>'+mapaP(x)+'<p class="m p">'+c.f+' de '+c.n+(c.f?", "+Math.round(100*c.a/c.f)+"% certas":"")+(g?". Guarde para fazer inteira, como simulado":"")+'</p></a>';}).join("")+'</div>';}).join("")+
+  '<p class="m p">Entram só as questões com assunto no site. O enunciado fica no caderno original, em PDF.</p>');
+  var pinta=function(){var e=estL(),ok=e.f>=e.n&&e.n,er=e.ks.concat(e.rv).filter(function(k){return S.ct[k]&&!S.ct[k].ok;}),ts=[];er.forEach(function(k){var t=itK(k).t;if(ts.indexOf(t)<0)ts.push(t);});
+    if(ok&&ganha("lt:"+hoje(),PT.lote)){salva();festa();avisa("Lote do dia feito: "+PT.lote+" pontos.");lado();}
+    $("#lt-r").innerHTML=L(ok?'<div class="cx chama">'+siri("festa")+'<div><h3>Lote do dia feito</h3><p>'+(ts.length?"Releia o que derrubou você: "+ts.map(function(t){return '<a href="#/t/'+t+'">'+TP[t].t+'</a>';}).join(", ")+". Os erros voltam em 7 dias.":"Sem nenhum erro. Amanhã tem outro.")+'</p></div></div>':'<p class="m">'+e.f+' de '+e.n+' respondidas. Terminar vale '+PT.lote+' pontos.</p>');};
+  if(!e.n){$("#lt").innerHTML=L('<div class="cx chama">'+siri("festa")+'<div><h3>Acabaram as questões até 2024</h3><p>Agora faça as provas de 2025 e 2026 inteiras, com tempo.</p></div></div>');return;}
+  $("#lt").innerHTML='<h2>Lote de hoje</h2><div id="lt-r"></div><div id="lt-a"></div>'+(e.rv.length?'<h3 style="margin:18px 0 10px">Segunda chance</h3><p class="m">Você errou estas há uma semana ou mais. Resolva de novo antes de lembrar da resposta.</p><div id="lt-b"></div>':"");
+  if(e.ks.length)pintaItens($("#lt-a"),e.ks.map(itK),false,true);
+  if(e.rv.length){var pd=e.rv.filter(function(k){return S.ct[k].u!==hoje();});pintaItens($("#lt-b"),(pd.length?pd:e.rv).map(itK),!!pd.length,true);}
+  pinta();salva();aoResp=pinta;solta=function(){aoResp=null;};
+};
+
+/* --- raio-x da banca --- */
+function fx(s){var o=[];(s||"").split(",").forEach(function(x){if(!x)return;var a=x.split("-");for(var i=+a[0];i<=+(a[1]||a[0]);i++)o.push(i);});return o;}
+function formatos(f){var o={direta:0,neg:0},n=0,q=0;Object.keys(BANCA.fmt).forEach(function(i){if(!f(PV[i]))return;var b=BANCA.fmt[i],s=0;q++;n+=b[1]-b[0]+1;Object.keys(b[2]).forEach(function(k){var c=fx(b[2][k]).length;o[k]=(o[k]||0)+c;if(k!=="neg")s+=c;});o.direta+=b[1]-b[0]+1-s;});return {o:o,n:n,q:q};}
+function motivos(){var o={},n=0,t=0;Object.keys(BANCA.erro).forEach(function(i){Object.keys(BANCA.erro[i]).forEach(function(k){var c=fx(BANCA.erro[i][k]).filter(function(x){return PV[i].gab[x-1]==="E";}).length;o[k]=(o[k]||0)+c;n+=c;});PV[i].gab.forEach(function(g,k){if(k>=50&&g==="E")t++;});});return {o:o,n:n,t:t};}
+function barrasB(o,nm,n,c){var ks=Object.keys(nm).filter(function(k){return o[k];}).sort(function(a,b){return o[b]-o[a];});return '<div class="cx brs" style="--c:'+c+'">'+ks.map(function(k){return '<div class="hb hx"><span><b>'+nm[k][0]+'</b><small>'+nm[k][1]+'</small></span><div><i style="width:'+100*o[k]/n+'%"></i></div><b>'+Math.round(100*o[k]/n)+'%</b></div>';}).join("")+'</div>';}
+function padroes(l){return '<div class="g g2 pds">'+l.map(function(x,i){return '<article class="cx"><h3>'+(i+1)+'. '+x[0]+'</h3><p>'+x[1]+'</p><p class="def"><b>Como se defender.</b> '+x[2]+'</p><p class="m p">Veja na prova real:</p><ul class="p">'+x[3].map(function(e){var p=PV[e[0]];return '<li><a href="'+p.pdf+'" target="_blank" rel="noopener">'+p.nome.replace(/ \(Tipo.*/,"")+'</a>, '+(p.tipo==="CE"?"item ":"questão ")+e[1]+": "+e[2]+'. <button class="gbt" data-g="'+p.gab[e[1]-1]+'">Ver o gabarito</button></li>';}).join("")+'</ul></article>';}).join("")+'</div>';}
+function doisAlvos(){var F=conta(dB("FGV")).t,l=DOBC.filter(function(t){return TI.indexOf(t.m)>=0&&F[t.id]&&PESO[t.id];}),mf=0,mb=0;l.forEach(function(t){mf=Math.max(mf,F[t.id]);mb=Math.max(mb,PESO[t.id]);});
+  return l.sort(function(a,b){return F[b.id]/mf+PESO[b.id]/mb-F[a.id]/mf-PESO[a.id]/mb;}).slice(0,12).map(function(t){return {t:t,f:F[t.id],b:PESO[t.id]};});}
+R.banca=function(a){
+  tom("#8be9fd");
+  if(a==="treino"){main('<div id="ses"></div>');var ks=BANCA.det.map(function(_,i){return "k-x"+i;}),er=jgE();ks=mistura(ks).sort(function(x,y){var v=function(k){return (er.indexOf(k)>=0?-3:0)+(S.jg.v[k]||0);};return v(x)-v(y);}).slice(0,10);
+    return rodada($("#ses"),{ks:mistura(ks),vidas:null,sai:"#/banca",fim:function(r){return {t:r.er?"Treino feito":"Nenhuma pegadinha passou",p:r.er?"As que enganaram você voltam em Corrigir erros, no jogo.":"Você achou todas de primeira.",b:[["Voltar ao raio-x","#/banca"],["Mais dez","#/banca/treino"]]};}});}
+  var ce=a==="cebraspe",h='<div class="chips" role="group" aria-label="Banca">'+[["FGV",""],["Cebraspe","/cebraspe"]].map(function(x){return '<a class="chip" href="#/banca'+x[1]+'"'+((x[1]?ce:!ce)?' aria-current="true"':"")+'>'+x[0]+'</a>';}).join("")+'</div>',c="";
+  if(!ce){var f=formatos(function(){return true;}),v=formatos(function(p){return p.ano<=2021;}),n=formatos(function(p){return p.ano>=2024;}),pc=function(z,k){return Math.round(100*(z.o[k]||0)/z.n);},F=conta(dB("FGV")),sent=(F.t["por-int"]||0)+(F.t["por-coe"]||0),gram=(F.t["por-sin"]||0)+(F.t["por-pon"]||0),lt={},nl=0;
+    dB("FGV").forEach(function(i){PV[i].gab.forEach(function(g){if(g!=="X"){lt[g]=(lt[g]||0)+1;nl++;}});});
+    c='<h2>O formato das questões de TI</h2><p class="m" style="max-width:70ch">'+f.n+' questões de TI em '+f.q+' provas da FGV, de 2018 a 2026.</p>'+barrasB(f.o,BANCA.nf,f.n,"#3aa9d6")+
+    '<div class="nums">'+[[pc(v,"caso")+"% → "+pc(n,"caso")+"%","casos com personagem, até 2021 e de 2024 em diante"],[pc(v,"cod")+"% → "+pc(n,"cod")+"%","código ou SQL, nos mesmos períodos"],[Math.round(100*sent/(sent+gram))+"%","do português é sentido e reescrita, não regra de gramática"],[pc(f,"neg")+"%","pedem a alternativa errada"]].map(function(x){return '<div><b>'+x[0].replace("→","para")+'</b><span>'+x[1]+'</span></div>';}).join("")+'</div>'+
+    '<p class="m" style="max-width:70ch">A letra do gabarito não ajuda a chutar: '+AE.map(function(x){return x+" "+num(100*lt[x]/nl)+"%";}).join(", ")+'.</p>'+
+    '<h2>Os padrões que se repetem</h2>'+padroes(BANCA.fgv);}
+  else{var m=motivos(),cq=0,eq=0;dB("Cebraspe").forEach(function(i){PV[i].gab.forEach(function(g){if(g==="C")cq++;if(g==="E")eq++;});});
+    c='<h2>Por que um item é errado</h2><p class="m" style="max-width:70ch">Motivo de '+m.n+' dos '+m.t+' itens falsos da parte específica do BACEN 2024, da Dataprev 2023 e do Serpro 2023. Nos outros, o motivo não ficou claro na leitura.</p>'+barrasB(m.o,BANCA.ne,m.n,"#e08a2e")+
+    '<p class="m" style="max-width:70ch;margin-top:18px">Nas '+dB("Cebraspe").length+' provas daqui, '+Math.round(100*eq/(cq+eq))+'% dos itens são errados e '+Math.round(100*cq/(cq+eq))+'% são certos. Na dúvida total, a proporção não ajuda.</p>'+
+    '<h2>As pegadinhas que se repetem</h2>'+padroes(BANCA.ceb);}
+  main(topo("Acompanhar","Raio-x da banca","Como as bancas montam as questões de TI. A FGV foi contratada para o próximo BACEN, e o Cebraspe fez a prova de 2024.")+h+
+  '<a class="cx chama" style="margin-top:20px" href="#/banca/treino">'+siri("estuda")+'<div><h3>Detector de pegadinhas</h3><p>Dez frases por rodada. Diga se a frase está certa ou que truque há nela.</p><span class="btn pri" style="margin-top:12px">Treinar</span></div></a>'+c+
+  '<h2>Alvos em dobro</h2><p class="m" style="max-width:70ch">Assuntos de TI que pesaram no BACEN de 2024 e que a FGV também cobra. Se o tempo é curto, comece por eles.</p><div class="rol"><table class="alv"><tr><th>Assunto</th><th class="num">BACEN 2024</th><th class="num">FGV, '+dB("FGV").length+' provas</th><th>Seu domínio</th></tr>'+doisAlvos().map(function(x){return '<tr><td><a href="#/t/'+x.t.id+'">'+x.t.t+'</a></td><td class="num">'+x.b+'</td><td class="num">'+x.f+'</td><td>'+estrelas(dominio(x.t.id).n)+'</td></tr>';}).join("")+'</table></div>'+
+  '<h2>O que é dado e o que é leitura nossa</h2><ul style="max-width:70ch"><li><b>Dado:</b> gabaritos, número de questões e distribuição das letras, tirados dos arquivos das bancas.</li><li><b>Classificação nossa:</b> formato da questão, assunto e motivo do erro. Foi feita por leitura automática dos cadernos, e alguns itens podem estar no grupo errado.</li><li><b>Interpretação:</b> os padrões e as dicas de defesa. Ajudam a treinar, mas a banca pode mudar o estilo.</li></ul>');
+  $("#conteudo").onclick=function(e){var b=e.target.closest(".gbt");if(b){b.textContent="Gabarito: "+({C:"certo",E:"errado"}[b.closest("li").textContent.indexOf(", item ")>=0?b.dataset.g:""]||(b.dataset.g==="X"?"anulada":"letra "+b.dataset.g));b.disabled=true;}};
+};
+
 /* --- caderno de questões reais --- */
+var aoResp=null; // avisado a cada questão real respondida
 var VELHA="Prova antiga: a Lei 8.429 mudou em 2021, a Lei 8.666 foi substituída pela 14.133, o COBIT 5 pelo COBIT 2019 e o ITIL v3 pelo ITIL 4. Compare com a versão atual.";
 var BANCAS=["Cebraspe","FGV","Quadrix"],cd={de:2014,ate:2024,b:"",m:"",o:"todas"},LOTE=60;
 function itensDe(f){var o=[];PROVAS.slice().sort(function(x,y){return y.ano-x.ano;}).forEach(function(p){if(p.ano<f.de||p.ano>f.ate||(f.b&&p.banca!==f.b))return;
@@ -658,7 +736,7 @@ function pintaItens(el,l,limpo,mostraT){
     if(b.hasAttribute("data-mais")){max+=LOTE;tudo();return;}
     if(b.hasAttribute("data-zera")){dois(b,"Confirmar: apagar estas respostas",function(){l.forEach(function(x){delete S.ct[x.p.id+"#"+x.n];});salva();tudo();lado();});return;}
     var y=b.dataset.y;if(!y)return;var q=b.closest(".ql"),k=q.dataset.k,x=l.filter(function(z){return z.p.id+"#"+z.n===k;})[0],c={r:y,ok:x.g==="X"||y===x.g,u:hoje()};
-    if(x.g!=="X")anota(x.t,c.ok,S.ct[k]||limpo?"r":"p");S.ct[k]=c;ganha("p:"+k,c.ok?PT.prova:PT.provaE);somaHoje("q");salva();q.classList.add("fim");$(".it",q).innerHTML=botoes(x,c);$(".qr",q).textContent=fala(x,c);lado();};
+    if(x.g!=="X")anota(x.t,c.ok,S.ct[k]||limpo?"r":"p");S.ct[k]=c;ganha("p:"+k,c.ok?PT.prova:PT.provaE);somaHoje("q");salva();if(aoResp)aoResp();q.classList.add("fim");$(".it",q).innerHTML=botoes(x,c);$(".qr",q).textContent=fala(x,c);lado();};
 }
 R.caderno=function(t){
   t=TP[t]?t:"";var f={de:cd.de,ate:cd.ate,b:cd.b,m:t?"":cd.m,t:t,o:cd.o},l=itensDe(f),er=errosCT().length;
@@ -881,7 +959,7 @@ R.metodo=function(){
 
 /* ---------- busca ---------- */
 var IDX=null,sel=0,volta=null;
-function indice(){return IDX||(IDX=[["Caderno de questões de prova","#/caderno","Página"],["Trilha","#/","Página"],["Edital verticalizado","#/edital","Página"],["Onde melhorar, plano de reforço","#/reforco","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["O que mais cai","#/raiox","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões inéditas","#/questoes","Página"],["Jogar","#/jogar","Página"],["Escrever, treino de português e discursiva","#/escrita","Página"],["Parágrafo do dia","#/escrita/hoje","Página"],["Texto completo, discursivas","#/discursivas","Página"],["BACEN","#/bacen","Concurso"],["Concursos previstos para TI","#/previstos","Página"],["Extras, fora do programa do BACEN","#/materias/todas/C","Página"]]
+function indice(){return IDX||(IDX=[["Caderno de questões de prova","#/caderno","Página"],["Trilha","#/","Página"],["Edital verticalizado","#/edital","Página"],["Onde melhorar, plano de reforço","#/reforco","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["O que mais cai","#/raiox","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões inéditas","#/questoes","Página"],["Jogar","#/jogar","Página"],["Raio-x da banca: como FGV e Cebraspe montam as questões","#/banca","Página"],["Detector de pegadinhas","#/banca/treino","Página"],["Comer a prova, lote do dia","#/devorar","Página"],["Escrever, treino de português e discursiva","#/escrita","Página"],["Parágrafo do dia","#/escrita/hoje","Página"],["Texto completo, discursivas","#/discursivas","Página"],["BACEN","#/bacen","Concurso"],["Concursos previstos para TI","#/previstos","Página"],["Extras, fora do programa do BACEN","#/materias/todas/C","Página"]]
   .concat(TOPICOS.map(function(t){return [t.t,"#/t/"+t.id,MATERIAS[t.m].n,semTags(t.d+textoAula(t.id)+" "+t.h+" "+((window.FUNDO||{})[t.id]||"")+" "+((window.INTRO||{})[t.id]?INTRO[t.id].h+" "+INTRO[t.id].v.join(" "):"")+" "+t.pg.join(" ")+" "+t.f.join(" "))];}),PROVAS.map(function(p){return [p.nome,"#/prova/"+p.id,"Prova, "+p.banca];}),DISCURSIVAS.map(function(d){return [d.t,"#/disc/"+d.id,"Discursiva"];}),ESCRITA.map(function(u){return [u.t,"#/escrita/"+u.id,"Escrita",semTags(u.d+" "+u.aula)];}))
   .map(function(x){return {t:x[0],h:x[1],s:x[2],a:norm(x[0]),b:norm(x[3]||"")};}));}
 function abreBusca(){volta=document.activeElement;$("#busca").hidden=false;$("#busca-q").value="";acha();$("#busca-q").focus();}
