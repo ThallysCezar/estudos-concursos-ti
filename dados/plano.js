@@ -2,13 +2,13 @@
    A data da prova do BACEN ainda não existe. O conteúdo fecha em 14/02 e o resto é revisão e simulado. */
 window.PLANO={
  /* 1 = segunda. Cada linha: [minutos em um dia de 3 horas, o que fazer, link]. */
- foco:{1:"português e TI",2:"português e TI",3:"matéria básica e TI",4:"matéria básica e TI",5:"escrita e questões de prova"},
+ foco:{1:"português e TI",2:"português e TI",3:"matéria básica e TI",4:"matéria básica e TI",5:"revisão da semana e escrita"},
  dias:{
  1:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[50,"Português: tópico da semana ou etapa de escrita","#/escrita"],[60,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
  2:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[50,"Português: tópico da semana ou etapa de escrita","#/escrita"],[60,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
  3:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[45,"Matéria básica da semana","#/"],[65,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
  4:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[45,"Matéria básica da semana","#/"],[65,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
- 5:[[15,"Partida do dia e revisões","#/jogar"],[120,"Escrita: um texto completo, correção e reescrita","#/discursivas"],[45,"Questões de prova da semana","#/caderno"]]},
+ 5:[[15,"Partida do dia e revisões","#/jogar"],[60,"Aula de revisão da semana","#/semana"],[105,"Escrita: um texto completo, correção e reescrita","#/discursivas"]]},
  semanas:[
  {ini:"2026-12-22",fim:"2026-12-27",nome:"Diagnóstico",ti:["eng-agil","eng-req"],base:["por-int"],treino:["prova:bacen24","esc:frase"],nota:"Faça a prova de 2024 antes de estudar, metade em cada dia, para caber em 3 horas. O resultado mostra por onde começar."},
  {ini:"2026-12-28",fim:"2027-01-03",nome:"APIs, arquitetura e testes",ti:["eng-api","eng-arq","eng-gof","eng-test"],base:["log-var","log-com","por-ort"],treino:["esc:virgula","esc:concordancia"],nota:"O edital é esperado até 30/12. Quando sair, use 3 horas para ler o programa, a data e a cidade de prova."},

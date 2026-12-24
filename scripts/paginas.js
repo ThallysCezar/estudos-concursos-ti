@@ -29,6 +29,8 @@ for (const t of TOPICOS) {
 }
 PROVAS.forEach(p => { rotas["prova/" + p.id] = p.nome; if (p.ano < 2025) rotas["comer-a-prova/" + p.id] = "Comer a prova: " + p.nome; });
 ESCRITA.forEach(u => { rotas["escrita/" + u.id] = u.t; rotas["escrita/" + u.id + "/treino"] = "Treino: " + u.t; });
+rotas["revisao-da-semana"] = "Revisão da semana";
+SEMREV.forEach((_, i) => rotas["revisao-da-semana/" + (i + 1)] = "Revisão da semana " + (i + 1));
 SIMULADOS.forEach(x => rotas["simulado/" + x.id] = x.nome + ", inédito");
 DISCURSIVAS.forEach(d => rotas["discursiva/" + d.id] = d.t);
 

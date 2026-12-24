@@ -10,6 +10,8 @@ O que atualizar quando sair o edital do BACEN
   dados/plano.js       datas e conteúdo de cada semana
 
 Outros arquivos
+  dados/semanas.js     aula de revisão de cada semana: caso, trocas da banca e vídeos.
+                       Uma entrada por semana, na ordem de dados/plano.js
   dados/previstos.js   concursos de TI previstos
   scripts/paginas.js   gera os endereços do site publicado
   dados/provas.js      gabaritos e assunto de cada item
