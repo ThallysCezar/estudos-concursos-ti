@@ -357,7 +357,31 @@ window.PROVAS=window.PROVAS.concat([
  blocos:[["Português",1,10,null],["Legislação institucional",11,20,null],["Matemática, lógica e estatística",21,30,null],["Específicos",31,70,null]],
  gab:g("DAABBDXBEA DCDCEABACB DCABXAEEDD DECEBBDCAD BCABBECBCD DEDEDAAADA EEADEBACBC"),
  disc:r("1-10:por;11-20:adm;21-30:log;31,34:adm;32,36:con;33,35,37-40:out;41-42,44-45,47,49:dad;43,46,50,57-59,61,63:ges;48,55,64:inf;51-52,56,60,62,65:eng;53,66-70:seg;54:bd"),
- top:r("1-3,8,10:por-coe;4-7:por-int;9:por-coe;21:log-pro;22-24,26-28,30:log-mat;25,29:log-com;31:adm-lic;32:con-dir;34:adm-imp;36:con-est;41,47:dad-ml;42,44:dad-llm;45:dad-mlo;49:dad-big;43,46,57-58,61:ges-cob;50:ges-iti;59,63:ges-pmb;48:inf-nuv;51:eng-cod;54:bd-nos;55-56:eng-arq;60,62:eng-agil;65:eng-ux;53,66:seg-nor;67,69:seg-cri;68:seg-lgpd;70:seg-owa")}
+ top:r("1-3,8,10:por-coe;4-7:por-int;9:por-coe;21:log-pro;22-24,26-28,30:log-mat;25,29:log-com;31:adm-lic;32:con-dir;34:adm-imp;36:con-est;41,47:dad-ml;42,44:dad-llm;45:dad-mlo;49:dad-big;43,46,57-58,61:ges-cob;50:ges-iti;59,63:ges-pmb;48:inf-nuv;51:eng-cod;54:bd-nos;55-56:eng-arq;60,62:eng-agil;65:eng-ux;53,66:seg-nor;67,69:seg-cri;68:seg-lgpd;70:seg-owa")},
+{id:"cvm24",nome:"CVM 2024, Ciência de Dados, prova da tarde (Tipo 1)",banca:"FGV",ano:2024,tipo:"ME",erro:0,horas:4,grupo:"fgv",
+ serve:"A mais parecida com o perfil Inteligência de Dados: mesma banca, mercado financeiro, modelos, dados e estatística com conta.",
+ pdf:FG+"tarde-analista-cvm-perfil-7-ciencia-de-dadosperfil-7-tipo-1.pdf",fonte:FG+"cvm2024_gabarito_definitivo_tarde_asdas5c.pdf",status:"definitivo",
+ nota:"Duas questões anuladas (57 e 62). As questões 61 a 70 são de gestão de projetos, que o perfil Inteligência de Dados do BACEN 2027 cita em uma linha: deixe por último. O tempo de 4 horas é uma sugestão.",
+ blocos:[["Ciência de dados",1,25,null],["Linguagens e banco de dados",26,45,null],["Matemática e estatística",46,60,null],["Gestão de projetos",61,70,null]],
+ gab:g("CDBAAADECA AEDCADEBDE ACBCBABDCA DCCEEEAABD BDCCADDDAC EBDDDCXDEE CXBBDDBBCC"),
+ disc:r("1-6,8,11-21,23,25-28,36-39,41-43:dad;7:viz;9:inf;10,24:seg;22:dad;29,40:eng;30-35,44-45:bd;46-60:est;61-70:ges"),
+ top:r("1,3,23,26:dad-red;2,16:dad-mod;4:dad-ml;5:dad-mod;6:dad-gov;7:viz-pbi;8,24:dad-res;9:inf-nuv;10:seg-lgpd;11:dad-big;12,21-22:dad-rag;13:dad-min;14:est-reg;15,20:viz-eda;17:dad-mlo;18:dad-met;19:viz-eda;25,28:dad-llm;27,42-43:dad-min;29,40:dad-pip;30:bd-mod;31:bd-mod;32,34:bd-tra;33,35:bd-tra;36-38:dad-fun;39:dad-big;41:dad-fun;44-45:bd-sql;46-47:log-est;48-49:log-com;50-51:log-var;52-56:est-inf;57-58:est-reg;59-60:est-ser;61-70:ges-pmb")},
+{id:"alego26",nome:"ALEGO 2026, Ciência de Dados (Tipo 1)",banca:"FGV",ano:2026,tipo:"ME",erro:0,horas:5,grupo:"fgv",
+ serve:"FGV recente em ciência de dados: scikit-learn, regressão logística, k-NN, redes neurais e ferramentas de BI.",
+ pdf:FG+"analista-legislativo-analista-de-ciencia-de-dados-cns101-tipo-1.pdf",fonte:FG+"gabarito-definitivo-ale-go.pdf",status:"definitivo",
+ nota:"As questões 1 a 28 são de português, lógica e legislação de Goiás, e as de 29 a 40, de Direito. A 63, a 64, a 65 e a 67 tratam de Oracle BI e QlikView, que o edital do BACEN não cita. O tempo de 5 horas é uma sugestão.",
+ blocos:[["Básicos",1,28,null],["Direito",29,40,null],["Ciência de dados",41,70,null]],
+ gab:g("CECEABABAE DAACBAECBD DBDEECECCE ABEDEACBEB CAEAECECBB ECECAECEAC BCAEBEBCEC"),
+ disc:r("1-14:por;15-20:log;21-28:out;29-34:con;35-40:adm;41-44,47-50,52-59,61-62,68-69:dad;51:dad;45-46:bd;60,63-67:viz;70:eng"),
+ top:r("1,10:por-int;2,5-6,8-9,11-13:por-ort;3,14:por-coe;4,7:por-sin;15:log-con;16,19:log-pro;17,20:log-com;18:log-mat;29,31,33:con-est;30:con-dir;32,40:con-est;34:con-est;35:adm-lic;36,39:adm-ato;37:adm-imp;38:adm-pro;41,43:dad-min;42:dad-gov;44:dad-min;45-46:bd-mod;47:dad-fun;48:dad-ml;49-50,53-55:dad-mod;51-52:est-reg;56-57,68:dad-red;58:dad-met;59:dad-min;60-61:viz-gra;62:dad-big;63-67:viz-pbi;69:dad-llm;70:eng-jee")},
+{id:"anatel24",nome:"ANATEL 2024, Ciências de Dados",banca:"Cebraspe",ano:2024,tipo:"CE",erro:-1,horas:4,grupo:"cebraspe",
+ serve:"Certo ou errado sobre modelos, estatística, big data e linguagem natural. Bom para testar se o conceito está firme.",
+ pdf:"https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/961_ANATEL_002_01.PDF",fonte:"https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/Gab_Definitivo_961_ANATEL_002_01.PDF",status:"definitivo",
+ nota:"O PDF traz só os itens específicos, 51 a 120. Os 50 primeiros estão no <a href=\"https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/961_ANATEL_CB1_01.PDF\" target=\"_blank\" rel=\"noopener\">caderno de básicos</a>. Seis itens anulados. O tempo de 4 horas é uma sugestão."+M1,
+ blocos:[["Básicos",1,50,null],["Específicos",51,120,null]],
+ gab:g("EECCCEECEC EECECCECXE EECCECCCEE CCECXECCXE EEEEECEEEC CCECEECEEC CCECEECEEC EECXECXECC CCEEECEEEE CECCCCECEC CXCEEECEEC ECCECCECEC"),
+ disc:r("1-15:por;16-20:ing;21-25,30-33:out;26-29,34-42:adm;43-50:con;51-65:est;66-70:bd;71-77:dad;78-79,84:seg;80-83:viz;85-120:dad"),
+ top:r("1-2:por-pon;3-5,11-15:por-coe;6-10:por-int;16-20:ing-inf;35-41:adm-ato;42:adm-lai;43-50:con-dir;51-55:log-var;56-65:est-inf;66-67:bd-nos;68:bd-proc;69:bd-tra;70:bd-sql;71-76:dad-fun;77:viz-pbi;78-79,84:seg-lgpd;80,83:viz-gra;81-82:viz-eda;85:dad-gov;86-93,95:dad-mod;91:dad-red;94:dad-mod;96-99:dad-met;100-101:dad-mod;102-105:dad-rag;106,114:dad-pip;107,116-117:dad-big;108:dad-gov;109,119:dad-spa;110:inf-nuv;111,113,115,120:dad-big;112:dad-fun;118:bd-nos")}
 ]);
 /* Acréscimo da revisão de 24/12/2026: questões que ganharam tópico próprio. Vale sobre o que está em top.
    Questão repetida em cargos do mesmo concurso entra uma vez só. */

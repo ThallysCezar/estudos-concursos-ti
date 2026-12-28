@@ -20,10 +20,12 @@ Outros arquivos
                        dados/coment.js. Texto com "~" no início é de gabarito discutível
   dados/banca.js       raio-x da banca, detector de pegadinhas e níveis das matérias
   dados/discursivas-ti.js  situações-problema de TI, modelos e critérios
+  dados/discursivas-27.js  questões de 30 linhas, no formato do edital de 2027
   dados/simulado.js    simulado inédito. Refazer quando sair o edital
   dados/t-*.js         matérias, cartões e questões inéditas
   dados/intro-*.js     explicação simples, palavras novas e revisão de 1 minuto
-  dados/novos-*.js     15 aulas acrescentadas em 24/12/2026, com tudo de cada tópico no mesmo lugar
+  dados/novos-*.js     aulas inteiras: 1 a 4 de 24/12/2026, 5 a 8 do edital de 28/12/2026
+  dados/edital27.js    blocos, pesos e perfil do edital de 28/12/2026 (define o que está no programa)
   dados/reforco.js     complementos de aulas antigas. Cartões e questões novos só no fim
   dados/fundo-*.js     parte aprofundada de cada tópico. Acrescente cartões e
                        questões só no fim da lista, para não trocar o progresso salvo
