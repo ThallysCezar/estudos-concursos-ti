@@ -1,27 +1,34 @@
 /* CRONOGRAMA. ini e fim em AAAA-MM-DD. Itens: id de tópico, "prova:id", "disc:id" ou "esc:etapa". Texto livre em nota.
-   A data da prova do BACEN ainda não existe. O conteúdo fecha em 14/02 e o resto é revisão e simulado. */
+   Vai até a prova do BACEN, em 11/04/2027. A semana 1 é a que já passou: não mude a ordem, porque o progresso usa a posição.
+   dados/semanas.js tem uma aula de revisão para cada semana daqui, na mesma ordem. */
 window.PLANO={
  /* 1 = segunda. Cada linha: [minutos em um dia de 3 horas, o que fazer, link]. */
- foco:{1:"português e TI",2:"português e TI",3:"matéria básica e TI",4:"matéria básica e TI",5:"revisão da semana e escrita"},
+ foco:{1:"estatística, aprendizado de máquina e português",2:"bancos, programação e inglês",3:"estatística, aprendizado de máquina e lógica ou legislação",4:"bancos, engenharia de dados e pontos fracos",5:"revisão da semana e escrita"},
  dias:{
- 1:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[50,"Português: tópico da semana ou etapa de escrita","#/escrita"],[60,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
- 2:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[50,"Português: tópico da semana ou etapa de escrita","#/escrita"],[60,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
- 3:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[45,"Matéria básica da semana","#/"],[65,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
- 4:[[15,"Partida do dia e revisões","#/jogar"],[15,"Parágrafo do dia","#/escrita/hoje"],[45,"Matéria básica da semana","#/"],[65,"Tópico de TI da trilha","#/"],[40,"Questões de prova do mesmo tópico","#/caderno"]],
- 5:[[15,"Partida do dia e revisões","#/jogar"],[60,"Aula de revisão da semana","#/semana"],[105,"Escrita: um texto completo, correção e reescrita","#/discursivas"]]},
+ 1:[[15,"Partida do dia e revisões","#/jogar"],[45,"Português, começando pelos erros do texto de sexta","#/escrita"],[75,"Estatística ou aprendizado de máquina","#/"],[45,"Questões do mesmo assunto","#/caderno"]],
+ 2:[[15,"Partida do dia e revisões","#/jogar"],[45,"Inglês: um texto e as questões dele","#/materias/ing"],[75,"Bancos, programação ou engenharia de dados","#/"],[45,"Questões do mesmo assunto","#/caderno"]],
+ 3:[[15,"Partida do dia e revisões","#/jogar"],[45,"Raciocínio lógico ou legislação e ética","#/"],[75,"Estatística ou aprendizado de máquina","#/"],[45,"Questões do mesmo assunto","#/caderno"]],
+ 4:[[15,"Partida do dia e revisões","#/jogar"],[45,"A matéria geral em que você mais erra","#/reforco"],[75,"Bancos, programação ou engenharia de dados","#/"],[45,"Questões do mesmo assunto","#/caderno"]],
+ 5:[[15,"Partida do dia e revisões","#/jogar"],[60,"Aula de revisão da semana","#/semana"],[105,"Escrita: respostas de até 30 linhas, à mão, e correção","#/discursivas"]]},
  semanas:[
  {ini:"2026-12-22",fim:"2026-12-27",nome:"Diagnóstico",ti:["eng-agil"],base:["por-int"],treino:["prova:bacen24","esc:frase"],nota:"Faça a prova de 2024 antes de estudar, metade em cada dia, para caber em 3 horas. O resultado mostra por onde começar."},
- {ini:"2026-12-28",fim:"2027-01-03",nome:"APIs, arquitetura e testes",ti:["eng-api","eng-arq","eng-gof","eng-test"],base:["log-var","log-com","por-ort"],treino:["esc:virgula","esc:concordancia"],nota:"O edital é esperado até 30/12. Quando sair, use 3 horas para ler o programa, a data e a cidade de prova."},
- {ini:"2027-01-04",fim:"2027-01-10",nome:"Código, web e DevOps",ti:["eng-cod","eng-devops","eng-web","eng-srv","eng-asy"],base:["por-coe","por-sin"],treino:["esc:crase","esc:grafia"]},
- {ini:"2027-01-11",fim:"2027-01-17",nome:"Dados e IA",ti:["dad-ml","dad-met","dad-llm","dad-mlo","dad-big","dad-gov"],base:["eco-mon","eco-pib"],treino:["prova:me20","esc:conectivos","esc:coesao"]},
- {ini:"2027-01-18",fim:"2027-01-24",nome:"Contêineres, nuvem e redes",ti:["inf-k8s","inf-nuv","inf-obs","inf-osi","inf-red","inf-win"],base:["log-pro","log-est"],treino:["esc:paragrafo","esc:abertura"]},
- {ini:"2027-01-25",fim:"2027-01-31",nome:"Segurança",ti:["seg-iam","seg-owa","seg-cri","seg-def","seg-nor","seg-lgpd"],base:["por-pon","eco-bp"],treino:["prova:dataprev26","esc:quesitos","disc:i-lgpd"],nota:"A Dataprev 2026 mostra o estilo atual da FGV em TI."},
- {ini:"2027-02-01",fim:"2027-02-07",nome:"Banco de dados",ti:["bd-mod","bd-sql","bd-tra","bd-nos","bd-proc"],base:["eco-con","eco-mic","eco-mer"],treino:["disc:nuvem","disc:alimentos"]},
- {ini:"2027-02-08",fim:"2027-02-14",nome:"Disponibilidade, serviços e direito",ti:["inf-ha","inf-lin","ges-iti","eng-ux"],base:["adm-ato","adm-811","adm-pro","adm-imp","adm-lai"],treino:["disc:devops"]},
- {ini:"2027-02-15",fim:"2027-02-21",nome:"Simulado e o que a FGV repete",ti:["eng-req","eng-front","ges-cob","eng-alg"],base:[],treino:["prova:tcepe26","disc:i-micro"],nota:"Divida a prova em dois dias, com tempo marcado, e escreva a discursiva na sexta. Os quatro tópicos de TI não estavam no programa de 2024, mas caem muito na FGV. Se faltar tempo, troque-os pelos assuntos que você errou."},
- {ini:"2027-02-22",fim:"2027-02-28",nome:"Revisão geral",ti:[],base:[],treino:["prova:bacen13","disc:i-ia"],nota:"Revise o caderno de erros, os cartões vencidos e os tópicos de prioridade 1. Depois refaça a prova de 2024 e compare com o diagnóstico."}
+ {ini:"2026-12-28",fim:"2027-01-03",nome:"Estatística descritiva e modelagem",ti:["log-est", "bd-mod", "dad-fun"],base:["ing-lei", "log-pro"],treino:["prova:stntd24", "esc:virgula"],nota:"O edital saiu. A prova do Tesouro 2024 é da FGV e tem banco de dados, IA e governança: use como novo ponto de partida, em dois dias. As inscrições abrem em 04/01, às 16h."},
+ {ini:"2027-01-04",fim:"2027-01-10",nome:"Probabilidade e SQL",ti:["log-com", "bd-sql"],base:["por-coe", "ing-gra"],treino:["esc:concordancia"],nota:"Faça a inscrição nesta semana e escolha o perfil com calma. Nada impede de inscrever cedo e pagar até 05/02."},
+ {ini:"2027-01-11",fim:"2027-01-17",nome:"Variáveis aleatórias e transações",ti:["log-var", "bd-tra", "bd-nos"],base:["por-sin", "log-con"],treino:["esc:crase"]},
+ {ini:"2027-01-18",fim:"2027-01-24",nome:"Programação e SQL procedural",ti:["eng-alg", "bd-proc", "eng-cod"],base:["ing-inf", "log-mat"],treino:["esc:grafia", "disc:e-modelo"]},
+ {ini:"2027-01-25",fim:"2027-01-31",nome:"Estimação, testes e Python",ti:["est-inf", "dad-min"],base:["por-pon", "adm-ato"],treino:["esc:conectivos", "disc:e-teste"],nota:"Teste de hipótese é o assunto mais denso do bloco de estatística. Faça as contas à mão."},
+ {ini:"2027-02-01",fim:"2027-02-07",nome:"R, Git, testes e contêineres",ti:["dad-r", "eng-devops", "eng-test", "inf-k8s"],base:["log-geo", "por-ort"],treino:["esc:coesao"],nota:"A inscrição termina em 04/02, às 18h, e o pagamento em 05/02."},
+ {ini:"2027-02-08",fim:"2027-02-14",nome:"Regressão e pipelines",ti:["est-reg", "dad-pip"],base:["adm-811"],treino:["esc:paragrafo", "disc:e-pipe"]},
+ {ini:"2027-02-15",fim:"2027-02-21",nome:"Aprendizado de máquina e Spark",ti:["dad-ml", "dad-mod", "dad-spa"],base:["adm-imp"],treino:["esc:abertura"]},
+ {ini:"2027-02-22",fim:"2027-02-28",nome:"Avaliação de modelos e nuvem",ti:["dad-met", "dad-big", "inf-nuv", "eng-asy", "inf-obs"],base:["adm-ant"],treino:["prova:dataprev26", "esc:quesitos"],nota:"Na Dataprev 2026, faça só banco de dados, português e o que estiver no edital novo. Pule Java e front-end."},
+ {ini:"2027-03-01",fim:"2027-03-07",nome:"Séries, sobrevivência e causa",ti:["est-ser", "est-cau", "est-sob", "est-ext"],base:[],treino:["disc:e-causal", "disc:e-credito"],nota:"São quatro assuntos novos e curtos em questões. Entenda o que cada método responde e quando usá-lo."},
+ {ini:"2027-03-08",fim:"2027-03-14",nome:"Redes neurais e IA generativa",ti:["dad-red", "dad-llm", "dad-rag", "dad-mlo"],base:[],treino:["disc:i-rag"]},
+ {ini:"2027-03-15",fim:"2027-03-21",nome:"Análise, painéis e governança",ti:["viz-eda", "viz-gra", "viz-pbi", "dad-gov", "dad-res"],base:[],treino:["disc:e-gov"]},
+ {ini:"2027-03-22",fim:"2027-03-28",nome:"Decisão, setor público e segurança",ti:["dec-pro", "dec-oti", "dec-pub", "seg-lgpd", "seg-cri", "seg-iam"],base:[],treino:["disc:e-decisao"]},
+ {ini:"2027-03-29",fim:"2027-04-04",nome:"Simulado e pontos soltos",ti:["ges-pmb", "ges-bpm", "ges-cti", "seg-nor", "seg-def", "eng-api", "eng-srv"],base:["adm-lai"],treino:["prova:tcepe26"],nota:"Faça a prova com tempo marcado, em dois dias. Os tópicos desta semana valem pouco cada um: se faltar tempo, troque-os pelos que você mais errou."},
+ {ini:"2027-04-05",fim:"2027-04-11",nome:"Revisão final e prova",ti:[],base:[],treino:["prova:bacen24"],nota:"Sem assunto novo. Refaça as questões erradas, reveja os cartões vencidos e releia seus textos corrigidos. Do BACEN 2024, use só português, lógica, estatística, dados e banco. O local de prova sai em 05/04. A prova é no domingo, 11/04."}
  ],
- depois:{itens:["eng-uml","ges-cti","ges-pmb","ges-bpm","inf-so","inf-wif","eng-jee","eng-qua","dad-min","prova:tjam19","prova:sedf17","prova:crefito21","prova:cremese25"],nota:"Os primeiros tópicos daqui não estavam no programa de 2024, mas caem na FGV: faça-os depois do resto, ou antes, se o edital novo os citar. Até a prova, repita o ciclo: uma prova por semana, dividida em dois dias, uma discursiva e revisão do que errou. Refaça as datas quando o edital sair. Se a prova for antes de março, corte primeiro os tópicos de prioridade 3."}
+ depois:{ini:"2027-04-12",itens:["prova:tcerr25","eng-arq","eng-req","inf-red","inf-osi","ges-cob","adm-pro"],nota:"A prova do BACEN já passou. Estes itens servem para outros concursos de TI. Os assuntos que saíram do edital do BACEN estão em Matérias, na aba Fora do edital."}
 };
 /* DISCURSIVAS. real: caiu em prova. ineditas: propostas deste site. */
 window.DISCURSIVAS=[

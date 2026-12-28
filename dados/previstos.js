@@ -1,13 +1,13 @@
-/* CONCURSOS DE TI PREVISTOS. Conferido em 22/12/2026. Datas em AAAA-MM-DD.
+/* CONCURSOS DE TI PREVISTOS. Conferido em 28/12/2026. Datas em AAAA-MM-DD.
    recife: "sim", "previsto", "sim na última" ou "não encontrado". */
 window.PREVISTOS = {
- verificadoEm: "2026-12-22",
+ verificadoEm: "2026-12-28",
  perto: [
-  {n:"Banco Central", sig:"BC", alvo:"Seu objetivo principal", cor:"#bd93f9", situacao:"Edital previsto até 30/12/2026", banca:"FGV", vagas:"A divisão por área sai no edital", requisito:"Em 2024, nível superior em qualquer área", salario:"R$ 20.000,00", taxa:"R$ 150 em 2024, como referência",
-   recife:"previsto", recifeT:"O Banco Central informou prova nas capitais. Falta o edital confirmar.", rota:"#/bacen",
-   fonte:"https://degraucultural.com.br/noticia/concurso-bacen-provas-serao-aplicadas-em-todas-as-capitais",
-   datas:[["2026-12-30","Edital previsto até esta data"]]},
-  {n:"ANPD", sig:"AN", alvo:"Sugestão de segundo concurso", cor:"#8be9fd", situacao:"Edital publicado", banca:"Cebraspe", vagas:"Dados e Regulação: 10. Tecnologia da Informação: 5", requisito:"Dados e Regulação: graduação em qualquer área. TI: só os cursos listados no edital, como bacharelado em Computação ou Sistemas de Informação, ou licenciatura em Computação", salario:"R$ 17.726,42", taxa:"R$ 160, pagar até 19/02/2027",
+  {n:"Banco Central", sig:"BC", alvo:"Seu objetivo principal", cor:"#bd93f9", situacao:"Edital publicado em 28/12/2026", banca:"FGV", vagas:"Inteligência de Dados: 38 (Brasília 26, São Paulo 7, Rio 5). Segurança Cibernética: 15, em Brasília", requisito:"Nível superior em qualquer área", salario:"R$ 20.000,00", taxa:"R$ 100, pagar até 05/02/2027",
+   recife:"sim", recifeT:"Prova em todas as capitais.", rota:"#/bacen",
+   fonte:"https://conhecimento.fgv.br/concursos/bcb26",
+   datas:[["2027-01-04","Abrem as inscrições, às 16h"],["2027-02-04","Último dia de inscrição, até 18h"],["2027-02-05","Último dia para pagar"],["2027-04-05","Sai o local de prova"],["2027-04-11","Prova"]]},
+  {n:"ANPD", sig:"AN", alvo:"Sugestão de segundo concurso", cor:"#8be9fd", situacao:"Inscrições abertas até 25/01/2027", banca:"Cebraspe", vagas:"Dados e Regulação: 10. Tecnologia da Informação: 5", requisito:"Dados e Regulação: graduação em qualquer área. TI: só os cursos listados no edital, como bacharelado em Computação ou Sistemas de Informação, ou licenciatura em Computação", salario:"R$ 17.726,42", taxa:"R$ 160, pagar até 19/02/2027",
    recife:"sim", recifeT:"Prova nas 27 capitais.", 
    fonte:"https://cdn.cebraspe.org.br/concursos/anpd_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf",
    datas:[["2026-12-28","Abrem as inscrições"],["2027-01-25","Último dia de inscrição"],["2027-04-18","Prova"]]}

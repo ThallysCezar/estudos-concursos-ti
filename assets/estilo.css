@@ -232,3 +232,4 @@ textarea.tx{min-height:170px;line-height:1.7;font-size:1.08rem;display:block;mar
 .cbom{color:var(--svb,#4ade80)}.cruim{color:var(--svm,#ff7096)}[data-tema=claro]{--svb:#137a3f;--svm:#b3244a}
 #sv-q .ql:not(.fim) .qt{display:none}.svp h3{margin-top:20px}.svt h3,.svp .qg h3{margin-top:0}
 .vds li{flex-wrap:wrap}.vds .pt{min-width:0;flex:1 1 240px;white-space:normal;overflow-wrap:anywhere}
+.edd{margin:12px 0 0;max-width:78ch}
