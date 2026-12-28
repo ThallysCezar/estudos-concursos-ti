@@ -1,6 +1,6 @@
 /* EDITAL Nº 1/2026 DO BACEN (cargo de Auditor), publicado no DOU de 28/12/2026. Lido por inteiro, com o Anexo I.
    blocos: k chave, n nome no edital, q questões, m matéria (ícone), cor, d o que o edital cita, tp {tópico: parte do bloco}, falta: o que ainda não tem aula.
-   PERFIL é o perfil que o site usa para pesos, trilha e cronograma. Troque para "sc" se a escolha for Segurança Cibernética. */
+   PERFIL é o perfil que o site usa para pesos, trilha e cronograma. Escolhido em 28/12/2026. "sc" é Segurança Cibernética, só para comparar. */
 (function () {
   var G = [
     {k:"por",n:"Língua Portuguesa",q:10,m:"por",cor:"#338ced",d:"Interpretação, tipos de texto, ortografia, coesão, tempos verbais, sintaxe, pontuação, concordância, regência, crase, colocação pronominal e reescrita.",tp:{"por-int":3,"por-coe":2.5,"por-sin":2.5,"por-pon":1,"por-ort":1}},

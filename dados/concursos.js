@@ -10,7 +10,7 @@ window.CONCURSOS = {
     inscricaoDe: "2027-01-04", inscricaoAte: "2027-02-04", taxa: "R$ 100,00, pagar até 05/02/2027",
     banca: "FGV",
     situacao: "O edital saiu no Diário Oficial de 28/12/2026. Não há mais área de TI: o cargo é Auditor, dividido em quatro perfis.",
-    aviso: "Este site usa o perfil Inteligência de Dados como padrão. O outro perfil ligado a TI é Segurança Cibernética.",
+    aviso: "A trilha, os pesos e o cronograma seguem o perfil Inteligência de Dados. Na inscrição, confira se marcou esse perfil.",
     formato: [
       ["Inscrição", "De 04/01, às 16h, a 04/02/2027, às 18h, no horário de Brasília. O perfil é escolhido na inscrição"],
       ["Objetiva", "90 questões de múltipla escolha, com 5 alternativas, das 8h às 13h. Vale 90 pontos"],
